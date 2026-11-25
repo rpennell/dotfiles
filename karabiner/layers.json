@@ -54,7 +54,7 @@
       {
        "set_notification_message": {
         "id": "layer",
-        "text": "APP:  s save   f find   w close   t new tab   n new   o open   z undo   x cut   c copy   v paste   a select all   r reload   q quit   , settings   y redo   [ prev tab   ] next tab"
+        "text": "APP:  s save   f find   w close   t new tab   n new   o open   z undo   x cut   c copy   v paste   a select all   r reload   q quit   , settings   y redo   h prev tab   l next tab"
        }
       }
      ]
@@ -84,7 +84,7 @@
       {
        "set_notification_message": {
         "id": "layer",
-        "text": "CODE:  p open file   c commands   t terminal   e explorer   g git   f search all   b sidebar   a agents   d definition   u usages   n rename   o symbol   i quick fix   / comment   h prev tab   l next tab   j next problem   k prev problem   m problems   s split   [ back   ] forward"
+        "text": "CODE:  p open file   c commands   t terminal   e explorer   g git   f search all   b sidebar   a agents   d definition   u usages   n rename   o symbol   i quick fix   / comment   h prev tab   l next tab   j next problem   k prev problem   m problems   s split   z back   x forward"
        }
       }
      ]
@@ -996,7 +996,7 @@
       }
      ],
      "from": {
-      "key_code": "open_bracket"
+      "key_code": "h"
      },
      "to": [
       {
@@ -1030,7 +1030,7 @@
       }
      ],
      "from": {
-      "key_code": "close_bracket"
+      "key_code": "l"
      },
      "to": [
       {
@@ -1764,11 +1764,11 @@
       }
      ],
      "from": {
-      "key_code": "open_bracket"
+      "key_code": "z"
      },
      "to": [
       {
-       "key_code": "open_bracket",
+       "key_code": "z",
        "modifiers": [
         "left_control",
         "left_option",
@@ -1799,11 +1799,11 @@
       }
      ],
      "from": {
-      "key_code": "close_bracket"
+      "key_code": "x"
      },
      "to": [
       {
-       "key_code": "close_bracket",
+       "key_code": "x",
        "modifiers": [
         "left_control",
         "left_option",

@@ -32,6 +32,7 @@
 
     "editor.wordWrap": "on",
     "editor.formatOnSave": true,
+    "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
     "terminal.integrated.macOptionClickForcesSelection": true,

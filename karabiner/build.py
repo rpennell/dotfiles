@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Layer tables -> karabiner/layers.json + vscode/keybindings.json.  Run: python3 karabiner/build.py
+"""Layer tables -> karabiner/layers.json + vscode/keybindings.json + keyboard/toucan.keymap.
+Run: python3 karabiner/build.py
 
-Prototype of the Toucan layers on a built-in Mac keyboard. Layers are sticky: tap the trigger,
-press ONE key, back to normal. Any key not in the layer cancels it (and is swallowed).
-Key names are Karabiner's; VS_KEY translates the few that VS Code spells differently.
+One set of MAC/APP/CODE tables feeds the Karabiner test bench (built-in Mac keyboard), VS Code and
+the Toucan firmware. Layers are sticky: tap the trigger, press ONE key, back to normal. Any key not
+in the layer cancels it (and is swallowed). A layer key sits where its letter sits on BASE, so the
+tables may only use keys that exist on the Toucan BASE layer (GRID below; no brackets, no digits).
+Key names are Karabiner's; VS_KEY and ZMK_KEY translate the ones the others spell differently.
 """
 import json
 import pathlib
+import shutil
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C, O, S, K = "left_command", "left_option", "left_shift", "left_control"
@@ -33,8 +38,8 @@ APP = ("caps_lock", {
         "z": "undo", "x": "cut", "c": "copy", "v": "paste", "a": "select all",
         "r": "reload", "q": "quit", "comma": "settings"}.items()},
     "y": ("redo", "z", [C, S]),
-    "open_bracket": ("prev tab", "open_bracket", [C, S]),
-    "close_bracket": ("next tab", "close_bracket", [C, S]),
+    "h": ("prev tab", "open_bracket", [C, S]),
+    "l": ("next tab", "close_bracket", [C, S]),
 })
 # key -> (label, VS Code command). r is taken by an existing binding, so rename is n ("name").
 CODE_CMDS = {
@@ -58,14 +63,14 @@ CODE_CMDS = {
     "k": ("prev problem", "editor.action.marker.prevInFiles"),
     "m": ("problems", "workbench.actions.view.problems"),
     "s": ("split", "workbench.action.splitEditor"),
-    "open_bracket": ("back", "workbench.action.navigateBack"),
-    "close_bracket": ("forward", "workbench.action.navigateForward"),
+    "z": ("back", "workbench.action.navigateBack"),
+    "x": ("forward", "workbench.action.navigateForward"),
 }
 CODE = ("right_command", {k: (label, k, CODE_MODS) for k, (label, _) in CODE_CMDS.items()})
 LAYERS = {"MAC": MAC, "APP": APP, "CODE": CODE}
 
-SHOW = {"spacebar": "space", "comma": ",", "slash": "/", "open_bracket": "[", "close_bracket": "]"}
-VS_KEY = {"slash": "/", "open_bracket": "[", "close_bracket": "]"}
+SHOW = {"spacebar": "space", "comma": ",", "slash": "/"}
+VS_KEY = {"slash": "/"}
 # Hand-made bindings carried over from before the reset.
 KEPT = [
     {"key": "ctrl+1", "command": "-workbench.action.openEditorAtIndex1"},
@@ -101,6 +106,118 @@ def manipulators():
     return triggers + keys + fallbacks  # order matters: first match wins
 
 
+# ---- Toucan (ZMK). Board: beekeeb Toucan, 42 keys, 3x6 + 3 thumbs per side. ----
+# Layer order matters: the board's trackpad scrolls while layer 1 or 2 is held (toucan.dtsi).
+ZMK_LAYERS = ["BASE", "NAV", "SYM", "MAC", "APP", "CODE"]
+ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
+ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
+           "left_arrow": "LEFT", "right_arrow": "RIGHT", "up_arrow": "UP", "down_arrow": "DOWN",
+           "grave_accent_and_tilde": "GRAVE", "open_bracket": "LBKT", "close_bracket": "RBKT"}
+# Which Karabiner key each of the 42 positions is on BASE ("-" = not a table key).
+GRID = """
+    -  q  w  e  r  t      y  u  i      o       p          -
+    -  a  s  d  f  g      h  j  k      l       semicolon  quote
+    -  z  x  c  v  b      n  m  comma  period  slash      tab
+                -  -  spacebar      -  -  -
+"""
+# Hand-written layers. Thumbs hold NAV (left) and SYM (right); everything else is a tap.
+HAND = {
+    "BASE": """
+        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
+        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+        &sk LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp TAB
+                          &sk LGUI  &lt NAV ESC  &kp SPACE      &kp RET  &mo SYM  &kp BSPC
+    """,
+    # right hand: columns are left/down/up/right; rows are line+page, arrows, word+document.
+    # left hand: sticky modifiers on the home row, Bluetooth on top, volume on the bottom.
+    "NAV": """
+        &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp LG(LEFT)  &kp PG_DN     &kp PG_UP   &kp LG(RIGHT)  &none  &kp DEL
+        &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &kp LEFT      &kp DOWN      &kp UP      &kp RIGHT      &none  &none
+        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &kp LA(LEFT)  &kp LG(DOWN)  &kp LG(UP)  &kp LA(RIGHT)  &none  &none
+                                                    &trans        &trans        &trans            &trans        &trans        &trans
+    """,
+    # numbers on the home row, their shifted symbols directly above, brackets below.
+    "SYM": """
+        &kp TILDE  &kp EXCL  &kp AT    &kp HASH   &kp DLLR  &kp PRCNT      &kp CARET  &kp AMPS  &kp STAR   &kp LPAR  &kp RPAR  &kp UNDER
+        &kp GRAVE  &kp N1    &kp N2    &kp N3     &kp N4    &kp N5         &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
+        &kp PIPE   &kp BSLH  &kp PLUS  &kp EQUAL  &kp LBRC  &kp RBRC       &kp LBKT   &kp RBKT  &kp COMMA  &kp DOT   &kp FSLH  &trans
+                                       &trans     &trans    &trans         &trans     &trans    &trans
+    """,
+}
+ZMK_HEAD = """\
+// GENERATED by karabiner/build.py. Edit the tables there and rerun; do not edit this file.
+// Changes made in ZMK Studio live on the keyboard only and hide this file until "Restore stock".
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+DEFINES
+
+// Tuning knobs. sl: how long an armed MAC/APP/CODE layer waits for its one key.
+&sl { release-after-ms = <2000>; };
+// lt: the NAV thumb is esc on a tap. "balanced" = NAV once another key goes down and up under it.
+&lt { flavor = "balanced"; tapping-term-ms = <200>; };
+
+/ {
+  keymap {
+    compatible = "zmk,keymap";
+
+LAYERS
+    extra_1 { status = "reserved"; };
+  };
+};
+"""
+
+
+def zmk_kp(key, mods):
+    out = ZMK_KEY.get(key) or (key.upper() if key.isalpha() else "N" + key)
+    for m in reversed(mods):
+        out = f"{ZMK_MOD[m]}({out})"
+    return "&kp " + out
+
+
+def zmk_keymap():
+    rows = [r.split() for r in GRID.strip().splitlines()]
+    assert [len(r) for r in rows] == [12, 12, 12, 6], "GRID is not 3x12 + 6"
+    out = ""
+    for name in ZMK_LAYERS:
+        if name in HAND:
+            body = HAND[name].rstrip().strip("\n")
+            assert body.count("&") == 42, f"{name}: not 42 bindings"
+        else:
+            table = LAYERS[name][1]
+            missing = set(table) - {k for r in rows for k in r}
+            assert not missing, f"{name}: {missing} not on the Toucan BASE layer"
+            cells = [[zmk_kp(*table[k][1:]) if k in table else "&none" for k in r] for r in rows]
+            width = max(len(c) for r in cells for c in r) + 2
+            lines = ["".join(c.ljust(width) for c in r).rstrip() for r in cells]
+            lines[3] = " " * (3 * width) + lines[3]
+            legend = "  ".join(f"{SHOW.get(k, k)}={v[0]}" for k, v in table.items())
+            body = "\n".join(" " * 8 + line for line in [f"// {legend}"] + lines)
+        out += (f'    {name.lower()} {{\n      display-name = "{name}";\n      bindings = <\n'
+                f"{body}\n      >;\n    }};\n\n")
+    defines = "\n".join(f"#define {n} {i}" for i, n in enumerate(ZMK_LAYERS))
+    return ZMK_HEAD.replace("DEFINES", defines).replace("LAYERS\n", out)
+
+
+def draw_layers():
+    """keyboard/layers.svg: the printable picture, drawn from the generated keymap."""
+    # keymap-drawer shows these labels instead of the raw chords (JSON is valid YAML)
+    labels = {zmk_kp(out, mods): label for _, table in LAYERS.values() for label, out, mods in table.values()}
+    labels["&studio_unlock"] = "Studio unlock"
+    cfg = ROOT / "keyboard/keymap_drawer.yaml"
+    cfg.write_text(json.dumps({"parse_config": {"raw_binding_map": labels}}, indent=1) + "\n")
+    if not shutil.which("uvx"):
+        return print("skipped keyboard/layers.svg: uvx not found (https://docs.astral.sh/uv/)")
+    km = ["uvx", "--from", "keymap-drawer", "keymap", "-c", str(cfg)]
+    parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
+                            check=True, capture_output=True).stdout
+    ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
+    svg = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho], input=parsed,
+                         check=True, capture_output=True).stdout
+    (ROOT / "keyboard/layers.svg").write_bytes(svg)
+
+
 def main():
     rule = {"description": "Sticky layers: right_option=MAC, caps_lock=APP, right_command=CODE",
             "manipulators": manipulators()}
@@ -109,6 +226,8 @@ def main():
     binds = KEPT + [{"key": "ctrl+alt+cmd+" + VS_KEY.get(k, k), "command": cmd}
                     for k, (_, cmd) in CODE_CMDS.items()]
     (ROOT / "vscode/keybindings.json").write_text(json.dumps(binds, indent=4) + "\n")
+    (ROOT / "keyboard/toucan.keymap").write_text(zmk_keymap())
+    draw_layers()
 
     # self-check: one binding per CODE key, no clash with kept bindings, no key doubles as a trigger
     chords = [b["key"] for b in binds if not b["command"].startswith("-")]

@@ -9,3 +9,4 @@ ms-python.debugpy
 ms-vscode-remote.remote-ssh
 ms-vscode-remote.remote-containers
 ms-azuretools.vscode-containers
+charliermarsh.ruff

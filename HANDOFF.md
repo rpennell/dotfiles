@@ -1,64 +1,44 @@
 # Handoff — start here
 
-Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sources/dotfiles`).
+Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 
-## Done
-- Repo created: work tree `~/sources/dotfiles`, git data `~/repos/dotfiles.git`. Local only, no remote.
-- Live VS Code config copied to `vscode/snapshot-2026-11-25/` (settings, keybindings, extension list).
-- `git/config` written, tested (`git get`, `git adopt`), and included from `~/.gitconfig`.
-- `agents/global.md` symlinked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` (neither existed).
-- `docs/design.md` written as a proposal. `vscode/settings.json` + extension lists drafted.
+## Done and checked
+- Ryan approved `docs/design.md` and the handoff plan as a whole ("everything approved").
+- Board verified from `github.com/beekeeb/zmk-keyboard-toucan` (commit 7154e01): **ZMK** v0.3,
+  42 keys, 3x6 + 3 thumbs, ZMK Studio enabled, trackpad scrolls while layer 1 or 2 is held.
+- `karabiner/build.py` now also generates `keyboard/toucan.keymap` (6 layers) and
+  `keyboard/layers.svg`. keymap-drawer parses the keymap; the picture shows command names.
+- `install.sh personal --prune` was run on this Mac: live `settings.json` is a symlink to the repo,
+  extensions equal `shared.txt` + `personal.txt` (vscode-neovim and 15 others removed, ruff added).
+  Rollback: `vscode/snapshot-2026-11-25/` and `settings.json.bak-dotfiles-*` beside the live file.
 
-## Karabiner prototype (2026-11-25, untested)
-- `karabiner/build.py` generates `karabiner/layers.json` (linked into
-  `~/.config/karabiner/assets/complex_modifications/`) and `vscode/keybindings.json`.
-- **Live `keybindings.json` is now a symlink to the repo file** (26 bindings: 4 kept + 22 CODE keys).
-- Ryan still has to: `brew install --cask karabiner-elements`, approve the driver + Input
-  Monitoring, then Complex Modifications > Add predefined rule > enable "Sticky layers".
-- Never run on real hardware. First things to check: the on-screen label appears
-  (`set_notification_message`), an unmapped key cancels the layer, right_command/right_option still
-  work when held. Then get Ryan's verdict on key choices before porting to ZMK.
+## Not verified
+- **The firmware has never been built.** `keyboard/west.yml` + `.github/workflows/toucan.yml` are
+  written from ZMK's reusable workflow but only run once the repo is on GitHub. Expect to fix the
+  first run. Behaviour names (`&sl`, `&sk`, `&lt` flavor) are from memory of the ZMK docs.
+- Nothing has been typed on the Toucan or through Karabiner. Key choices are untested by hand.
+- "Toucan2": the public repo does not mention a v2. If the order page names another firmware repo,
+  repoint `keyboard/west.yml`.
+- `projectManager.git.baseFolders` accepting `~`: still unconfirmed.
 
-## NOT done (nothing live was changed except the two bullets above)
-- VS Code is untouched: old settings, Neovim extension and old profiles are all still active.
-- No Toucan keymap file, no install script. VS Code settings/extensions/profiles not reset.
-- No GitHub repo. No existing repo migrated to `~/repos`.
-
-## Ask Ryan first (unanswered)
-0. **Did the Karabiner test work** (caps lock then `s` saves; label appears)? Is the Toucan2 **ZMK or QMK**?
-   He wrote "z/qmk"; the keymap format depends on it.
-1. **Where does it hurt, and in which movement?** Asked twice, not answered. Decides thumb vs edge
-   layer keys and whether sticky modifiers are enough.
-2. **Approve `docs/design.md`** — especially the items marked *(my call)*: SYM layer, sticky edge
-   keys, no home-row mods, plain `cmd` thumb key on BASE.
-3. **Git split:** is "work tree in `~/sources`, `.git` data in `~/repos`" what he meant? The other
-   reading is bare repos in `~/repos` with `git worktree` checkouts in `~/sources`.
-4. **GitHub:** private repo on his personal account with the work account invited, or public?
-   Which account name is the work one?
-5. **Work profile:** which extensions and languages does work need? `vscode/extensions/work.txt`
-   does not exist yet.
-6. Python formatter: ruff or black? (Currently configured to one that is not installed.)
-
-## Verify before writing the keymap
-- "Toucan2": the public Beekeeb repo (`github.com/beekeeb/zmk-keyboard-toucan`) is ZMK, 42 keys,
-  trackpad + display. It does not mention a v2. Confirm the exact board and firmware repo from the
-  order page, then read its default `.keymap` for the real key count per thumb cluster and which
-  half has the trackpad. The sketch in the design doc assumes 3x6+3.
-- ZMK behaviours planned: `&sl` (sticky layer), `&sk` (sticky mod), `&mo` on thumbs. Check names
-  against current ZMK docs.
-- `keymap-drawer` for the printable layer picture: confirm it parses this board's layout.
-- `projectManager.git.baseFolders` accepting `~`: confirm in the extension's README.
+## Only Ryan can do
+1. VS Code: turn Settings Sync off (Command Palette > "Settings Sync: Turn Off"), then delete the
+   "Dev Ops" and "React" profiles (gear > Profiles). No CLI exists for either.
+2. Karabiner is installed but has never been opened (no `karabiner.json`). Open it, approve the
+   driver + Input Monitoring, Complex Modifications > Add predefined rule > "Sticky layers".
+   Test: caps lock then `s` saves; the label appears; right cmd then `p` opens a file in VS Code.
+3. GitHub: private repo with the work account invited, or public? Which account? (`gh` is not
+   installed here.) Pushing is what triggers the firmware build.
+4. Where does it hurt, and in which movement? Still unanswered; decides the shift key (design doc,
+   "Decided while building").
+5. Which extensions does work need? `vscode/extensions/work.txt` does not exist; `install.sh work`
+   installs the shared list only until it does.
 
 ## Next steps, in order
-1. Get answers 0-3. Fix whatever the Karabiner test shows. Update `docs/design.md`.
-2. Fork the board's ZMK config into `keyboard/` (or as a submodule); write the six layers.
-3. DONE via `karabiner/build.py` (22 CODE keys). Was: write `vscode/keybindings.json` for the CODE layer: one `ctrl+alt+cmd+<key>` per command, about
-   20 commands to start (file switch, terminal, sidebar, go to definition, rename, problems, git).
-4. Write `install.sh`: symlink settings + keybindings into the Default profile, create Personal and
-   Work profiles inheriting them, install extensions per list. Idempotent, backs up first.
-5. Run it on this Mac (this is the VS Code reset: confirm with Ryan right before; turn Settings
-   Sync off; uninstall vscode-neovim; delete "Dev Ops" and "React" profiles).
-6. Generate the layer SVG; commit.
-7. Create the GitHub repo and push (needs answer 4). Clone on the work Mac with `git get`.
-8. Optional: `git adopt` the other repos one at a time
-   (`opal` has linked worktrees: run `git worktree repair` after, and prune the stale `/private/tmp` ones first).
+1. After answer 3: create the repo, push, fix the Actions build until it produces three `.uf2`
+   files (left, right, settings_reset).
+2. Flash both halves. Feel-test the list in `docs/design.md`; change tables in
+   `karabiner/build.py`, rerun, push.
+3. Work Mac: `git get <url>`, `./install.sh work`.
+4. Optional: `git adopt` the other repos one at a time (`opal` has linked worktrees: prune the
+   stale `/private/tmp` ones first, run `git worktree repair` after).

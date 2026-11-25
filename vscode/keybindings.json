@@ -98,11 +98,11 @@
         "command": "workbench.action.splitEditor"
     },
     {
-        "key": "ctrl+alt+cmd+[",
+        "key": "ctrl+alt+cmd+z",
         "command": "workbench.action.navigateBack"
     },
     {
-        "key": "ctrl+alt+cmd+]",
+        "key": "ctrl+alt+cmd+x",
         "command": "workbench.action.navigateForward"
     }
 ]

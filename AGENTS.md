@@ -22,8 +22,12 @@ docs/design.md          design + rejected approaches
 HANDOFF.md              state, open questions, next steps
 agents/global.md        -> ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md
 git/config              included from ~/.gitconfig (git get / git adopt)
-karabiner/build.py      layer tables -> layers.json + vscode/keybindings.json (edit here, rerun)
-vscode/settings.json    clean baseline (NOT applied yet)
+karabiner/build.py      layer tables -> layers.json, vscode/keybindings.json, keyboard/toucan.keymap
+                        and keyboard/layers.svg (edit here, rerun; never edit the generated files)
+keyboard/               Toucan ZMK config: generated keymap, west.yml, build.yaml, layer picture
+.github/workflows/      builds the Toucan firmware on push (needs the repo on GitHub)
+install.sh              ./install.sh personal|work [--prune]: links + VS Code extensions
+vscode/settings.json    clean baseline, live via symlink
 vscode/extensions/      shared / personal / work lists
 vscode/snapshot-*/      pre-reset copy of the live config (rollback source)
 ```

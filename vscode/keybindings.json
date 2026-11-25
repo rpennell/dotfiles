@@ -1,0 +1,108 @@
+[
+    {
+        "key": "ctrl+1",
+        "command": "-workbench.action.openEditorAtIndex1"
+    },
+    {
+        "key": "ctrl+1",
+        "command": "workbench.action.toggleMaximizedAuxiliaryBar"
+    },
+    {
+        "key": "cmd+shift+a",
+        "command": "workbench.action.openAgentsWindow",
+        "when": "!isSessionsWindow"
+    },
+    {
+        "key": "ctrl+alt+cmd+r",
+        "command": "workbench.action.chat.agentHost.reloadAgentConfiguration",
+        "args": "claude"
+    },
+    {
+        "key": "ctrl+alt+cmd+p",
+        "command": "workbench.action.quickOpen"
+    },
+    {
+        "key": "ctrl+alt+cmd+c",
+        "command": "workbench.action.showCommands"
+    },
+    {
+        "key": "ctrl+alt+cmd+t",
+        "command": "workbench.action.terminal.toggleTerminal"
+    },
+    {
+        "key": "ctrl+alt+cmd+e",
+        "command": "workbench.view.explorer"
+    },
+    {
+        "key": "ctrl+alt+cmd+g",
+        "command": "workbench.view.scm"
+    },
+    {
+        "key": "ctrl+alt+cmd+f",
+        "command": "workbench.action.findInFiles"
+    },
+    {
+        "key": "ctrl+alt+cmd+b",
+        "command": "workbench.action.toggleSidebarVisibility"
+    },
+    {
+        "key": "ctrl+alt+cmd+a",
+        "command": "workbench.action.openAgentsWindow"
+    },
+    {
+        "key": "ctrl+alt+cmd+d",
+        "command": "editor.action.revealDefinition"
+    },
+    {
+        "key": "ctrl+alt+cmd+u",
+        "command": "editor.action.goToReferences"
+    },
+    {
+        "key": "ctrl+alt+cmd+n",
+        "command": "editor.action.rename"
+    },
+    {
+        "key": "ctrl+alt+cmd+o",
+        "command": "workbench.action.gotoSymbol"
+    },
+    {
+        "key": "ctrl+alt+cmd+i",
+        "command": "editor.action.quickFix"
+    },
+    {
+        "key": "ctrl+alt+cmd+/",
+        "command": "editor.action.commentLine"
+    },
+    {
+        "key": "ctrl+alt+cmd+h",
+        "command": "workbench.action.previousEditor"
+    },
+    {
+        "key": "ctrl+alt+cmd+l",
+        "command": "workbench.action.nextEditor"
+    },
+    {
+        "key": "ctrl+alt+cmd+j",
+        "command": "editor.action.marker.nextInFiles"
+    },
+    {
+        "key": "ctrl+alt+cmd+k",
+        "command": "editor.action.marker.prevInFiles"
+    },
+    {
+        "key": "ctrl+alt+cmd+m",
+        "command": "workbench.actions.view.problems"
+    },
+    {
+        "key": "ctrl+alt+cmd+s",
+        "command": "workbench.action.splitEditor"
+    },
+    {
+        "key": "ctrl+alt+cmd+[",
+        "command": "workbench.action.navigateBack"
+    },
+    {
+        "key": "ctrl+alt+cmd+]",
+        "command": "workbench.action.navigateForward"
+    }
+]

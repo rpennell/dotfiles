@@ -9,9 +9,19 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
 - `agents/global.md` symlinked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` (neither existed).
 - `docs/design.md` written as a proposal. `vscode/settings.json` + extension lists drafted.
 
+## Karabiner prototype (2026-11-25, untested)
+- `karabiner/build.py` generates `karabiner/layers.json` (linked into
+  `~/.config/karabiner/assets/complex_modifications/`) and `vscode/keybindings.json`.
+- **Live `keybindings.json` is now a symlink to the repo file** (26 bindings: 4 kept + 22 CODE keys).
+- Ryan still has to: `brew install --cask karabiner-elements`, approve the driver + Input
+  Monitoring, then Complex Modifications > Add predefined rule > enable "Sticky layers".
+- Never run on real hardware. First things to check: the on-screen label appears
+  (`set_notification_message`), an unmapped key cancels the layer, right_command/right_option still
+  work when held. Then get Ryan's verdict on key choices before porting to ZMK.
+
 ## NOT done (nothing live was changed except the two bullets above)
 - VS Code is untouched: old settings, Neovim extension and old profiles are all still active.
-- No keymap file (Karabiner dropped 2026-11-25: firmware only), no `keybindings.json`, no install script.
+- No Toucan keymap file, no install script. VS Code settings/extensions/profiles not reset.
 - No GitHub repo. No existing repo migrated to `~/repos`.
 
 ## Ask Ryan first (unanswered)

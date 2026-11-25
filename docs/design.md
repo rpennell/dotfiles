@@ -64,12 +64,16 @@ Ryan finds unlabeled bindings confusing. Generate a picture of every layer from 
 with `keymap-drawer` and keep the SVG in this repo; print it. The diagram is built from the same
 file the firmware is, so it cannot drift.
 
-## Built-in Mac keyboard
+## Built-in Mac keyboard: Karabiner prototype
 
-Decided 2026-11-25: **no Karabiner, no host remapper.** Layers exist only in the Toucan's firmware.
-A MacBook's built-in keyboard cannot run ZMK/QMK, so it stays a plain keyboard: standard shortcuts
-work, and the CODE chords (`ctrl+alt+cmd+<key>`) can be typed by hand in a pinch. The Toucan is
-wireless and pairs with several computers, so the same board serves the personal and work Mac.
+Decided 2026-11-25 (supersedes "no Karabiner" from earlier the same day): **test the layers with
+Karabiner-Elements first**, on this Mac and the work Mac, then port the verified layout to the
+Toucan firmware. Karabiner is the test bench, not the end state.
+
+`karabiner/build.py` holds the layer tables and generates `karabiner/layers.json` and
+`vscode/keybindings.json`, so the CODE keys cannot drift between the two. Triggers on the laptop
+*(my call)*: `right_option` tap = MAC, `caps_lock` = APP, `right_command` tap = CODE. Layers are
+sticky (tap, one key, done); an on-screen label lists the layer's keys while it is armed.
 
 ## VS Code
 

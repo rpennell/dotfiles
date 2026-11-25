@@ -1,0 +1,1911 @@
+{
+ "title": "dotfiles layers (Toucan prototype)",
+ "rules": [
+  {
+   "description": "Sticky layers: right_option=MAC, caps_lock=APP, right_command=CODE",
+   "manipulators": [
+    {
+     "type": "basic",
+     "from": {
+      "key_code": "right_option",
+      "modifiers": {
+       "optional": [
+        "any"
+       ]
+      }
+     },
+     "to": [
+      {
+       "key_code": "right_option"
+      }
+     ],
+     "to_if_alone": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 1
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": "MAC:  space Spotlight   tab last app   h desktop left   l desktop right   k Mission Control   j app windows   w next window   f fullscreen   s screenshot area   a screenshot menu   e emoji   q lock"
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "from": {
+      "key_code": "caps_lock",
+      "modifiers": {
+       "optional": [
+        "any"
+       ]
+      }
+     },
+     "to": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 2
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": "APP:  s save   f find   w close   t new tab   n new   o open   z undo   x cut   c copy   v paste   a select all   r reload   q quit   , settings   y redo   [ prev tab   ] next tab"
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "from": {
+      "key_code": "right_command",
+      "modifiers": {
+       "optional": [
+        "any"
+       ]
+      }
+     },
+     "to": [
+      {
+       "key_code": "right_command"
+      }
+     ],
+     "to_if_alone": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 3
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": "CODE:  p open file   c commands   t terminal   e explorer   g git   f search all   b sidebar   a agents   d definition   u usages   n rename   o symbol   i quick fix   / comment   h prev tab   l next tab   j next problem   k prev problem   m problems   s split   [ back   ] forward"
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "spacebar"
+     },
+     "to": [
+      {
+       "key_code": "spacebar",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "tab"
+     },
+     "to": [
+      {
+       "key_code": "tab",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "h"
+     },
+     "to": [
+      {
+       "key_code": "left_arrow",
+       "modifiers": [
+        "left_control"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "l"
+     },
+     "to": [
+      {
+       "key_code": "right_arrow",
+       "modifiers": [
+        "left_control"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "k"
+     },
+     "to": [
+      {
+       "key_code": "up_arrow",
+       "modifiers": [
+        "left_control"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "j"
+     },
+     "to": [
+      {
+       "key_code": "down_arrow",
+       "modifiers": [
+        "left_control"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "w"
+     },
+     "to": [
+      {
+       "key_code": "grave_accent_and_tilde",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "f"
+     },
+     "to": [
+      {
+       "key_code": "f",
+       "modifiers": [
+        "left_control",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "s"
+     },
+     "to": [
+      {
+       "key_code": "4",
+       "modifiers": [
+        "left_command",
+        "left_shift"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "a"
+     },
+     "to": [
+      {
+       "key_code": "5",
+       "modifiers": [
+        "left_command",
+        "left_shift"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "e"
+     },
+     "to": [
+      {
+       "key_code": "spacebar",
+       "modifiers": [
+        "left_control",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "key_code": "q"
+     },
+     "to": [
+      {
+       "key_code": "q",
+       "modifiers": [
+        "left_control",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "s"
+     },
+     "to": [
+      {
+       "key_code": "s",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "f"
+     },
+     "to": [
+      {
+       "key_code": "f",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "w"
+     },
+     "to": [
+      {
+       "key_code": "w",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "t"
+     },
+     "to": [
+      {
+       "key_code": "t",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "n"
+     },
+     "to": [
+      {
+       "key_code": "n",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "o"
+     },
+     "to": [
+      {
+       "key_code": "o",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "z"
+     },
+     "to": [
+      {
+       "key_code": "z",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "x"
+     },
+     "to": [
+      {
+       "key_code": "x",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "c"
+     },
+     "to": [
+      {
+       "key_code": "c",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "v"
+     },
+     "to": [
+      {
+       "key_code": "v",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "a"
+     },
+     "to": [
+      {
+       "key_code": "a",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "r"
+     },
+     "to": [
+      {
+       "key_code": "r",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "q"
+     },
+     "to": [
+      {
+       "key_code": "q",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "comma"
+     },
+     "to": [
+      {
+       "key_code": "comma",
+       "modifiers": [
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "y"
+     },
+     "to": [
+      {
+       "key_code": "z",
+       "modifiers": [
+        "left_command",
+        "left_shift"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "open_bracket"
+     },
+     "to": [
+      {
+       "key_code": "open_bracket",
+       "modifiers": [
+        "left_command",
+        "left_shift"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "key_code": "close_bracket"
+     },
+     "to": [
+      {
+       "key_code": "close_bracket",
+       "modifiers": [
+        "left_command",
+        "left_shift"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "p"
+     },
+     "to": [
+      {
+       "key_code": "p",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "c"
+     },
+     "to": [
+      {
+       "key_code": "c",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "t"
+     },
+     "to": [
+      {
+       "key_code": "t",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "e"
+     },
+     "to": [
+      {
+       "key_code": "e",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "g"
+     },
+     "to": [
+      {
+       "key_code": "g",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "f"
+     },
+     "to": [
+      {
+       "key_code": "f",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "b"
+     },
+     "to": [
+      {
+       "key_code": "b",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "a"
+     },
+     "to": [
+      {
+       "key_code": "a",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "d"
+     },
+     "to": [
+      {
+       "key_code": "d",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "u"
+     },
+     "to": [
+      {
+       "key_code": "u",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "n"
+     },
+     "to": [
+      {
+       "key_code": "n",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "o"
+     },
+     "to": [
+      {
+       "key_code": "o",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "i"
+     },
+     "to": [
+      {
+       "key_code": "i",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "slash"
+     },
+     "to": [
+      {
+       "key_code": "slash",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "h"
+     },
+     "to": [
+      {
+       "key_code": "h",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "l"
+     },
+     "to": [
+      {
+       "key_code": "l",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "j"
+     },
+     "to": [
+      {
+       "key_code": "j",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "k"
+     },
+     "to": [
+      {
+       "key_code": "k",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "m"
+     },
+     "to": [
+      {
+       "key_code": "m",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "s"
+     },
+     "to": [
+      {
+       "key_code": "s",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "open_bracket"
+     },
+     "to": [
+      {
+       "key_code": "open_bracket",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "key_code": "close_bracket"
+     },
+     "to": [
+      {
+       "key_code": "close_bracket",
+       "modifiers": [
+        "left_control",
+        "left_option",
+        "left_command"
+       ]
+      },
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 1
+      }
+     ],
+     "from": {
+      "any": "key_code"
+     },
+     "to": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 2
+      }
+     ],
+     "from": {
+      "any": "key_code"
+     },
+     "to": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    },
+    {
+     "type": "basic",
+     "conditions": [
+      {
+       "type": "variable_if",
+       "name": "layer",
+       "value": 3
+      }
+     ],
+     "from": {
+      "any": "key_code"
+     },
+     "to": [
+      {
+       "set_variable": {
+        "name": "layer",
+        "value": 0
+       }
+      },
+      {
+       "set_notification_message": {
+        "id": "layer",
+        "text": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

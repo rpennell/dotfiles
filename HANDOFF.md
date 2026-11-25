@@ -25,6 +25,8 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
 - No GitHub repo. No existing repo migrated to `~/repos`.
 
 ## Ask Ryan first (unanswered)
+0. **Did the Karabiner test work** (caps lock then `s` saves; label appears)? Is the Toucan2 **ZMK or QMK**?
+   He wrote "z/qmk"; the keymap format depends on it.
 1. **Where does it hurt, and in which movement?** Asked twice, not answered. Decides thumb vs edge
    layer keys and whether sticky modifiers are enough.
 2. **Approve `docs/design.md`** — especially the items marked *(my call)*: SYM layer, sticky edge
@@ -48,9 +50,9 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
 - `projectManager.git.baseFolders` accepting `~`: confirm in the extension's README.
 
 ## Next steps, in order
-1. Get answers 1-3. Update `docs/design.md`.
+1. Get answers 0-3. Fix whatever the Karabiner test shows. Update `docs/design.md`.
 2. Fork the board's ZMK config into `keyboard/` (or as a submodule); write the six layers.
-3. Write `vscode/keybindings.json` for the CODE layer: one `ctrl+alt+cmd+<key>` per command, about
+3. DONE via `karabiner/build.py` (22 CODE keys). Was: write `vscode/keybindings.json` for the CODE layer: one `ctrl+alt+cmd+<key>` per command, about
    20 commands to start (file switch, terminal, sidebar, go to definition, rename, problems, git).
 4. Write `install.sh`: symlink settings + keybindings into the Default profile, create Personal and
    Work profiles inheriting them, install extensions per list. Idempotent, backs up first.

@@ -1,0 +1,118 @@
+{
+    "workbench.editorAssociations": {
+        "*.ipynb": "jupyter.notebook.ipynb",
+        "git-rebase-todo": "gitlens.rebase"
+    },
+    "[python]": {
+        "editor.formatOnType": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+    "explorer.confirmDragAndDrop": false,
+    "editor.wordWrap": "on",
+    "notebook.output.textLineLimit": 60,
+    "jupyter.askForKernelRestart": false,
+    "git.enableSmartCommit": true,
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "workbench.panel.defaultLocation": "right",
+    "git.autofetch": true,
+    "explorer.confirmDelete": false,
+    "settingsSync.ignoredExtensions": [
+        "gatechedtools.angelia"
+    ],
+    "editor.renderWhitespace": "none",
+    "notebook.find.scope": {
+        "markupSource": true,
+        "markupPreview": true,
+        "codeSource": true,
+        "codeOutput": true
+    },
+    "workbench.startupEditor": "none",
+    "remote.autoForwardPortsSource": "hybrid",
+    "telemetry.telemetryLevel": "off",
+    "gitlens.telemetry.enabled": false,
+    "AREPL.telemetry": false,
+    "go.lintTool": "golangci-lint",
+    "go.lintFlags": [
+        "--fast",
+        "--allow-parallel-runners"
+    ],
+    "go.testFlags": [
+        "-count=1"
+    ],
+    "[go]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "golang.go",
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "always",
+            "source.fixAll": "always",
+        }
+    },
+    "go.toolsManagement.autoUpdate": true,
+    "chat.commandCenter.enabled": false,
+    "chat.focusWindowOnConfirmation": false,
+    "remote.SSH.experimental.chat": false,
+    "github.copilot.enable": {
+        "*": false
+    },
+    "github.copilot.editor.enableAutoCompletions": false,
+    "github.copilot.editor.enableCodeActions": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "github.copilot.renameSuggestions.triggerAutomatically": false,
+    "chat.commandCenter.enabled": false,
+    "telemetry.feedback.enabled": false,
+    "workbench.secondarySideBar.showLabels": false,
+    "codeium.enableConfig": {
+        "*": true,
+        "plaintext": true
+    },
+    "editor.formatOnSave": true,
+    "codeium.enableCodeLens": false,
+    "vscode-neovim.useWSL": true,
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "telemetry.editStats.enabled": false,
+    "terminal.integrated.inheritEnv": false,
+    "terminal.integrated.macOptionClickForcesSelection": true,
+    "workbench.preferredHighContrastColorTheme": "Better Solarized Dark",
+    "workbench.preferredHighContrastLightColorTheme": "Better Solarized Light",
+    "workbench.colorTheme": "Solarized Dark",
+    "workbench.preferredDarkColorTheme": "Better Solarized Dark",
+    "workbench.preferredLightColorTheme": "Better Solarized Light",
+    "roo-cline.allowedCommands": [
+        "git log",
+        "git diff",
+        "git show"
+    ],
+    "roo-cline.deniedCommands": [],
+    "projectManager.git.baseFolders": [
+        "/Users/rpennell/sources"
+    ],
+    "makefile.configureOnOpen": false,
+    "acp.agents": {
+        "Claude Code": null,
+        "GitHub Copilot": null,
+        "Gemini CLI": null,
+        "Qwen Code": null,
+        "Auggie CLI": null,
+        "Qoder CLI": null,
+        "Codex CLI": null,
+        "OpenCode": null,
+        "OpenClaw": null,
+        "Kiro CLI": null,
+        "Hermes Agent": null
+    },
+    "chat.agent.sandbox.network.allowLocalNetwork": true,
+    "chat.agent.enabled": true,
+    "chat.titleBar.openInAgentsWindow.enabled": true,
+    "chat.agentHost.codexAgent.enabled": true,
+    "chat.agentHost.allowSignedOutWhenUsable": true,
+    "chat.agentHost.claudeAgent.enabled": true,
+    "chat.editor.codex.preferAgentHost": true,
+    "chat.defaultToCopilotHarness": false,
+    "chat.editor.preferCopilotHarness": false,
+    "chat.editor.localAgent.enabled": false,
+    "claudeCode.preferredLocation": "panel",
+    "editor.accessibilitySupport": "off"
+}

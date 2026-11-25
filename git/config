@@ -1,0 +1,11 @@
+# Shared git config. Wire in with:  git config --global include.path ~/sources/dotfiles/git/config
+# No user.name/email here: identity differs between the personal and work Mac.
+[init]
+	defaultBranch = main
+[alias]
+	# git get <url> [name] : work tree -> ~/sources/<name>, git data -> ~/repos/<name>.git
+	# (git ignores aliases named after builtins, so `git clone` itself cannot be overridden)
+	get = "!f() { n=${2:-$(basename \"$1\" .git)}; mkdir -p \"$HOME/repos\" && git clone --separate-git-dir=\"$HOME/repos/$n.git\" \"$1\" \"$HOME/sources/$n\"; }; f"
+	# git adopt : inside an existing repo, move its .git directory to ~/repos/<name>.git
+	# Repos with linked worktrees need `git worktree repair` afterwards.
+	adopt = "!f() { top=$(git rev-parse --show-toplevel) && mkdir -p \"$HOME/repos\" && git init -q --separate-git-dir=\"$HOME/repos/$(basename \"$top\").git\" \"$top\"; }; f"

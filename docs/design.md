@@ -66,10 +66,10 @@ file the firmware is, so it cannot drift.
 
 ## Built-in Mac keyboard
 
-Layers on a laptop keyboard need **Karabiner-Elements** (one JSON file, kept here). It installs a
-system driver that needs admin approval, so work IT may refuse it. Plan: mirror only MAC/APP/CODE
-with caps lock as the layer key; without Karabiner the CODE chords and all standard shortcuts still
-work by hand.
+Decided 2026-11-25: **no Karabiner, no host remapper.** Layers exist only in the Toucan's firmware.
+A MacBook's built-in keyboard cannot run ZMK/QMK, so it stays a plain keyboard: standard shortcuts
+work, and the CODE chords (`ctrl+alt+cmd+<key>`) can be typed by hand in a pinch. The Toucan is
+wireless and pairs with several computers, so the same board serves the personal and work Mac.
 
 ## VS Code
 

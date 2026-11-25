@@ -11,7 +11,7 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
 
 ## NOT done (nothing live was changed except the two bullets above)
 - VS Code is untouched: old settings, Neovim extension and old profiles are all still active.
-- No keymap file, no Karabiner file, no `keybindings.json`, no install script.
+- No keymap file (Karabiner dropped 2026-11-25: firmware only), no `keybindings.json`, no install script.
 - No GitHub repo. No existing repo migrated to `~/repos`.
 
 ## Ask Ryan first (unanswered)
@@ -26,7 +26,6 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
 5. **Work profile:** which extensions and languages does work need? `vscode/extensions/work.txt`
    does not exist yet.
 6. Python formatter: ruff or black? (Currently configured to one that is not installed.)
-7. Is Karabiner-Elements allowed on the work Mac?
 
 ## Verify before writing the keymap
 - "Toucan2": the public Beekeeb repo (`github.com/beekeeb/zmk-keyboard-toucan`) is ZMK, 42 keys,
@@ -49,5 +48,5 @@ Last session: 2026-11-25 (run from the `opal` repo; start the next one in `~/sou
    Sync off; uninstall vscode-neovim; delete "Dev Ops" and "React" profiles).
 6. Generate the layer SVG; commit.
 7. Create the GitHub repo and push (needs answer 4). Clone on the work Mac with `git get`.
-8. Optional: `karabiner/` for the built-in keyboard; `git adopt` the other repos one at a time
+8. Optional: `git adopt` the other repos one at a time
    (`opal` has linked worktrees: run `git worktree repair` after, and prune the stale `/private/tmp` ones first).

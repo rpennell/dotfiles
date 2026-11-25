@@ -9,7 +9,7 @@ Read `HANDOFF.md` (current state, next steps) and `docs/design.md` (the why) bef
   stretch, even if it is "standard".
 - **Scope by layer:** MAC sends only system shortcuts, APP only cross-app standard shortcuts, CODE
   only `ctrl+alt+cmd+<key>`. Do not mix scopes on one layer.
-- **Must work with nothing installed on the Mac** beyond VS Code. Karabiner is optional extra.
+- **Must work with nothing installed on the Mac** beyond VS Code. No Karabiner or other host remapper (Ryan, 2026-11-25).
 - Add bindings; do not remove VS Code's defaults (fallback on a plain keyboard).
 - Config files here are the source; live copies are symlinks. Never edit under `~/Library`.
 - `vscode/settings.json` stays strict JSON (no comments, no trailing commas).

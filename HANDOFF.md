@@ -23,9 +23,10 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 
 ## Only Ryan can do
 1. VS Code: delete the "Dev Ops" and "React" profiles (gear > Profiles). Settings Sync is off.
-2. Karabiner is installed but has never been opened (no `karabiner.json`). Open it, approve the
-   driver + Input Monitoring, Complex Modifications > Add predefined rule > "Sticky layers".
-   Test: caps lock then `s` saves; the label appears; right cmd then `p` opens a file in VS Code.
+2. Test the layers on the laptop: Karabiner menu bar icon > profile **Layers** (approve the driver
+   and Input Monitoring if asked). Caps lock then `s` saves; right cmd then `p` opens a file in
+   VS Code. Back to a plain Mac: same menu > **Default**. After changing a table:
+   `python3 karabiner/build.py && ./install.sh personal`.
 3. Decide how the work Mac gets this repo. Work can log in to its GHE only, not github.com.
    A github.com repo cannot be linked to a GHE account. Options: make the GitHub repo public and
    clone it at work over https with no login (read-only there), or push a copy to GHE from home

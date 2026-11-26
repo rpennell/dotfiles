@@ -82,14 +82,16 @@ Consequences in the keymap:
   on NAV `f` (for shift+arrow selection).
 - **Esc** gave up that key: it is a tap of the NAV thumb (hold = NAV).
 - **Ctrl, alt, cmd, shift** are sticky on the NAV home row (`a s d f`). `cmd` is also a sticky thumb.
-- **SYM** has numbers on the home row, their shifted symbols directly above, brackets below.
+- **SYM** (layer 2 as Ryan counts, right after QWERTY): programming symbols on the left hand,
+  a number pad on the right (Ryan, 2026-11-25). Which hand gets which is *(my call)*: digits went
+  to the hand that hurts more because symbols are typed more often in code.
 - **NAV** right hand: arrows on `i j k l`, word left/right on `u o`, line start/end on `m .`,
   page up/down on `p ;`. Left hand also carries Bluetooth (top) and volume (bottom). No F-keys yet.
 - **MAC/APP/CODE keys sit on the same letter as in the Karabiner test**, so a layer can only use
   keys that exist on BASE. Brackets do not, so APP prev/next tab are `j`/`l` and CODE
   back/forward are `z`/`x`.
 - An armed sticky layer times out after 2 s (`&sl` in the keymap header).
-- NAV and SYM must stay layers 1 and 2: the board's trackpad scrolls while either is held.
+- SYM and NAV must stay the two layers after BASE: the trackpad scrolls while either is held.
 
 ## Labels
 
@@ -104,7 +106,8 @@ Karabiner-Elements first**, on this Mac and the work Mac, then port the verified
 Toucan firmware. Karabiner is the test bench, not the end state.
 
 `karabiner/build.py` holds the layer tables and generates `karabiner/layers.json`,
-`vscode/keybindings.json` and `keyboard/toucan.keymap`, so the keys cannot drift between the three. Triggers on the laptop
+`vscode/keybindings.json` and `keyboard/toucan.keymap`, so the keys cannot drift between the three. The rule lives in its own Karabiner profile, **Layers**; the **Default** profile is a plain Mac,
+so the menu bar icon is the off switch (`install.sh` writes the profile). Triggers on the laptop
 *(my call)*: `right_option` tap = MAC, `caps_lock` = APP, `right_command` tap = CODE. Layers are
 sticky (tap, one key, done); an on-screen label lists the layer's keys while it is armed.
 

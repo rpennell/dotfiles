@@ -12,6 +12,7 @@ import json
 import pathlib
 import shutil
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 C, O, S, K = "left_command", "left_option", "left_shift", "left_control"
@@ -108,8 +109,8 @@ def manipulators():
 
 
 # ---- Toucan (ZMK). Board: beekeeb Toucan, 42 keys, 3x6 + 3 thumbs per side. ----
-# Layer order matters: the board's trackpad scrolls while layer 1 or 2 is held (toucan.dtsi).
-ZMK_LAYERS = ["BASE", "NAV", "SYM", "MAC", "APP", "CODE"]
+# SYM and NAV must be layers 1 and 2: the board's trackpad scrolls while either is held (toucan.dtsi).
+ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
 ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
 ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
            "left_arrow": "LEFT", "right_arrow": "RIGHT", "up_arrow": "UP", "down_arrow": "DOWN",
@@ -140,13 +141,15 @@ HAND = {
         &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &none      &none
                                                     &trans        &trans        &trans            &trans &trans        &trans
     """,
-    # numbers on the home row, their shifted symbols directly above, brackets below.
+    # left hand: programming symbols, pairs side by side, most used on the home row.
+    # right hand: number pad (0 under the pinky, . below it) plus the four leftover symbols.
     # SYM is sticky: tap it then one key, or hold it for a run of digits.
+    # Not here because BASE + shift already types them: < > ? : "
     "SYM": """
-        &kp TILDE  &kp EXCL  &kp AT    &kp HASH   &kp DLLR  &kp PRCNT      &kp CARET  &kp AMPS  &kp STAR   &kp LPAR  &kp RPAR  &kp UNDER
-        &kp GRAVE  &kp N1    &kp N2    &kp N3     &kp N4    &kp N5         &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
-        &kp PIPE   &kp BSLH  &kp PLUS  &kp EQUAL  &kp LBRC  &kp RBRC       &kp LBKT   &kp RBKT  &kp COMMA  &kp DOT   &kp FSLH  &trans
-                                       &trans     &trans    &trans         &trans     &trans    &trans
+        &kp TILDE  &kp EXCL  &kp AT    &kp LBRC  &kp RBRC  &kp CARET      &none  &kp N7  &kp N8  &kp N9  &kp HASH  &kp GRAVE
+        &kp UNDER  &kp MINUS &kp EQUAL &kp LPAR  &kp RPAR  &kp STAR       &none  &kp N4  &kp N5  &kp N6  &kp N0    &kp DLLR
+        &kp PIPE   &kp BSLH  &kp PLUS  &kp LBKT  &kp RBKT  &kp AMPS       &none  &kp N1  &kp N2  &kp N3  &kp DOT   &kp PRCNT
+                                       &trans    &trans    &trans         &trans &trans  &trans
     """,
 }
 ZMK_HEAD = """\
@@ -223,9 +226,27 @@ def draw_layers():
     (ROOT / "keyboard/layers.svg").write_bytes(svg)
 
 
+def karabiner_profile(rule):
+    """Put the rule in a 'Layers' profile of the live karabiner.json. 'Default' stays untouched, so
+    the Karabiner menu bar icon is the off switch: pick Default and the Mac is plain again."""
+    path = pathlib.Path.home() / ".config/karabiner/karabiner.json"
+    kb = {"virtual_hid_keyboard": {"keyboard_type_v2": "ansi"}}
+    cfg = json.loads(path.read_text()) if path.exists() else {"profiles": [{"name": "Default", "selected": True, **kb}]}
+    layers = next((p for p in cfg["profiles"] if p["name"] == "Layers"), None)
+    if layers is None:
+        layers = {"name": "Layers", "selected": False, **kb}
+        cfg["profiles"].append(layers)
+    layers["complex_modifications"] = {**layers.get("complex_modifications", {}), "rules": [rule]}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cfg, indent=4) + "\n")
+    print(f"Karabiner profile 'Layers' updated in {path}")
+
+
 def main():
     rule = {"description": "Sticky layers: right_option=MAC, caps_lock=APP, right_command=CODE",
             "manipulators": manipulators()}
+    if sys.argv[1:] == ["karabiner-profile"]:
+        return karabiner_profile(rule)
     out = {"title": "dotfiles layers (Toucan prototype)", "rules": [rule]}
     (ROOT / "karabiner/layers.json").write_text(json.dumps(out, indent=1) + "\n")
     binds = KEPT + [{"key": "ctrl+alt+cmd+" + VS_KEY.get(k, k), "command": cmd}

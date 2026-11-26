@@ -1,6 +1,7 @@
 #!/bin/sh
 # Wire this repo into a Mac. Safe to rerun.   ./install.sh personal|work [--prune]
-#   links    VS Code settings + keybindings, agent notes, Karabiner layer rule, git aliases
+#   links    VS Code settings + keybindings, agent notes, git aliases
+#   writes   the Karabiner "Layers" profile (only if Karabiner is installed)
 #   installs vscode/extensions/shared.txt + <role>.txt into VS Code's Default profile
 #   --prune  also uninstalls every extension that is on neither list
 # A replaced file is kept next to the link as <name>.bak-dotfiles-<timestamp>.
@@ -24,7 +25,8 @@ link vscode/settings.json "$user/settings.json"
 link vscode/keybindings.json "$user/keybindings.json"
 link agents/global.md "$HOME/.claude/CLAUDE.md"
 link agents/global.md "$HOME/.codex/AGENTS.md"
-link karabiner/layers.json "$HOME/.config/karabiner/assets/complex_modifications/dotfiles-layers.json"
+# Karabiner test bench: the layers live in their own profile; "Default" stays a plain Mac.
+[ -d /Applications/Karabiner-Elements.app ] && python3 "$repo/karabiner/build.py" karabiner-profile
 git config --global --get-all include.path | grep -qxF "~/sources/dotfiles/git/config" ||
     git config --global --add include.path "~/sources/dotfiles/git/config"
 

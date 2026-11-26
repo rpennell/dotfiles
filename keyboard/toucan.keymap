@@ -5,8 +5,8 @@
 #include <dt-bindings/zmk/bt.h>
 
 #define BASE 0
-#define NAV 1
-#define SYM 2
+#define SYM 1
+#define NAV 2
 #define MAC 3
 #define APP 4
 #define CODE 5
@@ -30,6 +30,16 @@
       >;
     };
 
+    sym {
+      display-name = "SYM";
+      bindings = <
+        &kp TILDE  &kp EXCL  &kp AT    &kp LBRC  &kp RBRC  &kp CARET      &none  &kp N7  &kp N8  &kp N9  &kp HASH  &kp GRAVE
+        &kp UNDER  &kp MINUS &kp EQUAL &kp LPAR  &kp RPAR  &kp STAR       &none  &kp N4  &kp N5  &kp N6  &kp N0    &kp DLLR
+        &kp PIPE   &kp BSLH  &kp PLUS  &kp LBKT  &kp RBKT  &kp AMPS       &none  &kp N1  &kp N2  &kp N3  &kp DOT   &kp PRCNT
+                                       &trans    &trans    &trans         &trans &trans  &trans
+      >;
+    };
+
     nav {
       display-name = "NAV";
       bindings = <
@@ -37,16 +47,6 @@
         &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &none  &kp LEFT      &kp DOWN  &kp RIGHT      &kp PG_DN  &none
         &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &none      &none
                                                     &trans        &trans        &trans            &trans &trans        &trans
-      >;
-    };
-
-    sym {
-      display-name = "SYM";
-      bindings = <
-        &kp TILDE  &kp EXCL  &kp AT    &kp HASH   &kp DLLR  &kp PRCNT      &kp CARET  &kp AMPS  &kp STAR   &kp LPAR  &kp RPAR  &kp UNDER
-        &kp GRAVE  &kp N1    &kp N2    &kp N3     &kp N4    &kp N5         &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
-        &kp PIPE   &kp BSLH  &kp PLUS  &kp EQUAL  &kp LBRC  &kp RBRC       &kp LBKT   &kp RBKT  &kp COMMA  &kp DOT   &kp FSLH  &trans
-                                       &trans     &trans    &trans         &trans     &trans    &trans
       >;
     };
 

@@ -13,9 +13,8 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
   Rollback: `vscode/snapshot-2026-11-25/` and `settings.json.bak-dotfiles-*` beside the live file.
 
 ## Not verified
-- **The firmware has never been built.** `keyboard/west.yml` + `.github/workflows/toucan.yml` are
-  written from ZMK's reusable workflow but only run once the repo is on GitHub. Expect to fix the
-  first run. Behaviour names (`&sl`, `&sk`, `&lt` flavor) are from memory of the ZMK docs.
+- The firmware **builds** on GitHub Actions (private repo `rpennell/dotfiles`, three `.uf2` files),
+  but it has never been flashed. Behaviour on the board is untested.
 - Nothing has been typed on the Toucan or through Karabiner. Key choices are untested by hand.
 - "Toucan2": the public repo does not mention a v2. If the order page names another firmware repo,
   repoint `keyboard/west.yml`.
@@ -34,8 +33,7 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 4. Decide on Colemak-DH or similar (design doc, "What to unload").
 
 ## Next steps, in order
-1. After answer 3: create the repo, push, fix the Actions build until it produces three `.uf2`
-   files (left, right, settings_reset).
+1. Download the build: `gh run download -R rpennell/dotfiles -D ~/Downloads/toucan-firmware`.
 2. Flash both halves. Feel-test the list in `docs/design.md`; change tables in
    `karabiner/build.py`, rerun, push.
 3. Work Mac: `git get <url>`, `./install.sh work`.

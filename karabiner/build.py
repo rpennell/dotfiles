@@ -21,10 +21,10 @@ CODE_MODS = [K, O, C]  # reserved chord: nothing in macOS or VS Code uses ctrl+a
 MAC = ("right_option", {
     "spacebar": ("Spotlight", "spacebar", [C]),
     "tab": ("last app", "tab", [C]),
-    "h": ("desktop left", "left_arrow", [K]),
+    "j": ("desktop left", "left_arrow", [K]),
     "l": ("desktop right", "right_arrow", [K]),
-    "k": ("Mission Control", "up_arrow", [K]),
-    "j": ("app windows", "down_arrow", [K]),
+    "i": ("Mission Control", "up_arrow", [K]),
+    "k": ("app windows", "down_arrow", [K]),
     "w": ("next window", "grave_accent_and_tilde", [C]),
     "f": ("fullscreen", "f", [K, C]),
     "s": ("screenshot area", "4", [C, S]),
@@ -38,9 +38,10 @@ APP = ("caps_lock", {
         "z": "undo", "x": "cut", "c": "copy", "v": "paste", "a": "select all",
         "r": "reload", "q": "quit", "comma": "settings"}.items()},
     "y": ("redo", "z", [C, S]),
-    "h": ("prev tab", "open_bracket", [C, S]),
+    "j": ("prev tab", "open_bracket", [C, S]),
     "l": ("next tab", "close_bracket", [C, S]),
 })
+# Directions are always the inverted T i/j/k/l: the index never leaves its home column for them.
 # key -> (label, VS Code command). r is taken by an existing binding, so rename is n ("name").
 CODE_CMDS = {
     "p": ("open file", "workbench.action.quickOpen"),
@@ -55,12 +56,12 @@ CODE_CMDS = {
     "u": ("usages", "editor.action.goToReferences"),
     "n": ("rename", "editor.action.rename"),
     "o": ("symbol", "workbench.action.gotoSymbol"),
-    "i": ("quick fix", "editor.action.quickFix"),
+    "q": ("quick fix", "editor.action.quickFix"),
     "slash": ("comment", "editor.action.commentLine"),
-    "h": ("prev tab", "workbench.action.previousEditor"),
+    "j": ("prev tab", "workbench.action.previousEditor"),
     "l": ("next tab", "workbench.action.nextEditor"),
-    "j": ("next problem", "editor.action.marker.nextInFiles"),
-    "k": ("prev problem", "editor.action.marker.prevInFiles"),
+    "k": ("next problem", "editor.action.marker.nextInFiles"),
+    "i": ("prev problem", "editor.action.marker.prevInFiles"),
     "m": ("problems", "workbench.actions.view.problems"),
     "s": ("split", "workbench.action.splitEditor"),
     "z": ("back", "workbench.action.navigateBack"),
@@ -120,23 +121,27 @@ GRID = """
     -  z  x  c  v  b      n  m  comma  period  slash      tab
                 -  -  spacebar      -  -  -
 """
-# Hand-written layers. Thumbs hold NAV (left) and SYM (right); everything else is a tap.
+# Hand-written layers. Built around where it hurts, worst first: index sideways reach (the inner
+# columns t g b / y h n), index presses, thumb spread, and the right hand more than the left.
+# So: nothing new goes on an inner column, each thumb's most-used key is its middle (resting) key,
+# the one held thumb key (NAV) is the left tucked one, and SYM is a tap, not a hold.
 HAND = {
     "BASE": """
         &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
         &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
         &sk LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp TAB
-                          &sk LGUI  &lt NAV ESC  &kp SPACE      &kp RET  &mo SYM  &kp BSPC
+                          &lt NAV ESC  &kp SPACE  &sk LGUI      &kp RET  &kp BSPC  &sl SYM
     """,
-    # right hand: columns are left/down/up/right; rows are line+page, arrows, word+document.
-    # left hand: sticky modifiers on the home row, Bluetooth on top, volume on the bottom.
+    # right hand: arrows on the inverted T i/j/k/l, word moves beside up, line ends below, pages on
+    # the pinky. left hand: sticky modifiers on the home row, Bluetooth on top, volume below.
     "NAV": """
-        &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp LG(LEFT)  &kp PG_DN     &kp PG_UP   &kp LG(RIGHT)  &none  &kp DEL
-        &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &kp LEFT      &kp DOWN      &kp UP      &kp RIGHT      &none  &none
-        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &kp LA(LEFT)  &kp LG(DOWN)  &kp LG(UP)  &kp LA(RIGHT)  &none  &none
-                                                    &trans        &trans        &trans            &trans        &trans        &trans
+        &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &kp PG_UP  &kp DEL
+        &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &none  &kp LEFT      &kp DOWN  &kp RIGHT      &kp PG_DN  &none
+        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &none      &none
+                                                    &trans        &trans        &trans            &trans &trans        &trans
     """,
     # numbers on the home row, their shifted symbols directly above, brackets below.
+    # SYM is sticky: tap it then one key, or hold it for a run of digits.
     "SYM": """
         &kp TILDE  &kp EXCL  &kp AT    &kp HASH   &kp DLLR  &kp PRCNT      &kp CARET  &kp AMPS  &kp STAR   &kp LPAR  &kp RPAR  &kp UNDER
         &kp GRAVE  &kp N1    &kp N2    &kp N3     &kp N4    &kp N5         &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
@@ -153,7 +158,7 @@ ZMK_HEAD = """\
 
 DEFINES
 
-// Tuning knobs. sl: how long an armed MAC/APP/CODE layer waits for its one key.
+// Tuning knobs. sl: how long an armed MAC/APP/CODE/SYM layer waits for its one key.
 &sl { release-after-ms = <2000>; };
 // lt: the NAV thumb is esc on a tap. "balanced" = NAV once another key goes down and up under it.
 &lt { flavor = "balanced"; tapping-term-ms = <200>; };

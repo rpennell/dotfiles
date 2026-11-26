@@ -29,7 +29,7 @@
       {
        "set_notification_message": {
         "id": "layer",
-        "text": "MAC:  space Spotlight   tab last app   h desktop left   l desktop right   k Mission Control   j app windows   w next window   f fullscreen   s screenshot area   a screenshot menu   e emoji   q lock"
+        "text": "MAC:  space Spotlight   tab last app   j desktop left   l desktop right   i Mission Control   k app windows   w next window   f fullscreen   s screenshot area   a screenshot menu   e emoji   q lock"
        }
       }
      ]
@@ -54,7 +54,7 @@
       {
        "set_notification_message": {
         "id": "layer",
-        "text": "APP:  s save   f find   w close   t new tab   n new   o open   z undo   x cut   c copy   v paste   a select all   r reload   q quit   , settings   y redo   h prev tab   l next tab"
+        "text": "APP:  s save   f find   w close   t new tab   n new   o open   z undo   x cut   c copy   v paste   a select all   r reload   q quit   , settings   y redo   j prev tab   l next tab"
        }
       }
      ]
@@ -84,7 +84,7 @@
       {
        "set_notification_message": {
         "id": "layer",
-        "text": "CODE:  p open file   c commands   t terminal   e explorer   g git   f search all   b sidebar   a agents   d definition   u usages   n rename   o symbol   i quick fix   / comment   h prev tab   l next tab   j next problem   k prev problem   m problems   s split   z back   x forward"
+        "text": "CODE:  p open file   c commands   t terminal   e explorer   g git   f search all   b sidebar   a agents   d definition   u usages   n rename   o symbol   q quick fix   / comment   j prev tab   l next tab   k next problem   i prev problem   m problems   s split   z back   x forward"
        }
       }
      ]
@@ -165,7 +165,7 @@
       }
      ],
      "from": {
-      "key_code": "h"
+      "key_code": "j"
      },
      "to": [
       {
@@ -231,7 +231,7 @@
       }
      ],
      "from": {
-      "key_code": "k"
+      "key_code": "i"
      },
      "to": [
       {
@@ -264,7 +264,7 @@
       }
      ],
      "from": {
-      "key_code": "j"
+      "key_code": "k"
      },
      "to": [
       {
@@ -996,7 +996,7 @@
       }
      ],
      "from": {
-      "key_code": "h"
+      "key_code": "j"
      },
      "to": [
       {
@@ -1484,11 +1484,11 @@
       }
      ],
      "from": {
-      "key_code": "i"
+      "key_code": "q"
      },
      "to": [
       {
-       "key_code": "i",
+       "key_code": "q",
        "modifiers": [
         "left_control",
         "left_option",
@@ -1554,11 +1554,11 @@
       }
      ],
      "from": {
-      "key_code": "h"
+      "key_code": "j"
      },
      "to": [
       {
-       "key_code": "h",
+       "key_code": "j",
        "modifiers": [
         "left_control",
         "left_option",
@@ -1624,11 +1624,11 @@
       }
      ],
      "from": {
-      "key_code": "j"
+      "key_code": "k"
      },
      "to": [
       {
-       "key_code": "j",
+       "key_code": "k",
        "modifiers": [
         "left_control",
         "left_option",
@@ -1659,11 +1659,11 @@
       }
      ],
      "from": {
-      "key_code": "k"
+      "key_code": "i"
      },
      "to": [
       {
-       "key_code": "k",
+       "key_code": "i",
        "modifiers": [
         "left_control",
         "left_option",

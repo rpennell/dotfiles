@@ -11,7 +11,7 @@
 #define APP 4
 #define CODE 5
 
-// Tuning knobs. sl: how long an armed MAC/APP/CODE layer waits for its one key.
+// Tuning knobs. sl: how long an armed MAC/APP/CODE/SYM layer waits for its one key.
 &sl { release-after-ms = <2000>; };
 // lt: the NAV thumb is esc on a tap. "balanced" = NAV once another key goes down and up under it.
 &lt { flavor = "balanced"; tapping-term-ms = <200>; };
@@ -26,17 +26,17 @@
         &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
         &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
         &sk LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp TAB
-                          &sk LGUI  &lt NAV ESC  &kp SPACE      &kp RET  &mo SYM  &kp BSPC
+                          &lt NAV ESC  &kp SPACE  &sk LGUI      &kp RET  &kp BSPC  &sl SYM
       >;
     };
 
     nav {
       display-name = "NAV";
       bindings = <
-        &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp LG(LEFT)  &kp PG_DN     &kp PG_UP   &kp LG(RIGHT)  &none  &kp DEL
-        &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &kp LEFT      &kp DOWN      &kp UP      &kp RIGHT      &none  &none
-        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &kp LA(LEFT)  &kp LG(DOWN)  &kp LG(UP)  &kp LA(RIGHT)  &none  &none
-                                                    &trans        &trans        &trans            &trans        &trans        &trans
+        &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &kp PG_UP  &kp DEL
+        &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &none  &kp LEFT      &kp DOWN  &kp RIGHT      &kp PG_DN  &none
+        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &none      &none
+                                                    &trans        &trans        &trans            &trans &trans        &trans
       >;
     };
 
@@ -53,9 +53,9 @@
     mac {
       display-name = "MAC";
       bindings = <
-        // space=Spotlight  tab=last app  h=desktop left  l=desktop right  k=Mission Control  j=app windows  w=next window  f=fullscreen  s=screenshot area  a=screenshot menu  e=emoji  q=lock
-        &none              &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &none              &none              &none              &none
-        &none              &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(UP)         &kp LC(RIGHT)      &none              &none
+        // space=Spotlight  tab=last app  j=desktop left  l=desktop right  i=Mission Control  k=app windows  w=next window  f=fullscreen  s=screenshot area  a=screenshot menu  e=emoji  q=lock
+        &none              &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &kp LC(UP)         &none              &none              &none
+        &none              &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &none
         &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp LG(TAB)
                                                                  &none              &none              &kp LG(SPACE)      &none              &none              &none
       >;
@@ -64,9 +64,9 @@
     app {
       display-name = "APP";
       bindings = <
-        // s=save  f=find  w=close  t=new tab  n=new  o=open  z=undo  x=cut  c=copy  v=paste  a=select all  r=reload  q=quit  ,=settings  y=redo  h=prev tab  l=next tab
+        // s=save  f=find  w=close  t=new tab  n=new  o=open  z=undo  x=cut  c=copy  v=paste  a=select all  r=reload  q=quit  ,=settings  y=redo  j=prev tab  l=next tab
         &none             &kp LG(Q)         &kp LG(W)         &none             &kp LG(R)         &kp LG(T)         &kp LG(LS(Z))     &none             &none             &kp LG(O)         &none             &none
-        &none             &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(LS(RBKT))  &none             &none
+        &none             &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &none
         &none             &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &none             &kp LG(N)         &none             &kp LG(COMMA)     &none             &none             &none
                                                               &none             &none             &none             &none             &none             &none
       >;
@@ -75,9 +75,9 @@
     code {
       display-name = "CODE";
       bindings = <
-        // p=open file  c=commands  t=terminal  e=explorer  g=git  f=search all  b=sidebar  a=agents  d=definition  u=usages  n=rename  o=symbol  i=quick fix  /=comment  h=prev tab  l=next tab  j=next problem  k=prev problem  m=problems  s=split  z=back  x=forward
-        &none                 &none                 &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &none
-        &none                 &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &kp LC(LA(LG(H)))     &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &none
+        // p=open file  c=commands  t=terminal  e=explorer  g=git  f=search all  b=sidebar  a=agents  d=definition  u=usages  n=rename  o=symbol  q=quick fix  /=comment  j=prev tab  l=next tab  k=next problem  i=prev problem  m=problems  s=split  z=back  x=forward
+        &none                 &kp LC(LA(LG(Q)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &none
+        &none                 &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &none
         &none                 &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &none
                                                                           &none                 &none                 &none                 &none                 &none                 &none
       >;

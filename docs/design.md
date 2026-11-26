@@ -53,21 +53,41 @@ BASE as built (`keyboard/toucan.keymap`; every layer is drawn in `keyboard/layer
  MAC  q  w  e  r  t        y  u  i  o  p  CODE
  APP  a  s  d  f  g        h  j  k  l  ;  '
  sft  z  x  c  v  b        n  m  ,  .  /  tab
-      cmd  NAV/esc  spc    ent  SYM  bksp
+      NAV/esc  spc  cmd    ent  bksp  SYM
 ```
 
-### Decided while building (2026-11-25, not discussed; feel-test these first)
+### What to unload (Ryan, 2026-11-25), worst first
+
+1. Index finger reaching sideways: the inner columns `t g b` / `y h n`.
+2. Index finger presses in general.
+3. Thumb spread away from the index finger.
+4. Middle/ring spread (occasional). Right hand before left throughout. Pinkies are fine for taps.
+
+Consequences in the keymap:
+- **Directions are the inverted T `i j k l`** on NAV, MAC and CODE, never `h`. No layer puts
+  anything new on an inner column; NAV leaves `y h n` empty.
+- **Thumbs:** the middle key of each cluster is the resting one *(assumed, feel-test)*, so it gets
+  the most-used key: space left, backspace right. The only held thumb key is NAV, on the left
+  tucked key. **SYM is sticky** (tap, one symbol), so the right thumb never holds; hold it only for
+  a run of digits.
+- **Not done, biggest remaining lever:** QWERTY itself puts `t h n` (very common) on the inner
+  columns. A layout such as Colemak-DH removes most of that reach at the cost of weeks of
+  relearning. Ryan's decision; nothing here assumes it.
+- Still on an inner column because the letter is the mnemonic: APP `t n y`, CODE `t g b n`.
+  Move them by comfort if they hurt.
+
+### Decided while building (2026-11-25, not discussed; feel-test these)
 
 - **Shift** was missing from the sketch. It is a sticky tap on the bottom-left edge key, and again
-  on NAV `f` (for shift+arrow selection). If the pinky tap hurts, move it to a thumb.
+  on NAV `f` (for shift+arrow selection).
 - **Esc** gave up that key: it is a tap of the NAV thumb (hold = NAV).
 - **Ctrl, alt, cmd, shift** are sticky on the NAV home row (`a s d f`). `cmd` is also a sticky thumb.
 - **SYM** has numbers on the home row, their shifted symbols directly above, brackets below.
-- **NAV** right hand: columns are left/down/up/right; rows are line+page, arrows, word+document.
-  Left hand also carries Bluetooth (top row) and volume (bottom row). No F-keys yet.
+- **NAV** right hand: arrows on `i j k l`, word left/right on `u o`, line start/end on `m .`,
+  page up/down on `p ;`. Left hand also carries Bluetooth (top) and volume (bottom). No F-keys yet.
 - **MAC/APP/CODE keys sit on the same letter as in the Karabiner test**, so a layer can only use
-  keys that exist on BASE. Brackets do not, so APP prev/next tab moved to `h`/`l` and CODE
-  back/forward to `z`/`x`.
+  keys that exist on BASE. Brackets do not, so APP prev/next tab are `j`/`l` and CODE
+  back/forward are `z`/`x`.
 - An armed sticky layer times out after 2 s (`&sl` in the keymap header).
 - NAV and SYM must stay layers 1 and 2: the board's trackpad scrolls while either is held.
 
@@ -106,7 +126,11 @@ sticky (tap, one key, done); an on-screen label lists the layer's keys while it 
   - Go and Jupyter blocks — move to the Personal side or workspace settings if still wanted.
 - Extensions dropped: vscode-neovim, material-theme, the old test-explorer adapters,
   `vscode-docker` (replaced by `vscode-containers`), jupyter-keymap, the two extension packs.
-- Settings Sync should be turned off once this repo is the source, or the two will fight.
+- Settings Sync stays off: it writes the cloud copy of settings into the same live file this repo
+  symlinks, so the repo would change without a commit (and it cannot reach the work account anyway).
+- Per language: Go formats with `golang.go`, Rust with rust-analyzer, Python with ruff; all three
+  use VS Code's built-in Test Explorer (rust-analyzer's is switched on in settings). `.ndjson` /
+  `.jsonl` and `.env` are built into VS Code, no extension. Work adds Kubernetes, YAML, 1Password.
 
 ## Git: `~/sources` and `~/repos`
 

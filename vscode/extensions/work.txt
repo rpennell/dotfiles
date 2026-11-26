@@ -1,0 +1,3 @@
+ms-kubernetes-tools.vscode-kubernetes-tools
+redhat.vscode-yaml
+1Password.op-vscode

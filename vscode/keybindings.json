@@ -66,7 +66,7 @@
         "command": "workbench.action.gotoSymbol"
     },
     {
-        "key": "ctrl+alt+cmd+i",
+        "key": "ctrl+alt+cmd+q",
         "command": "editor.action.quickFix"
     },
     {
@@ -74,7 +74,7 @@
         "command": "editor.action.commentLine"
     },
     {
-        "key": "ctrl+alt+cmd+h",
+        "key": "ctrl+alt+cmd+j",
         "command": "workbench.action.previousEditor"
     },
     {
@@ -82,11 +82,11 @@
         "command": "workbench.action.nextEditor"
     },
     {
-        "key": "ctrl+alt+cmd+j",
+        "key": "ctrl+alt+cmd+k",
         "command": "editor.action.marker.nextInFiles"
     },
     {
-        "key": "ctrl+alt+cmd+k",
+        "key": "ctrl+alt+cmd+i",
         "command": "editor.action.marker.prevInFiles"
     },
     {

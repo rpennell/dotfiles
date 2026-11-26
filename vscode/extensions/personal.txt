@@ -2,6 +2,5 @@ jnoortheen.nix-ide
 arrterian.nix-env-selector
 coolbear.systemd-unit-file
 onlyati.quadlet-lsp
-golang.go
-rust-lang.rust-analyzer
 ms-toolsai.jupyter
+mkhl.direnv

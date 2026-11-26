@@ -22,17 +22,15 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 - `projectManager.git.baseFolders` accepting `~`: still unconfirmed.
 
 ## Only Ryan can do
-1. VS Code: turn Settings Sync off (Command Palette > "Settings Sync: Turn Off"), then delete the
-   "Dev Ops" and "React" profiles (gear > Profiles). No CLI exists for either.
+1. VS Code: delete the "Dev Ops" and "React" profiles (gear > Profiles). Settings Sync is off.
 2. Karabiner is installed but has never been opened (no `karabiner.json`). Open it, approve the
    driver + Input Monitoring, Complex Modifications > Add predefined rule > "Sticky layers".
    Test: caps lock then `s` saves; the label appears; right cmd then `p` opens a file in VS Code.
-3. GitHub: private repo with the work account invited, or public? Which account? (`gh` is not
-   installed here.) Pushing is what triggers the firmware build.
-4. Where does it hurt, and in which movement? Still unanswered; decides the shift key (design doc,
-   "Decided while building").
-5. Which extensions does work need? `vscode/extensions/work.txt` does not exist; `install.sh work`
-   installs the shared list only until it does.
+3. Decide how the work Mac gets this repo. Work can log in to its GHE only, not github.com.
+   A github.com repo cannot be linked to a GHE account. Options: make the GitHub repo public and
+   clone it at work over https with no login (read-only there), or push a copy to GHE from home
+   if GHE is reachable. Until then it is private on github.com.
+4. Decide on Colemak-DH or similar (design doc, "What to unload").
 
 ## Next steps, in order
 1. After answer 3: create the repo, push, fix the Actions build until it produces three `.uf2`

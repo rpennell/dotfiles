@@ -2,7 +2,6 @@ anthropic.claude-code
 eamodio.gitlens
 alefragnani.project-manager
 ginfuru.ginfuru-better-solarized-dark-theme
-mkhl.direnv
 ms-python.python
 ms-python.vscode-pylance
 ms-python.debugpy
@@ -10,3 +9,7 @@ ms-vscode-remote.remote-ssh
 ms-vscode-remote.remote-containers
 ms-azuretools.vscode-containers
 charliermarsh.ruff
+golang.go
+rust-lang.rust-analyzer
+ms-vscode-remote.remote-ssh-edit
+ms-vscode.remote-explorer

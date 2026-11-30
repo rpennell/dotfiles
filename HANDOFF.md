@@ -4,8 +4,9 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 
 ## Done and checked
 - Ryan approved `docs/design.md` and the handoff plan as a whole ("everything approved").
-- Board verified from `github.com/beekeeb/zmk-keyboard-toucan` (commit 7154e01): **ZMK** v0.3,
-  42 keys, 3x6 + 3 thumbs, ZMK Studio enabled, trackpad scrolls while layer 1 or 2 is held.
+- Board is a **Toucan2**: `github.com/beekeeb/zmk-keyboard-toucan2` (commit 6882c95), ZMK v0.3,
+  42 keys, Azoteq trackpad. The first build here used the Toucan1 repo by mistake and was never
+  flashed. Docs: docs.beekeeb.com/toucan2-keyboard. Reset button: on the XIAO module beside USB-C.
 - `karabiner/build.py` now also generates `keyboard/toucan.keymap` (6 layers) and
   `keyboard/layers.svg`. keymap-drawer parses the keymap; the picture shows command names.
 - `install.sh personal --prune` was run on this Mac: live `settings.json` is a symlink to the repo,
@@ -16,8 +17,6 @@ Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
 - The firmware **builds** on GitHub Actions (private repo `rpennell/dotfiles`, three `.uf2` files),
   but it has never been flashed. Behaviour on the board is untested.
 - Nothing has been typed on the Toucan or through Karabiner. Key choices are untested by hand.
-- "Toucan2": the public repo does not mention a v2. If the order page names another firmware repo,
-  repoint `keyboard/west.yml`.
 - `projectManager.git.baseFolders` accepting `~`: still unconfirmed.
 
 ## Only Ryan can do

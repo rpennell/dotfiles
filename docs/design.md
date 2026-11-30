@@ -1,7 +1,8 @@
 # Design: Toucan2 + macOS + VS Code
 
 Status: **approved by Ryan 2026-11-25** ("everything approved"), including the *(my call)* items.
-The board is verified against `beekeeb/zmk-keyboard-toucan`: ZMK, 42 keys, 3x6 + 3 thumbs.
+The board is a **Toucan2**: firmware repo `beekeeb/zmk-keyboard-toucan2` (not `…-toucan`, which is
+the older trackpad and must not be flashed on it). ZMK, 42 keys, 3x6 + 3 thumbs.
 Nothing has been typed on the real board yet; "Decided while building" below lists what to feel-test.
 
 ## Why
@@ -91,7 +92,9 @@ Consequences in the keymap:
   keys that exist on BASE. Brackets do not, so APP prev/next tab are `j`/`l` and CODE
   back/forward are `z`/`x`.
 - An armed sticky layer times out after 2 s (`&sl` in the keymap header).
-- SYM and NAV must stay the two layers after BASE: the trackpad scrolls while either is held.
+- Layer numbers are fixed by the board: the trackpad scrolls while layer 1 or 2 is held (SYM, NAV)
+  and a finger on the trackpad holds layer 4, so layer 4 is the stock **MOU** layer (thumbs are
+  mouse buttons while you touch the trackpad).
 
 ## Labels
 

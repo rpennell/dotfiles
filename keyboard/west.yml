@@ -1,30 +1,30 @@
-# West manifest for the Toucan firmware build (.github/workflows/toucan.yml).
-# Mirrors beekeeb/zmk-keyboard-toucan's own manifest and pulls that repo in as a module for the
+# West manifest for the Toucan2 firmware build (.github/workflows/toucan.yml).
+# Mirrors beekeeb/zmk-keyboard-toucan2's own manifest and pulls that repo in as a module for the
 # board definition, so only the keymap lives here. Bump the pinned revision to take board fixes.
 manifest:
-  defaults:
-    revision: v0.3
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
     - name: caksoylar
       url-base: https://github.com/caksoylar
-    - name: geeksville
-      url-base: https://github.com/geeksville
     - name: beekeeb
       url-base: https://github.com/beekeeb
   projects:
     - name: zmk
       remote: zmkfirmware
       import: app/west.yml
-    - name: cirque-input-module
-      remote: geeksville
-      revision: toucan
+      revision: v0.3
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3
-    - name: zmk-keyboard-toucan
+    - name: zmk_driver_azoteq
       remote: beekeeb
-      revision: 7154e0187128e493cd15785a18af1546419d5bb1
+      revision: main
+    - name: zmk-input-zoom
+      remote: beekeeb
+      revision: main
+    - name: zmk-keyboard-toucan2
+      remote: beekeeb
+      revision: 6882c95bec5be89988e90feb621f78a7511e9ed7
   self:
     path: keyboard

@@ -1,6 +1,30 @@
 # Handoff — start here
 
-Last session: 2026-11-25 (second session, run in `~/sources/dotfiles`).
+Last session: 2026-11-29, both halves flashed (branch `toucan-flash-keys`).
+
+## Flashing completed — 2026-11-29
+- macOS reported Toucan connected by Bluetooth and USB. Studio serial RPC works.
+- Actions run **46341038537**, commit **74d4d68**, built both halves using our custom keymap.
+- **Left flashed:** 685568-byte UF2; readback matched all 342784 application bytes exactly.
+- **Right flashed:** 387584-byte UF2; bootloader volume disconnected and the same right-half USB
+  identity returned. Right flash readback and post-update typing/trackpad feel-test remain unchecked.
+- Studio readback verified BASE/SYM/NAV/MAC/MOU/APP/CODE and both permanent NAV Flash bindings.
+- Permanent controls: hold leftmost left thumb (NAV/Esc); tap left Z to flash left, right / to flash
+  right. Connect the target half over USB, keep both powered, and flash right first for future updates.
+  See `docs/design.md` and the generated `keyboard/layers.svg`.
+- No reset button was used. Left entered bootloader with a temporary BASE Tab binding; right did
+  so with a temporary BASE J binding after earlier right / and top-right attempts had no effect.
+  The reason for those earlier attempts failing was not established. J and top-right CODE were
+  restored and read back; no temporary Flash overrides remain. Permanent NAV combinations still
+  need a deliberate physical test; their presence in the active keymap is verified.
+- Studio unlock in the new layout: hold leftmost left thumb, tap left bottom-left corner (Shift,
+  immediately left of Z), release. Z is Flash, not unlock.
+- Artifacts: `/tmp/toucan-firmware-46341038537/firmware/`; pre-flash backups:
+  `/tmp/toucan-left-before-flash.uf2`, `/tmp/toucan-right-before-flash.uf2` (temporary files).
+- Do not download the newest run indiscriminately: run 46338443325 omitted our keymap and built stock.
+- No settings reset was flashed; existing pairing was not intentionally cleared.
+
+## Earlier handoff (superseded by progress above)
 
 ## Done and checked
 - Ryan approved `docs/design.md` and the handoff plan as a whole ("everything approved").

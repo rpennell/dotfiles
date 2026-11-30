@@ -139,7 +139,7 @@ HAND = {
     "NAV": """
         &bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &kp LA(LEFT)  &kp UP    &kp LA(RIGHT)  &kp PG_UP  &kp DEL
         &none           &sk LCTRL     &sk LALT      &sk LGUI      &sk LSHFT     &none             &none  &kp LEFT      &kp DOWN  &kp RIGHT      &kp PG_DN  &none
-        &studio_unlock  &none         &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &none      &none
+        &studio_unlock  &bootloader   &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &bootloader &none
                                                     &trans        &trans        &trans            &trans &trans        &trans
     """,
     # left hand: programming symbols, pairs side by side, most used on the home row.
@@ -222,6 +222,7 @@ def draw_layers():
     # keymap-drawer shows these labels instead of the raw chords (JSON is valid YAML)
     labels = {zmk_kp(out, mods): label for _, table in LAYERS.values() for label, out, mods in table.values()}
     labels["&studio_unlock"] = "Studio unlock"
+    labels["&bootloader"] = "Flash half"
     cfg = ROOT / "keyboard/keymap_drawer.yaml"
     cfg.write_text(json.dumps({"parse_config": {"raw_binding_map": labels}}, indent=1) + "\n")
     if not shutil.which("uvx"):

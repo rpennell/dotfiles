@@ -144,3 +144,14 @@ Interpretation (approved 2026-11-25): each repo's work tree is `~/sources/<name>
 `~/repos/<name>.git`; the work tree holds a one-line `.git` file. Git has no global switch for this,
 so `git/config` adds `git get <url>` (clone that way) and `git adopt` (convert an existing repo).
 This repo is already laid out that way. Nothing else has been migrated.
+
+## Flashing without the reset button
+
+- Connect the half being flashed to the Mac with a USB data cable. Keep both halves powered.
+- Hold the **left half’s leftmost thumb key** (NAV/Esc). For the **left half**, tap **Z**
+  (bottom row, second key from the left); for the **right half**, tap **/**
+  (bottom row, second key from the right). Release both keys.
+- These NAV bindings use `&bootloader`, which acts on the half where Z or / was pressed.
+  The selected half mounts as `XIAO-BOOT`; copy its matching left/right UF2 there.
+- Flash the right half first when updating both, so the left half can still send the bootloader
+  command to the right half. No Bluetooth/settings reset is needed for a normal update.

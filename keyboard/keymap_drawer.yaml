@@ -52,7 +52,8 @@
    "&kp LC(LA(LG(S)))": "split",
    "&kp LC(LA(LG(Z)))": "back",
    "&kp LC(LA(LG(X)))": "forward",
-   "&studio_unlock": "Studio unlock"
+   "&studio_unlock": "Studio unlock",
+   "&bootloader": "Flash half"
   }
  }
 }

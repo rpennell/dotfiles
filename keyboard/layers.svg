@@ -599,6 +599,9 @@ path.combo {
 </g>
 <g transform="translate(90, 140)" class="key keypos-25">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">Flash</tspan><tspan x="0" dy="1.2em">half</tspan>
+</text>
 </g>
 <g transform="translate(150, 140)" class="key keypos-26">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -639,6 +642,9 @@ path.combo {
 </g>
 <g transform="translate(660, 140)" class="key keypos-34">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">Flash</tspan><tspan x="0" dy="1.2em">half</tspan>
+</text>
 </g>
 <g transform="translate(720, 140)" class="key keypos-35">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>

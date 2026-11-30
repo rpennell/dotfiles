@@ -53,7 +53,188 @@
    "&kp LC(LA(LG(Z)))": "back",
    "&kp LC(LA(LG(X)))": "forward",
    "&studio_unlock": "Studio unlock",
-   "&bootloader": "Flash half"
+   "&bootloader": "Flash half",
+   "&mkp LCLK": "Left click",
+   "&mkp RCLK": "Right click",
+   "&sk LGUI": {
+    "t": "Cmd",
+    "h": "sticky"
+   },
+   "&kp LG(LEFT)": "Line start",
+   "&kp LG(RIGHT)": "Line end",
+   "&mo INPUT": {
+    "t": "INPUT",
+    "h": "hold"
+   },
+   "&space_tab": {
+    "t": "Space",
+    "s": "Tab"
+   },
+   "&kp SPACE": "Space",
+   "&kp LSHFT": {
+    "t": "Shift",
+    "h": "hold"
+   },
+   "&tog MIRROR": {
+    "t": "Transpose",
+    "h": "toggle"
+   },
+   "&kp BSPC": "Backspace",
+   "&kp RET": "Enter",
+   "&base_tab": "Tab",
+   "&base_ret": "Enter",
+   "&base_bspc": "Backspace",
+   "&base_del": "Delete",
+   "&none": "\u2014",
+   "&out OUT_USB": "USB",
+   "&out OUT_BLE": "Bluetooth",
+   "&bt BT_CLR": {
+    "t": "Clear bond",
+    "h": "pair anew"
+   },
+   "&bt BT_SEL 0": "Device 1",
+   "&bt BT_SEL 1": "Device 2",
+   "&bt BT_SEL 2": "Device 3",
+   "&bt BT_SEL 3": "Device 4",
+   "&bt BT_SEL 4": "Device 5",
+   "&to BASE": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&select_m_base": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&to SYM": {
+    "t": "SYM",
+    "h": "select"
+   },
+   "&select_m_sym": {
+    "t": "SYM",
+    "h": "select"
+   },
+   "&to NAV": {
+    "t": "NAV",
+    "h": "select"
+   },
+   "&select_m_nav": {
+    "t": "NAV",
+    "h": "select"
+   },
+   "&to MAC": {
+    "t": "MAC",
+    "h": "select"
+   },
+   "&select_m_mac": {
+    "t": "MAC",
+    "h": "select"
+   },
+   "&to APP": {
+    "t": "APP",
+    "h": "select"
+   },
+   "&select_m_app": {
+    "t": "APP",
+    "h": "select"
+   },
+   "&to CODE": {
+    "t": "CODE",
+    "h": "select"
+   },
+   "&select_m_code": {
+    "t": "CODE",
+    "h": "select"
+   },
+   "&flash_target 1": "Flash RIGHT",
+   "&flash_target 0": "Flash LEFT",
+   "&input_1": {
+    "t": "BASE",
+    "s": "Device 1"
+   },
+   "&input_2": {
+    "t": "SYM",
+    "s": "Device 2"
+   },
+   "&input_3": {
+    "t": "NAV",
+    "s": "Device 3"
+   },
+   "&input_4": {
+    "t": "MAC",
+    "s": "Device 4"
+   },
+   "&input_5": {
+    "t": "APP",
+    "s": "Device 5"
+   },
+   "&input_13": {
+    "t": "CODE",
+    "s": "Flash RIGHT"
+   },
+   "&input_14": {
+    "t": "\u2014",
+    "s": "Flash LEFT"
+   },
+   "&input_15": {
+    "t": "\u2014",
+    "s": "Studio unlock"
+   },
+   "&input_16": {
+    "t": "\u2014",
+    "s": "USB"
+   },
+   "&input_17": {
+    "t": "\u2014",
+    "s": "Bluetooth"
+   },
+   "&input_25": {
+    "t": "\u2014",
+    "s": "Clear bond"
+   },
+   "&input_m_1": {
+    "t": "BASE",
+    "s": "Device 1"
+   },
+   "&input_m_2": {
+    "t": "SYM",
+    "s": "Device 2"
+   },
+   "&input_m_3": {
+    "t": "NAV",
+    "s": "Device 3"
+   },
+   "&input_m_4": {
+    "t": "MAC",
+    "s": "Device 4"
+   },
+   "&input_m_5": {
+    "t": "APP",
+    "s": "Device 5"
+   },
+   "&input_m_13": {
+    "t": "CODE",
+    "s": "Flash RIGHT"
+   },
+   "&input_m_14": {
+    "t": "\u2014",
+    "s": "Flash LEFT"
+   },
+   "&input_m_15": {
+    "t": "\u2014",
+    "s": "Studio unlock"
+   },
+   "&input_m_16": {
+    "t": "\u2014",
+    "s": "USB"
+   },
+   "&input_m_17": {
+    "t": "\u2014",
+    "s": "Bluetooth"
+   },
+   "&input_m_25": {
+    "t": "\u2014",
+    "s": "Clear bond"
+   }
   }
  }
 }

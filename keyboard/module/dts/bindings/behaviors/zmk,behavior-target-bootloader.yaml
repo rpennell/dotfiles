@@ -1,0 +1,5 @@
+description: Boot the fixed Toucan half (0 left central, 1 right peripheral) into UF2 mode
+compatible: "zmk,behavior-target-bootloader"
+include: one_param.yaml
+binding-cells:
+  - target

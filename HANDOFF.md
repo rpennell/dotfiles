@@ -2,6 +2,50 @@
 
 Last session: 2026-11-29, both halves flashed (branch `toucan-flash-keys`).
 
+## Active work — full layout preview, NOT flashed
+
+- **No reprogramming until Ryan explicitly says go.** No device writes, Studio changes, push or
+  firmware build for this revision. Changes are local and uncommitted; preserve user's AGENTS.md edits.
+- Generator keeps all 14 normal/mirrored maps synchronized. SVG shows only normal layers, ordered
+  BASE, INPUT, INPUT + SHIFT, SYM, NAV, MAC, APP, CODE. Focused views: `keyboard/base-input.svg`, `keyboard/sym.svg`.
+  Removed obsolete `keyboard/base-input-mirrored.svg`; do not render mirrors again unless asked.
+- Every Shift is held, never sticky (including NAV). BASE Shift+Space = Tab.
+- BASE P is below K; Backspace beside P (right row 3 col 4), Tab row 1 col 5,
+  Enter row 2 col 5, Delete row 3 col 5. Shift masks those controls; Shift+Space=Tab.
+- All layers (including both INPUT orientations): outer column INPUT / held Shift / Space.
+  Both outer thumbs = Enter; middle thumbs = right-click; inner thumbs = left-click,
+  except INPUT inner thumbs toggle transpose. Mirrors stay synchronized.
+- SYM right keypad unchanged: `7 8 9 * /`, `4 5 6 0 .`, `1 2 3 + -`.
+  Left inner rows: `! @ { } ~`, single quote / double quote / `(` / `)` / `=`,
+  then backslash / backtick / `[` / `]` / `&`. Arithmetic stays on the right.
+- INPUT layout and fixed-target Flash were confirmed; see the next section.
+- BASE comma, apostrophe, Esc and Command placement still needs review.
+- MOU no longer exists in this revision; the trackpad listener keeps cursor/gestures layer-independent.
+- Generator and semantic assertions passed; SVGs rendered and visually inspected. Firmware has
+  NOT been compiled or hardware-tested. Validate mod-morph/conditional layer behavior before flashing.
+- Display request and pointer tuning remain pending. Do not claim the pointer acceleration is fixed.
+- Attachment supplied with "where is it?" was an empty read-only snapshot; no attachment edits made.
+
+## Confirmed INPUT revision — generated, NOT flashed
+
+- User confirmed identical reflected INPUT controls on both halves, independent of transpose.
+- INPUT plain top row = BASE, SYM, NAV, MAC, APP (outer to inner); CODE is below BASE.
+  INPUT+Shift top row = Bluetooth devices 1–5. Shifted former Dev1/2/3 = Flash RIGHT / Flash LEFT /
+  Studio unlock; next two = USB / Bluetooth output; bottom outer-adjacent = clear current bond.
+- Both INPUT orientations have identical geometry. Their unshifted selection behaviors preserve
+  the current transpose state. Maintenance is only reached while Shift is held.
+- `keyboard/input.svg` shows INPUT and INPUT + SHIFT. INPUT stays second in full SVG, its shifted
+  view third; this view is derived from mod-morph bindings, not an extra firmware layer.
+- Added a local Zephyr module (`zephyr/module.yml`, `keyboard/module/`) for fixed-target flashing:
+  target 0 invokes left central locally; target 1 routes Bootloader to right peripheral slot 0.
+  Event-source half does not decide target. The v0.3 build workflow supports this module layout.
+- Host C routing test passes with non-resetting stubs (`keyboard/tests/test_target_bootloader.py`).
+  Generator/mapping assertions pass. Full firmware compile and physical verification remain pending.
+- BASE old slash = Delete, semicolon = Enter, period = Tab. Shift uppercases letters; BASE
+  Tab/Enter/Backspace/Delete mask Shift, retaining earlier Shift+Space=Tab exception.
+- The earlier INPUT "pending/proposed" notes above are superseded by this confirmed revision.
+  No device changes, push, or firmware build performed. Pointer tuning and display remain pending.
+
 ## Flashing completed — 2026-11-29
 - macOS reported Toucan connected by Bluetooth and USB. Studio serial RPC works.
 - Actions run **46341038537**, commit **74d4d68**, built both halves using our custom keymap.

@@ -1,7 +1,7 @@
 name: Toucan firmware
 on:
   push:
-    paths: ["keyboard/**", ".github/workflows/toucan.yml"]
+    paths: ["keyboard/**", "zephyr/**", ".github/workflows/toucan.yml"]
   workflow_dispatch:
 
 jobs:

@@ -140,9 +140,9 @@ GRID = """
 # Inner thumbs are left-click (transpose on INPUT); middle thumbs right-click; outer thumbs Enter.
 HAND = {
     "BASE": """
-        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp TAB       &sl CODE
-        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp RET   &kp SQT
-        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp P  &kp BSPC &kp DEL   &kp TAB
+        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp BSPC      &sl CODE
+        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp DEL   &kp SQT
+        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp P  &kp TAB  &kp RET   &kp TAB
                           &lt NAV ESC  &mkp RCLK  &mkp LCLK      &mkp LCLK  &mkp RCLK  &sl SYM
     """,
     # right hand: arrows on the inverted T i/j/k/l, word moves beside up, line ends below, pages on

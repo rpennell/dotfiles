@@ -264,9 +264,9 @@
     base {
       display-name = "BASE";
       bindings = <
-        &mo INPUT   &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &base_tab   &mo INPUT
-        &kp LSHFT   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &base_ret   &kp LSHFT
-        &space_tab  &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp P       &base_bspc  &base_del   &space_tab
+        &mo INPUT   &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &base_bspc  &mo INPUT
+        &kp LSHFT   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &base_del   &kp LSHFT
+        &space_tab  &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp P       &base_tab   &base_ret   &space_tab
                                             &base_ret   &mkp RCLK   &mkp LCLK   &mkp LCLK   &mkp RCLK   &base_ret
       >;
     };
@@ -324,9 +324,9 @@
     mirror {
       display-name = "BASE mirrored";
       bindings = <
-        &mo INPUT   &base_tab   &kp O       &kp I       &kp U       &kp Y       &kp T       &kp R       &kp E       &kp W       &kp Q       &mo INPUT
-        &kp LSHFT   &base_ret   &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp LSHFT
-        &space_tab  &base_del   &base_bspc  &kp P       &kp M       &kp N       &kp B       &kp V       &kp C       &kp X       &kp Z       &space_tab
+        &mo INPUT   &base_bspc  &kp O       &kp I       &kp U       &kp Y       &kp T       &kp R       &kp E       &kp W       &kp Q       &mo INPUT
+        &kp LSHFT   &base_del   &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp LSHFT
+        &space_tab  &base_ret   &base_tab   &kp P       &kp M       &kp N       &kp B       &kp V       &kp C       &kp X       &kp Z       &space_tab
                                             &base_ret   &mkp RCLK   &mkp LCLK   &mkp LCLK   &mkp RCLK   &base_ret
       >;
     };

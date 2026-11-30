@@ -36,8 +36,9 @@ load this handler. A host-side test compiles the actual handler against non-rese
 verifies both event-source halves, invalid targets and transport-error propagation. That passed;
 firmware compilation and physical tests are still required before flashing.
 
-BASE: old slash = Delete (right row 3 col 5), semicolon = Enter (row 2 col 5), period = Tab
-(row 1 col 5). Backspace stays beside P. Held Shift uppercases letters (not Caps Lock).
+Latest BASE draft (after flash): Backspace beside O (right row 1 col 5), Delete beside L
+(row 2 col 5), Tab beside P (row 3 col 4), Enter immediately right of Tab (row 3 col 5).
+These swap Tab/Backspace and Enter/Delete; outer-thumb Enter is unchanged. Held Shift uppercases letters (not Caps Lock).
 Tab/Enter/Backspace/Delete mask Shift; existing Shift+Space=Tab remains the explicit exception.
 Other modifier bits remain unchanged. Nothing is flashed.
 

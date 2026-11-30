@@ -2,6 +2,37 @@
 
 Last session: 2026-11-29, both halves flashed (branch `toucan-flash-keys`).
 
+## Latest BASE swap — preview only, not flashed
+
+- Backspace beside O (right row 1 col 5), Delete beside L (right row 2 col 5).
+- Tab beside P (right row 3 col 4), Enter beside Tab (right row 3 col 5).
+- Outer-thumb Enter and Shift-masking unchanged; mirrored BASE synchronized.
+- Generator and SVGs updated. Prior flash authorization covered the previous layout only.
+
+## Current flash authorized — in progress
+
+- Ryan said “let’s flash for now” after reviewing the SYM/outer-thumb revision.
+- Layout/module commit `c947c36`; first build failed on binding schema. Fixed in `14da0ff`.
+- Build `46355647673` succeeded for both halves. UF2s downloaded to
+  `/tmp/toucan-firmware-46355647673/firmware/`; both UF2 block structures checked.
+  Left 703488 bytes, right 386560 bytes. Do not flash the settings_reset artifact.
+- Both halves detected over USB. Left Studio serial is present but locked; requested physical unlock.
+- Studio unlock confirmed; map backed up to `/tmp/toucan-before-layout-flash.bin`.
+- RIGHT flashed with run `46355647673`, 386560-byte UF2; volume disconnected and
+  USB serial A557019F4B879ED4 returned. Right readback not yet checked.
+  Backup `/tmp/toucan-right-before-layout-flash.uf2`.
+- LEFT flashed with the same run, 703488-byte UF2. Bootloader volume disconnected and
+  left Studio USB serial returned. Backup `/tmp/toucan-left-before-layout-flash.uf2`.
+- Both flashed, but post-flash Studio readback is waiting on unlock: LEFT top-left INPUT +
+  middle-left Shift + middle-row fourth key from left (Studio unlock).
+  Studio locks on reboot; last RPC lock state 0. Do not claim active map verified yet.
+- Next: back up current Studio keymap, enter right bootloader first, flash right; then left.
+  Check for old Studio overrides after left update and restore compiled map if needed.
+- USB identities: left serial B0EBF508CE080203 (Studio /dev/cu.usbmodem114201),
+  right A557019F4B879ED4. Scratch RPC helper: `/tmp/toucan_rpc_current.py`.
+- This authorization supersedes the no-build/no-flash restriction below for this reviewed revision.
+- Display redesign and pointer tuning remain pending and are not included in this flash.
+
 ## Active work — full layout preview, NOT flashed
 
 - **No reprogramming until Ryan explicitly says go.** No device writes, Studio changes, push or
@@ -10,8 +41,8 @@ Last session: 2026-11-29, both halves flashed (branch `toucan-flash-keys`).
   BASE, INPUT, INPUT + SHIFT, SYM, NAV, MAC, APP, CODE. Focused views: `keyboard/base-input.svg`, `keyboard/sym.svg`.
   Removed obsolete `keyboard/base-input-mirrored.svg`; do not render mirrors again unless asked.
 - Every Shift is held, never sticky (including NAV). BASE Shift+Space = Tab.
-- BASE P is below K; Backspace beside P (right row 3 col 4), Tab row 1 col 5,
-  Enter row 2 col 5, Delete row 3 col 5. Shift masks those controls; Shift+Space=Tab.
+- BASE P is below K; Tab beside P (right row 3 col 4), Backspace row 1 col 5,
+  Delete row 2 col 5, Enter row 3 col 5. Shift masks those controls; Shift+Space=Tab.
 - All layers (including both INPUT orientations): outer column INPUT / held Shift / Space.
   Both outer thumbs = Enter; middle thumbs = right-click; inner thumbs = left-click,
   except INPUT inner thumbs toggle transpose. Mirrors stay synchronized.

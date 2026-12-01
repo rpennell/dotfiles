@@ -112,17 +112,22 @@ def manipulators():
 # ---- Toucan2 (ZMK). Board: beekeeb Toucan2, 42 keys, 3x6 + 3 thumbs per side. ----
 # Draft-only revision: layer IDs and behavior change; do not flash until explicitly approved.
 ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
-ALL_ZMK_LAYERS = ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]] + ["INPUT", "INPUT_M"]
-# INPUT is reflected on both halves, independently of the transpose state.
-# (left-side position, unshifted action, shifted action); reflected positions are derived.
-INPUT_ACTIONS = [
-    (1, "&to BASE", "&bt BT_SEL 0"), (2, "&to SYM", "&bt BT_SEL 1"),
-    (3, "&to NAV", "&bt BT_SEL 2"), (4, "&to MAC", "&bt BT_SEL 3"),
-    (5, "&to APP", "&bt BT_SEL 4"),
-    (13, "&to CODE", "&flash_target 1"), (14, "&none", "&flash_target 0"),
-    (15, "&none", "&studio_unlock"), (16, "&none", "&out OUT_USB"),
-    (17, "&none", "&out OUT_BLE"), (25, "&none", "&bt BT_CLR"),
-]
+ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
+                  + ["INPUT", "LAYERS", "LAYERS_M"])
+# LAYERS (hold either outer thumb, on every layer) is the only control key. INPUT is reached
+# from it: LAYERS + a top innermost key latches INPUT; leave through LAYERS again. Both are
+# mirrors of themselves and are NEVER transposed (Ryan, 2026-11-30).
+# Positions are for the left half; the right half is the reflection.
+# LAYERS: (position, layer, layer with Shift).
+LAYER_KEYS = [(16, "BASE", None), (15, "NAV", None), (14, "APP", None), (13, "MAC", None),
+              (4, "CODE", None)]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
+# INPUT starts on the pointer finger and runs outward.
+INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock",
+              16: "&bt BT_SEL 0", 15: "&bt BT_SEL 1", 14: "&bt BT_SEL 2", 13: "&bt BT_SEL 3",
+              12: "&bt BT_SEL 4", 28: "&bt BT_CLR", 27: "&out OUT_USB", 26: "&out OUT_BLE"}
+# The one exception to the reflection: on both halves the Flash LEFT key is left of Flash RIGHT.
+INPUT_RIGHT = {7: "&flash_target 0", 8: "&flash_target 1"}
+LT = "&mo LAYERS"  # both outer thumbs, every layer
 ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
 ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
            "left_arrow": "LEFT", "right_arrow": "RIGHT", "up_arrow": "UP", "down_arrow": "DOWN",
@@ -137,12 +142,16 @@ GRID = """
 """
 # Hand-written layers. Built around where it hurts, worst first: index sideways reach (the inner
 # columns t g b / y h n), index presses, thumb spread, and the right hand more than the left.
-# Inner thumbs are left-click (transpose on INPUT); middle thumbs right-click; outer thumbs Enter.
+# Thumbs: outer (tucked) hold LAYERS; middle (resting, assumed) Space left, Backspace right;
+# inner right-click left, SYM right. SYM is the "shift" of this board (Ryan, 2026-11-30): hold it,
+# or tap it for one symbol. Capitals are rare, so real Shift is the sticky Caps key in the
+# top-right corner (tap, then a letter; Caps then Backspace = Delete; Caps then , . = < >).
+# Corners: Esc, Caps. Edge column: Tab and sticky Cmd on the left, Up / Down on the right.
 HAND = {
     "BASE": """
-        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp BSPC      &sl CODE
-        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp DEL   &kp SQT
-        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp P  &kp TAB  &kp RET   &kp TAB
+        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &bspc_del     &sl CODE
+        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp RET   &kp SQT
+        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp P  &kp COMMA  &kp DOT   &kp TAB
                           &lt NAV ESC  &mkp RCLK  &mkp LCLK      &mkp LCLK  &mkp RCLK  &sl SYM
     """,
     # right hand: arrows on the inverted T i/j/k/l, word moves beside up, line ends below, pages on
@@ -153,12 +162,14 @@ HAND = {
         &studio_unlock  &bootloader   &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &bootloader &none
                                                     &trans        &mkp RCLK     &mkp LCLK         &mkp LCLK &mkp RCLK  &trans
     """,
-    # SYM: number pad shifted one column toward the split, with two operator columns.
+    # SYM: index column is - 0 . and the digits sit on middle/ring/pinky (Ryan, 2026-11-30).
+    # Right edge is Left / Right, so all four arrows are under one hand with the SYM thumb.
+    # Not here: @ $ % ^ ~ (Caps, then SYM + 2 4 5 6 `) and < > (Caps, then , . on BASE).
     "SYM": """
-        &mo INPUT  &kp EXCL  &kp AT    &kp LBRC  &kp RBRC  &kp TILDE      &kp N7  &kp N8  &kp N9  &kp STAR  &kp FSLH  &mo INPUT
-        &kp LSHFT  &kp SQT   &kp DQT   &kp LPAR  &kp RPAR  &kp EQUAL      &kp N4  &kp N5  &kp N6  &kp N0    &kp DOT   &kp SPACE
-        &kp SPACE  &kp BSLH  &kp GRAVE &kp LBKT  &kp RBKT  &kp AMPS       &kp N1  &kp N2  &kp N3  &kp PLUS  &kp MINUS &kp LSHFT
-                                       &kp RET  &mkp RCLK  &mkp LCLK      &mkp LCLK  &mkp RCLK  &none
+        &kp QMARK  &kp EQUAL &kp UNDER &kp LBRC  &kp RBRC  &kp BSLH       &kp PLUS  &kp MINUS  &kp N7  &kp N8  &kp N9  &kp EXCL
+        &kp HASH   &kp SQT   &kp DQT   &kp LPAR  &kp RPAR  &kp GRAVE      &kp FSLH  &kp N0     &kp N4  &kp N5  &kp N6  &kp LEFT
+        &kp PIPE   &kp SEMI  &kp COLON &kp LBKT  &kp RBKT  &kp AMPS       &kp STAR  &kp DOT    &kp N1  &kp N2  &kp N3  &kp RIGHT
+                                       &none  &none  &none      &none  &none  &none
     """,
 
 }
@@ -181,10 +192,8 @@ DEFINES
     /delete-node/ scroller;
 };
 
-// Legacy sticky-layer timeout; INPUT itself uses momentary &mo, not &sl.
+// Sticky SYM thumb: tap, one symbol, back. Disarms after 2 s. Hold it for a run of digits.
 &sl { release-after-ms = <2000>; };
-// lt: the NAV thumb is esc on a tap. "balanced" = NAV once another key goes down and up under it.
-&lt { flavor = "balanced"; tapping-term-ms = <200>; };
 
 / {
   behaviors {
@@ -192,6 +201,12 @@ DEFINES
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
       bindings = <&kp SPACE>, <&kp TAB>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    bspc_del: bspc_del {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp BSPC>, <&kp DEL>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
 MIRROR_SELECTORS
@@ -227,6 +242,16 @@ def mirror_keys(keys):
     return sum([keys[a:b][::-1] for a, b in ((0, 12), (12, 24), (24, 36), (36, 42))], [])
 
 
+ARROWS = {0: "&kp ESC", 11: "&sk LSHFT", 12: "&base_tab", 24: "&sk LGUI", 23: "&kp UP", 35: "&kp DOWN"}
+
+
+def pin_arrows(name, keys):
+    if name != "SYM":
+        for pos, key in ARROWS.items():
+            keys[pos] = key
+    return keys
+
+
 def draft_layers():
     anchors = GRID.split()
     layers = {}
@@ -239,35 +264,36 @@ def draft_layers():
         assert len(keys) == 42, name
         # INPUT owns all connection and maintenance actions now.
         keys = ["&none" if k.startswith(("&bt ", "&bootloader", "&studio_unlock")) else k for k in keys]
-        for pos in (0, 11):
-            keys[pos] = "&mo INPUT"
-        for pos in (12, 23):
-            keys[pos] = "&kp LSHFT"
-        for pos in (24, 35):
-            keys[pos] = "&space_tab" if name == "BASE" else "&kp SPACE"
-        # Both outer thumbs are Enter on every layer.
-        keys[36:42] = ["&kp RET", "&mkp RCLK", "&mkp LCLK", "&mkp LCLK", "&mkp RCLK", "&kp RET"]
+        pin_arrows(name, keys)
+        # Same thumbs on every layer; tapping sticky SYM from MIRROR lands on SYM_M by itself.
+        keys[36:42] = [LT, "&space_tab" if name == "BASE" else "&kp SPACE", "&mkp RCLK",
+                       "&sl SYM", "&bspc_del", LT]
         if name == "BASE":
             # Shift uppercases letters, but must not turn Enter/Tab/etc. into host shortcuts.
             keys = ["&base_" + k[4:].lower() if k in
-                    ("&kp TAB", "&kp RET", "&kp BSPC", "&kp DEL") else k for k in keys]
+                    ("&kp TAB", "&kp RET") else k for k in keys]
         layers[name] = keys
-    layers["MIRROR"] = mirror_keys(layers["BASE"])
-    for name in ZMK_LAYERS[1:]:
-        layers[name + "_M"] = mirror_keys(layers[name])
-    # Both INPUT orientations have the same geometry. Only layer-selection targets differ
-    # internally, so selecting a layer retains the user's current transpose state.
-    for name, prefix in (("INPUT", "input"), ("INPUT_M", "input_m")):
-        inputs = ["&none"] * 42
-        for pos in (0, 11): inputs[pos] = "&mo INPUT"
-        for pos in (12, 23): inputs[pos] = "&kp LSHFT"
-        for pos in (24, 35): inputs[pos] = "&kp SPACE"
-        for pos in (36, 41): inputs[pos] = "&kp RET"
-        for pos, _, _ in INPUT_ACTIONS:
-            reflected = (pos // 12) * 12 + 11 - pos % 12
-            inputs[pos] = inputs[reflected] = f"&{prefix}_{pos}"
-        inputs[37:41] = ["&mkp RCLK", "&tog MIRROR", "&tog MIRROR", "&mkp RCLK"]
-        layers[name] = inputs
+    for name in ZMK_LAYERS:
+        # The edge column stays put when the rest is transposed.
+        layers["MIRROR" if name == "BASE" else name + "_M"] = pin_arrows(name, mirror_keys(layers[name]))
+    def both(keys, pos, binding):
+        keys[pos] = keys[(pos // 12) * 12 + 11 - pos % 12] = binding
+
+    # LAYERS and its mirrored twin look the same; the twin's selectors keep transpose on.
+    for name, m in (("LAYERS", ""), ("LAYERS_M", "m_")):
+        keys = ["&none"] * 42
+        for pos, layer, shifted in LAYER_KEYS:
+            plain = f"&select_m_{layer.lower()}" if m else f"&to {layer}"
+            both(keys, pos, f"&layers_{m}{layer.lower()}" if shifted else plain)
+        keys[5] = keys[6] = "&tog INPUT"
+        keys[36:42] = [LT, "&tog MIRROR", "&none", "&none", "&tog MIRROR", LT]
+        layers[name] = keys
+    layers["INPUT"] = ["&none"] * 42
+    for pos, binding in INPUT_KEYS.items():
+        both(layers["INPUT"], pos, binding)
+    layers["INPUT"][36] = layers["INPUT"][41] = LT
+    for pos, binding in INPUT_RIGHT.items():
+        layers["INPUT"][pos] = binding
     return layers
 
 
@@ -291,25 +317,27 @@ def zmk_keymap():
                       '      compatible = "zmk,behavior-macro";\n      #binding-cells = <0>;\n'
                       f'      bindings = <{binding}>;\n      wait-ms = <0>;\n      tap-ms = <0>;\n    }};\n')
     conditions = ""
-    for name in ZMK_LAYERS[1:] + ["INPUT"]:
+    for name in ZMK_LAYERS[1:] + ["LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
     controls = ""
-    for key in ("TAB", "RET", "BSPC", "DEL"):
+    for key in ("TAB", "RET"):
         controls += (f'    base_{key.lower()}: base_{key.lower()} {{\n'
                      '      compatible = "zmk,behavior-mod-morph";\n      #binding-cells = <0>;\n'
                      f'      bindings = <&kp {key}>, <&kp {key}>;\n'
                      '      mods = <(MOD_LSFT|MOD_RSFT)>;\n    };\n')
+    morphs = []
+    for _, layer, shifted in LAYER_KEYS:
+        if shifted:
+            morphs += [(f"layers_{layer.lower()}", f"&to {layer}", f"&to {shifted}"),
+                       (f"layers_m_{layer.lower()}", f"&select_m_{layer.lower()}",
+                        f"&select_m_{shifted.lower()}")]
     input_behaviors = ""
-    for prefix in ("input", "input_m"):
-        for pos, plain, shifted in INPUT_ACTIONS:
-            if prefix == "input_m" and plain.startswith("&to "):
-                plain = "&select_m_" + plain[4:].lower()
-            node = f"{prefix}_{pos}"
-            input_behaviors += (f'    {node}: {node} {{\n'
-                                '      compatible = "zmk,behavior-mod-morph";\n      #binding-cells = <0>;\n'
-                                f'      bindings = <{plain}>, <{shifted}>;\n'
-                                '      mods = <(MOD_LSFT|MOD_RSFT)>;\n    };\n')
+    for node, plain, shifted in morphs:
+        input_behaviors += (f'    {node}: {node} {{\n'
+                            '      compatible = "zmk,behavior-mod-morph";\n      #binding-cells = <0>;\n'
+                            f'      bindings = <{plain}>, <{shifted}>;\n'
+                            '      mods = <(MOD_LSFT|MOD_RSFT)>;\n    };\n')
     return (ZMK_HEAD.replace("DEFINES", defines).replace("LAYERS\n", out)
             .replace("MIRROR_SELECTORS", selectors).replace("MIRROR_CONDITIONS", conditions)
             .replace("BASE_CONTROLS", controls).replace("INPUT_BEHAVIORS", input_behaviors))
@@ -326,15 +354,22 @@ def draw_layers():
     labels["&sk LGUI"] = {"t": "Cmd", "h": "sticky"}
     labels["&kp LG(LEFT)"] = "Line start"
     labels["&kp LG(RIGHT)"] = "Line end"
-    labels["&mo INPUT"] = {"t": "INPUT", "h": "hold"}
+    labels["&tog INPUT"] = {"t": "INPUT", "h": "toggle"}
+    labels[LT] = {"t": "LAYERS", "h": "hold"}
+    labels["&up_left"] = {"t": "Up", "s": "Left"}
+    labels["&down_right"] = {"t": "Down", "s": "Right"}
+    labels["&trans"] = ""
     labels["&space_tab"] = {"t": "Space", "s": "Tab"}
     labels["&kp SPACE"] = "Space"
     labels["&kp LSHFT"] = {"t": "Shift", "h": "hold"}
     labels["&tog MIRROR"] = {"t": "Transpose", "h": "toggle"}
     labels["&kp BSPC"] = "Backspace"
     labels["&kp RET"] = "Enter"
+    labels["&sl SYM"] = {"t": "SYM", "h": "tap or hold"}
+    labels["&sk LSHFT"] = {"t": "Caps", "h": "sticky Shift"}
     for key, label in (("TAB", "Tab"), ("RET", "Enter"), ("BSPC", "Backspace"), ("DEL", "Delete")):
         labels["&base_" + key.lower()] = label
+    labels["&bspc_del"] = {"t": "Backspace", "s": "Delete"}
     labels["&none"] = "—"
     labels["&out OUT_USB"] = "USB"
     labels["&out OUT_BLE"] = "Bluetooth"
@@ -345,13 +380,9 @@ def draw_layers():
         labels["&select_m_" + name.lower()] = {"t": name, "h": "select"}
     labels["&flash_target 1"] = "Flash RIGHT"
     labels["&flash_target 0"] = "Flash LEFT"
-    for prefix in ("input", "input_m"):
-        for pos, plain, shifted in INPUT_ACTIONS:
-            plain_label = plain[4:] if plain.startswith("&to ") else "—"
-            shifted_label = labels[shifted]
-            if isinstance(shifted_label, dict):
-                shifted_label = shifted_label["t"]
-            labels[f"&{prefix}_{pos}"] = {"t": plain_label, "s": shifted_label}
+    for _, layer, shifted in LAYER_KEYS:
+        if shifted:
+            labels[f"&layers_{layer.lower()}"] = labels[f"&layers_m_{layer.lower()}"] = {"t": layer, "s": shifted}
     cfg = ROOT / "keyboard/keymap_drawer.yaml"
     cfg.write_text(json.dumps({"parse_config": {"raw_binding_map": labels}}, indent=1) + "\n")
     if not shutil.which("uvx"):
@@ -360,23 +391,19 @@ def draw_layers():
     parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
                             check=True, capture_output=True).stdout
     ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
-    visible = ["BASE", "INPUT", "INPUT + SHIFT", "SYM", "NAV", "MAC", "APP", "CODE"]
+    visible = ["INPUT", "LAYERS", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
     # Reorder only the drawing data, never the firmware's numeric layer IDs. Use the YAML
     # dependency already supplied by keymap-drawer rather than require a system installation.
     parsed = subprocess.run(
         ["uvx", "--from", "keymap-drawer", "python", "-c",
          "import sys,json,yaml; d=yaml.safe_load(sys.stdin); "
-         "d['layers']['INPUT + SHIFT']=[({'t': k.get('s', k.get('t', '')), "
-         "'h': k.get('h', '')} if isinstance(k,dict) else k) for k in d['layers']['INPUT']]; "
-         "d['layers']['INPUT']=[({k:v for k,v in x.items() if k!='s'} if isinstance(x,dict) else x) "
-         "for x in d['layers']['INPUT']]; "
          "d['layers']={k:d['layers'][k] for k in json.loads(sys.argv[1])}; print(json.dumps(d))",
          json.dumps(visible)], input=parsed, check=True, capture_output=True).stdout
     svg = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *visible], input=parsed,
                          check=True, capture_output=True).stdout
     (ROOT / "keyboard/layers.svg").write_bytes(svg)
-    for filename, names in (("base-input.svg", ["BASE", "INPUT", "INPUT + SHIFT"]),
-                            ("sym.svg", ["SYM"]), ("input.svg", ["INPUT", "INPUT + SHIFT"])):
+    for filename, names in (("base-input.svg", ["INPUT", "LAYERS", "BASE"]),
+                            ("sym.svg", ["SYM"]), ("input.svg", ["INPUT", "LAYERS"])):
         focused = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *names],
                                  input=parsed, check=True, capture_output=True).stdout
         (ROOT / "keyboard" / filename).write_bytes(focused)

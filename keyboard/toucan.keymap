@@ -19,7 +19,8 @@
 #define APP_M 10
 #define CODE_M 11
 #define INPUT 12
-#define INPUT_M 13
+#define LAYERS 13
+#define LAYERS_M 14
 
 // Same cursor, scroll, zoom and swipe gestures on every layer. Do not replace the active layer
 // while touching the trackpad, or turn cursor motion into scrolling on SYM/NAV.
@@ -29,10 +30,8 @@
     /delete-node/ scroller;
 };
 
-// Legacy sticky-layer timeout; INPUT itself uses momentary &mo, not &sl.
+// Sticky SYM thumb: tap, one symbol, back. Disarms after 2 s. Hold it for a run of digits.
 &sl { release-after-ms = <2000>; };
-// lt: the NAV thumb is esc on a tap. "balanced" = NAV once another key goes down and up under it.
-&lt { flavor = "balanced"; tapping-term-ms = <200>; };
 
 / {
   behaviors {
@@ -40,6 +39,12 @@
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
       bindings = <&kp SPACE>, <&kp TAB>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    bspc_del: bspc_del {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp BSPC>, <&kp DEL>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
     select_m_base: select_m_base {
@@ -97,154 +102,10 @@
       bindings = <&kp RET>, <&kp RET>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
-    base_bspc: base_bspc {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&kp BSPC>, <&kp BSPC>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    base_del: base_del {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&kp DEL>, <&kp DEL>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
 
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
       #binding-cells = <1>;
-    };
-    input_1: input_1 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to BASE>, <&bt BT_SEL 0>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_2: input_2 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to SYM>, <&bt BT_SEL 1>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_3: input_3 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to NAV>, <&bt BT_SEL 2>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_4: input_4 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to MAC>, <&bt BT_SEL 3>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_5: input_5 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to APP>, <&bt BT_SEL 4>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_13: input_13 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&to CODE>, <&flash_target 1>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_14: input_14 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&flash_target 0>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_15: input_15 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&studio_unlock>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_16: input_16 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&out OUT_USB>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_17: input_17 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&out OUT_BLE>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_25: input_25 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&bt BT_CLR>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_1: input_m_1 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_base>, <&bt BT_SEL 0>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_2: input_m_2 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_sym>, <&bt BT_SEL 1>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_3: input_m_3 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_nav>, <&bt BT_SEL 2>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_4: input_m_4 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_mac>, <&bt BT_SEL 3>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_5: input_m_5 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_app>, <&bt BT_SEL 4>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_13: input_m_13 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&select_m_code>, <&flash_target 1>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_14: input_m_14 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&flash_target 0>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_15: input_m_15 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&studio_unlock>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_16: input_m_16 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&out OUT_USB>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_17: input_m_17 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&out OUT_BLE>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-    input_m_25: input_m_25 {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&none>, <&bt BT_CLR>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
     };
 
   };
@@ -255,7 +116,7 @@
     mirror_mac { if-layers = <MIRROR MAC>; then-layer = <MAC_M>; };
     mirror_app { if-layers = <MIRROR APP>; then-layer = <APP_M>; };
     mirror_code { if-layers = <MIRROR CODE>; then-layer = <CODE_M>; };
-    mirror_input { if-layers = <MIRROR INPUT>; then-layer = <INPUT_M>; };
+    mirror_layers { if-layers = <MIRROR LAYERS>; then-layer = <LAYERS_M>; };
 
   };
   keymap {
@@ -264,140 +125,150 @@
     base {
       display-name = "BASE";
       bindings = <
-        &mo INPUT   &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &base_bspc  &mo INPUT
-        &kp LSHFT   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &base_del   &kp LSHFT
-        &space_tab  &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp P       &base_tab   &base_ret   &space_tab
-                                            &base_ret   &mkp RCLK   &mkp LCLK   &mkp LCLK   &mkp RCLK   &base_ret
+        &kp ESC     &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &bspc_del   &sk LSHFT
+        &base_tab   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &base_ret   &kp UP
+        &sk LGUI    &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp P       &kp COMMA   &kp DOT     &kp DOWN
+                                            &mo LAYERS  &space_tab  &mkp RCLK   &sl SYM     &bspc_del   &mo LAYERS
       >;
     };
 
     sym {
       display-name = "SYM";
       bindings = <
-        &mo INPUT  &kp EXCL   &kp AT     &kp LBRC   &kp RBRC   &kp TILDE  &kp N7     &kp N8     &kp N9     &kp STAR   &kp FSLH   &mo INPUT
-        &kp LSHFT  &kp SQT    &kp DQT    &kp LPAR   &kp RPAR   &kp EQUAL  &kp N4     &kp N5     &kp N6     &kp N0     &kp DOT    &kp LSHFT
-        &kp SPACE  &kp BSLH   &kp GRAVE  &kp LBKT   &kp RBKT   &kp AMPS   &kp N1     &kp N2     &kp N3     &kp PLUS   &kp MINUS  &kp SPACE
-                                         &kp RET    &mkp RCLK  &mkp LCLK  &mkp LCLK  &mkp RCLK  &kp RET
+        &kp QMARK   &kp EQUAL   &kp UNDER   &kp LBRC    &kp RBRC    &kp BSLH    &kp PLUS    &kp MINUS   &kp N7      &kp N8      &kp N9      &kp EXCL
+        &kp HASH    &kp SQT     &kp DQT     &kp LPAR    &kp RPAR    &kp GRAVE   &kp FSLH    &kp N0      &kp N4      &kp N5      &kp N6      &kp LEFT
+        &kp PIPE    &kp SEMI    &kp COLON   &kp LBKT    &kp RBKT    &kp AMPS    &kp STAR    &kp DOT     &kp N1      &kp N2      &kp N3      &kp RIGHT
+                                            &mo LAYERS  &kp SPACE   &mkp RCLK   &sl SYM     &bspc_del   &mo LAYERS
       >;
     };
 
     nav {
       display-name = "NAV";
       bindings = <
-        &mo INPUT      &none          &none          &none          &none          &none          &none          &kp LA(LEFT)   &kp UP         &kp LA(RIGHT)  &kp PG_UP      &mo INPUT
-        &kp LSHFT      &sk LCTRL      &sk LALT       &sk LGUI       &kp LSHFT      &none          &none          &kp LEFT       &kp DOWN       &kp RIGHT      &kp PG_DN      &kp LSHFT
-        &kp SPACE      &none          &kp C_VOL_DN   &kp C_MUTE     &kp C_VOL_UP   &none          &none          &kp LG(LEFT)   &none          &kp LG(RIGHT)  &none          &kp SPACE
-                                                     &kp RET        &mkp RCLK      &mkp LCLK      &mkp LCLK      &mkp RCLK      &kp RET
+        &kp ESC        &none          &none          &none          &none          &none          &none          &kp LA(LEFT)   &kp UP         &kp LA(RIGHT)  &kp PG_UP      &sk LSHFT
+        &base_tab      &sk LCTRL      &sk LALT       &sk LGUI       &kp LSHFT      &none          &none          &kp LEFT       &kp DOWN       &kp RIGHT      &kp PG_DN      &kp UP
+        &sk LGUI       &none          &kp C_VOL_DN   &kp C_MUTE     &kp C_VOL_UP   &none          &none          &kp LG(LEFT)   &none          &kp LG(RIGHT)  &none          &kp DOWN
+                                                     &mo LAYERS     &kp SPACE      &mkp RCLK      &sl SYM        &bspc_del      &mo LAYERS
       >;
     };
 
     mac {
       display-name = "MAC";
       bindings = <
-        &mo INPUT          &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &kp LC(UP)         &none              &none              &mo INPUT
-        &kp LSHFT          &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &kp LSHFT
-        &kp SPACE          &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp SPACE
-                                                                 &kp RET            &mkp RCLK          &mkp LCLK          &mkp LCLK          &mkp RCLK          &kp RET
+        &kp ESC            &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &kp LC(UP)         &none              &none              &sk LSHFT
+        &base_tab          &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &kp UP
+        &sk LGUI           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp DOWN
+                                                                 &mo LAYERS         &kp SPACE          &mkp RCLK          &sl SYM            &bspc_del          &mo LAYERS
       >;
     };
 
     app {
       display-name = "APP";
       bindings = <
-        &mo INPUT         &kp LG(Q)         &kp LG(W)         &none             &kp LG(R)         &kp LG(T)         &kp LG(LS(Z))     &none             &none             &kp LG(O)         &none             &mo INPUT
-        &kp LSHFT         &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &kp LSHFT
-        &kp SPACE         &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &none             &kp LG(N)         &none             &kp LG(COMMA)     &none             &none             &kp SPACE
-                                                              &kp RET           &mkp RCLK         &mkp LCLK         &mkp LCLK         &mkp RCLK         &kp RET
+        &kp ESC           &kp LG(Q)         &kp LG(W)         &none             &kp LG(R)         &kp LG(T)         &kp LG(LS(Z))     &none             &none             &kp LG(O)         &none             &sk LSHFT
+        &base_tab         &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &kp UP
+        &sk LGUI          &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &none             &kp LG(N)         &none             &kp LG(COMMA)     &none             &none             &kp DOWN
+                                                              &mo LAYERS        &kp SPACE         &mkp RCLK         &sl SYM           &bspc_del         &mo LAYERS
       >;
     };
 
     code {
       display-name = "CODE";
       bindings = <
-        &mo INPUT             &kp LC(LA(LG(Q)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &mo INPUT
-        &kp LSHFT             &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &kp LSHFT
-        &kp SPACE             &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &kp SPACE
-                                                                          &kp RET               &mkp RCLK             &mkp LCLK             &mkp LCLK             &mkp RCLK             &kp RET
+        &kp ESC               &kp LC(LA(LG(Q)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &sk LSHFT
+        &base_tab             &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &kp UP
+        &sk LGUI              &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &kp DOWN
+                                                                          &mo LAYERS            &kp SPACE             &mkp RCLK             &sl SYM               &bspc_del             &mo LAYERS
       >;
     };
 
     mirror {
       display-name = "BASE mirrored";
       bindings = <
-        &mo INPUT   &base_bspc  &kp O       &kp I       &kp U       &kp Y       &kp T       &kp R       &kp E       &kp W       &kp Q       &mo INPUT
-        &kp LSHFT   &base_del   &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp LSHFT
-        &space_tab  &base_ret   &base_tab   &kp P       &kp M       &kp N       &kp B       &kp V       &kp C       &kp X       &kp Z       &space_tab
-                                            &base_ret   &mkp RCLK   &mkp LCLK   &mkp LCLK   &mkp RCLK   &base_ret
+        &kp ESC     &bspc_del   &kp O       &kp I       &kp U       &kp Y       &kp T       &kp R       &kp E       &kp W       &kp Q       &sk LSHFT
+        &base_tab   &base_ret   &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp UP
+        &sk LGUI    &kp DOT     &kp COMMA   &kp P       &kp M       &kp N       &kp B       &kp V       &kp C       &kp X       &kp Z       &kp DOWN
+                                            &mo LAYERS  &bspc_del   &sl SYM     &mkp RCLK   &space_tab  &mo LAYERS
       >;
     };
 
     sym_m {
       display-name = "SYM mirrored";
       bindings = <
-        &mo INPUT  &kp FSLH   &kp STAR   &kp N9     &kp N8     &kp N7     &kp TILDE  &kp RBRC   &kp LBRC   &kp AT     &kp EXCL   &mo INPUT
-        &kp LSHFT  &kp DOT    &kp N0     &kp N6     &kp N5     &kp N4     &kp EQUAL  &kp RPAR   &kp LPAR   &kp DQT    &kp SQT    &kp LSHFT
-        &kp SPACE  &kp MINUS  &kp PLUS   &kp N3     &kp N2     &kp N1     &kp AMPS   &kp RBKT   &kp LBKT   &kp GRAVE  &kp BSLH   &kp SPACE
-                                         &kp RET    &mkp RCLK  &mkp LCLK  &mkp LCLK  &mkp RCLK  &kp RET
+        &kp EXCL    &kp N9      &kp N8      &kp N7      &kp MINUS   &kp PLUS    &kp BSLH    &kp RBRC    &kp LBRC    &kp UNDER   &kp EQUAL   &kp QMARK
+        &kp LEFT    &kp N6      &kp N5      &kp N4      &kp N0      &kp FSLH    &kp GRAVE   &kp RPAR    &kp LPAR    &kp DQT     &kp SQT     &kp HASH
+        &kp RIGHT   &kp N3      &kp N2      &kp N1      &kp DOT     &kp STAR    &kp AMPS    &kp RBKT    &kp LBKT    &kp COLON   &kp SEMI    &kp PIPE
+                                            &mo LAYERS  &bspc_del   &sl SYM     &mkp RCLK   &kp SPACE   &mo LAYERS
       >;
     };
 
     nav_m {
       display-name = "NAV mirrored";
       bindings = <
-        &mo INPUT      &kp PG_UP      &kp LA(RIGHT)  &kp UP         &kp LA(LEFT)   &none          &none          &none          &none          &none          &none          &mo INPUT
-        &kp LSHFT      &kp PG_DN      &kp RIGHT      &kp DOWN       &kp LEFT       &none          &none          &kp LSHFT      &sk LGUI       &sk LALT       &sk LCTRL      &kp LSHFT
-        &kp SPACE      &none          &kp LG(RIGHT)  &none          &kp LG(LEFT)   &none          &none          &kp C_VOL_UP   &kp C_MUTE     &kp C_VOL_DN   &none          &kp SPACE
-                                                     &kp RET        &mkp RCLK      &mkp LCLK      &mkp LCLK      &mkp RCLK      &kp RET
+        &kp ESC        &kp PG_UP      &kp LA(RIGHT)  &kp UP         &kp LA(LEFT)   &none          &none          &none          &none          &none          &none          &sk LSHFT
+        &base_tab      &kp PG_DN      &kp RIGHT      &kp DOWN       &kp LEFT       &none          &none          &kp LSHFT      &sk LGUI       &sk LALT       &sk LCTRL      &kp UP
+        &sk LGUI       &none          &kp LG(RIGHT)  &none          &kp LG(LEFT)   &none          &none          &kp C_VOL_UP   &kp C_MUTE     &kp C_VOL_DN   &none          &kp DOWN
+                                                     &mo LAYERS     &bspc_del      &sl SYM        &mkp RCLK      &kp SPACE      &mo LAYERS
       >;
     };
 
     mac_m {
       display-name = "MAC mirrored";
       bindings = <
-        &mo INPUT          &none              &none              &kp LC(UP)         &none              &none              &none              &none              &kp LC(LG(SPACE))  &kp LG(GRAVE)      &kp LC(LG(Q))      &mo INPUT
-        &kp LSHFT          &none              &kp LC(RIGHT)      &kp LC(DOWN)       &kp LC(LEFT)       &none              &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &kp LSHFT
-        &kp SPACE          &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp SPACE
-                                                                 &kp RET            &mkp RCLK          &mkp LCLK          &mkp LCLK          &mkp RCLK          &kp RET
+        &kp ESC            &none              &none              &kp LC(UP)         &none              &none              &none              &none              &kp LC(LG(SPACE))  &kp LG(GRAVE)      &kp LC(LG(Q))      &sk LSHFT
+        &base_tab          &none              &kp LC(RIGHT)      &kp LC(DOWN)       &kp LC(LEFT)       &none              &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &kp UP
+        &sk LGUI           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp DOWN
+                                                                 &mo LAYERS         &bspc_del          &sl SYM            &mkp RCLK          &kp SPACE          &mo LAYERS
       >;
     };
 
     app_m {
       display-name = "APP mirrored";
       bindings = <
-        &mo INPUT         &none             &kp LG(O)         &none             &none             &kp LG(LS(Z))     &kp LG(T)         &kp LG(R)         &none             &kp LG(W)         &kp LG(Q)         &mo INPUT
-        &kp LSHFT         &none             &kp LG(LS(RBKT))  &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(F)         &none             &kp LG(S)         &kp LG(A)         &kp LSHFT
-        &kp SPACE         &none             &none             &kp LG(COMMA)     &none             &kp LG(N)         &none             &kp LG(V)         &kp LG(C)         &kp LG(X)         &kp LG(Z)         &kp SPACE
-                                                              &kp RET           &mkp RCLK         &mkp LCLK         &mkp LCLK         &mkp RCLK         &kp RET
+        &kp ESC           &none             &kp LG(O)         &none             &none             &kp LG(LS(Z))     &kp LG(T)         &kp LG(R)         &none             &kp LG(W)         &kp LG(Q)         &sk LSHFT
+        &base_tab         &none             &kp LG(LS(RBKT))  &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(F)         &none             &kp LG(S)         &kp LG(A)         &kp UP
+        &sk LGUI          &none             &none             &kp LG(COMMA)     &none             &kp LG(N)         &none             &kp LG(V)         &kp LG(C)         &kp LG(X)         &kp LG(Z)         &kp DOWN
+                                                              &mo LAYERS        &bspc_del         &sl SYM           &mkp RCLK         &kp SPACE         &mo LAYERS
       >;
     };
 
     code_m {
       display-name = "CODE mirrored";
       bindings = <
-        &mo INPUT             &kp LC(LA(LG(P)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(U)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(Q)))     &mo INPUT
-        &kp LSHFT             &none                 &kp LC(LA(LG(L)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(J)))     &none                 &kp LC(LA(LG(G)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(A)))     &kp LSHFT
-        &kp SPACE             &kp LC(LA(LG(FSLH)))  &none                 &none                 &kp LC(LA(LG(M)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(B)))     &none                 &kp LC(LA(LG(C)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(Z)))     &kp SPACE
-                                                                          &kp RET               &mkp RCLK             &mkp LCLK             &mkp LCLK             &mkp RCLK             &kp RET
+        &kp ESC               &kp LC(LA(LG(P)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(U)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(Q)))     &sk LSHFT
+        &base_tab             &none                 &kp LC(LA(LG(L)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(J)))     &none                 &kp LC(LA(LG(G)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(A)))     &kp UP
+        &sk LGUI              &kp LC(LA(LG(FSLH)))  &none                 &none                 &kp LC(LA(LG(M)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(B)))     &none                 &kp LC(LA(LG(C)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(Z)))     &kp DOWN
+                                                                          &mo LAYERS            &bspc_del             &sl SYM               &mkp RCLK             &kp SPACE             &mo LAYERS
       >;
     };
 
     input {
       display-name = "INPUT";
       bindings = <
-        &mo INPUT    &input_1     &input_2     &input_3     &input_4     &input_5     &input_5     &input_4     &input_3     &input_2     &input_1     &mo INPUT
-        &kp LSHFT    &input_13    &input_14    &input_15    &input_16    &input_17    &input_17    &input_16    &input_15    &input_14    &input_13    &kp LSHFT
-        &kp SPACE    &input_25    &none        &none        &none        &none        &none        &none        &none        &none        &input_25    &kp SPACE
-                                               &kp RET      &mkp RCLK    &tog MIRROR  &tog MIRROR  &mkp RCLK    &kp RET
+        &none            &none            &studio_unlock   &flash_target 0  &flash_target 1  &none            &none            &flash_target 0  &flash_target 1  &studio_unlock   &none            &none
+        &bt BT_SEL 4     &bt BT_SEL 3     &bt BT_SEL 2     &bt BT_SEL 1     &bt BT_SEL 0     &none            &none            &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4
+        &none            &none            &out OUT_BLE     &out OUT_USB     &bt BT_CLR       &none            &none            &bt BT_CLR       &out OUT_USB     &out OUT_BLE     &none            &none
+                                                           &mo LAYERS       &none            &none            &none            &none            &mo LAYERS
       >;
     };
 
-    input_m {
-      display-name = "INPUT mirrored";
+    layers {
+      display-name = "LAYERS";
       bindings = <
-        &mo INPUT    &input_m_1   &input_m_2   &input_m_3   &input_m_4   &input_m_5   &input_m_5   &input_m_4   &input_m_3   &input_m_2   &input_m_1   &mo INPUT
-        &kp LSHFT    &input_m_13  &input_m_14  &input_m_15  &input_m_16  &input_m_17  &input_m_17  &input_m_16  &input_m_15  &input_m_14  &input_m_13  &kp LSHFT
-        &kp SPACE    &input_m_25  &none        &none        &none        &none        &none        &none        &none        &none        &input_m_25  &kp SPACE
-                                               &kp RET      &mkp RCLK    &tog MIRROR  &tog MIRROR  &mkp RCLK    &kp RET
+        &none        &none        &none        &none        &to CODE     &tog INPUT   &tog INPUT   &to CODE     &none        &none        &none        &none
+        &none        &to MAC      &to APP      &to NAV      &to BASE     &none        &none        &to BASE     &to NAV      &to APP      &to MAC      &none
+        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none
+                                               &mo LAYERS   &tog MIRROR  &none        &none        &tog MIRROR  &mo LAYERS
+      >;
+    };
+
+    layers_m {
+      display-name = "LAYERS mirrored";
+      bindings = <
+        &none           &none           &none           &none           &select_m_code  &tog INPUT      &tog INPUT      &select_m_code  &none           &none           &none           &none
+        &none           &select_m_mac   &select_m_app   &select_m_nav   &select_m_base  &none           &none           &select_m_base  &select_m_nav   &select_m_app   &select_m_mac   &none
+        &none           &none           &none           &none           &none           &none           &none           &none           &none           &none           &none           &none
+                                                        &mo LAYERS      &tog MIRROR     &none           &none           &tog MIRROR     &mo LAYERS
       >;
     };
 

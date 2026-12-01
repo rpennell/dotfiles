@@ -1,13 +1,50 @@
 # Handoff — start here
 
-Last session: 2026-11-29, both halves flashed (branch `toucan-flash-keys`).
+Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`).
 
-## Latest BASE swap — preview only, not flashed
+## LAYERS / SYM-thumb layout — 2026-11-30
+
+Ryan reviewed this layout over one session and said "can you flash for now and update docs".
+The layout is described in `docs/design.md` ("Current layout"). Summary of what changed since
+`09ac819`:
+
+- Names (Ryan, 2026-11-30): the layer picker is **LAYERS**; Bluetooth/USB/flash is **INPUT**.
+  SVG order: INPUT, LAYERS, BASE, SYM, NAV, MAC, APP, CODE.
+- **LAYERS is the only control key** (Ryan): hold either outer thumb, on every layer. No INPUT key
+  anywhere, and the thumb has no tap action. Pointer home = BASE, middle = NAV (my pick, SYM left
+  the picker), ring = APP, pinky = MAC (my pick), pointer top = CODE; reflected on the right.
+  Middle thumbs toggle transpose.
+- INPUT = LAYERS + a top innermost key (my pick) latches it; leave through LAYERS, or the same
+  press again. Runs outward from the pointer finger: home = devices 1-5 (5 is the edge key);
+  top = Flash, Flash, Studio unlock; bottom = Clear bond, USB, Bluetooth. Flash LEFT is the left
+  key of the pair on both halves.
+- Rule (Ryan): LAYERS and INPUT are mirrors and are never transposed.
+- **SYM is the board's "shift"** (Ryan): right inner thumb, `&sl SYM` (hold, or tap for one
+  symbol). It is not in the LAYERS picker. Capitals: sticky Shift ("Caps") in the top-right corner.
+  Caps then Backspace = Delete; Caps then `,` `.` = `<` `>`; BASE Caps then Space = Tab.
+- Thumbs, every normal layer: LAYERS | Space | Right-click || SYM | Backspace | LAYERS.
+- Corners and edge column, every layer except SYM, not transposed: Esc and Caps on top;
+  left = Tab, sticky Cmd; right = Up, Down.
+- BASE right hand: Backspace beside O, Enter beside L, then `n m p , .`.
+- SYM: `= _ { } \` / `' " ( ) backtick` / `; : [ ] &` on the left; `+ / *` on the right inner
+  column, `- 0 .` on the index column, digits on middle/ring/pinky (Ryan). Corners `?` `!`,
+  left edge `#` `|`, right edge Left / Right. `@ $ % ^ ~` need Caps then SYM + 2 4 5 6 backtick.
+- Not compiled. New since the flashed build: `&sl`, `&sk`, more mod-morphs, `&tog INPUT`.
+
+## Latest BASE swap — flashed 2026-11-30
 
 - Backspace beside O (right row 1 col 5), Delete beside L (right row 2 col 5).
 - Tab beside P (right row 3 col 4), Enter beside Tab (right row 3 col 5).
 - Outer-thumb Enter and Shift-masking unchanged; mirrored BASE synchronized.
-- Generator and SVGs updated. Prior flash authorization covered the previous layout only.
+- User explicitly said “flash it” for these swaps. Commit `09ac819`, build `46499218860`.
+- Only the left central needs reflashing for this keymap-only change; right firmware unchanged.
+- Build `46499218860` passed; artifacts downloaded to `/tmp/toucan-firmware-46499218860/firmware/`.
+- Left USB bootloader identity confirmed (B0EBF508CE080203). Backed up current firmware to
+  `/tmp/toucan-left-before-base-swap.uf2`; copied 703488-byte left UF2 from run `46499218860`.
+- Bootloader disconnected; same serial returned as Toucan. Studio RPC responds, locked.
+- Latest BASE swap is flashed. Active-keymap readback and physical typing are not yet verified;
+  saved Studio overrides have not been ruled out. Right firmware unchanged.
+- Current left serial port `/dev/cu.usbmodem101`; `/tmp/toucan_rpc.py` matches it.
 
 ## Current flash authorized — in progress
 

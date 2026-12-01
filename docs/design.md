@@ -5,7 +5,60 @@ The board is a **Toucan2**: firmware repo `beekeeb/zmk-keyboard-toucan2` (not `�
 the older trackpad and must not be flashed on it). ZMK, 42 keys, 3x6 + 3 thumbs.
 Nothing has been typed on the real board yet; "Decided while building" below lists what to feel-test.
 
-## Current revision — draft only, not flashed
+## Current layout — 2026-11-30 (supersedes everything below where they conflict)
+
+Picture of every layer: [layers.svg](../keyboard/layers.svg), in the order INPUT, LAYERS, BASE,
+SYM, NAV, MAC, APP, CODE. Edit the tables in `karabiner/build.py`, never the generated files.
+
+```text
+BASE
+Esc   q w e r t     y u i o Bksp   Caps
+Tab   a s d f g     h j k l Enter  Up
+Cmd   z x c v b     n m p , .      Down
+  LAYERS Space RClick   SYM Bksp LAYERS
+
+SYM (hold the SYM thumb, or tap it for one symbol)
+?   =  _  {  }  \     +  -  7 8 9  !
+#   '  "  (  )  `     /  0  4 5 6  Left
+|   ;  :  [  ]  &     *  .  1 2 3  Right
+
+LAYERS (hold either outer thumb; left half shown, right half is its reflection)
+—    —    —    —    CODE  INPUT
+—    MAC  APP  NAV  BASE  —
+     middle thumbs: transpose
+
+INPUT (LAYERS + top innermost key latches it; leave through LAYERS; left half shown)
+—      —      Unlock  Flash L  Flash R  —
+Dev 5  Dev 4  Dev 3   Dev 2    Dev 1    —
+—      —      BT      USB      Clear    —
+```
+
+Rules Ryan set on 2026-11-30:
+
+- **LAYERS is the only control key**: both outer thumbs, on every layer, hold only (no tap action).
+  There is no INPUT key. BASE is pointer home, CODE pointer top.
+- **LAYERS and INPUT are mirrors of themselves and are never transposed.** Transpose reflects the
+  other layers; corners and edge columns stay put (SYM reflects completely).
+- **INPUT runs outward from the pointer finger.** The one break in its symmetry: on both halves the
+  Flash LEFT key is to the left of Flash RIGHT, matching where the halves sit.
+- **SYM is this board's "shift".** Symbols outnumber capitals in code, so the thumb gives symbols
+  and capitals get a separate Caps key (sticky Shift: tap, then a letter; holding also works).
+- No mouse clicks on the thumbs except right-click on the left inner thumb. Ryan barely used them.
+- Index column on SYM is `- 0 .`; digits are on middle, ring and pinky.
+
+Consequences worth knowing:
+
+- Real Shift only exists as Caps. Caps then Backspace = Delete; Caps then `,` `.` = `<` `>`;
+  Caps then Space = Tab (BASE). `@ $ % ^ ~` are Caps, then SYM + `2 4 5 6` or backtick.
+- All four arrows are on the right edge: Up / Down plain, Left / Right with SYM.
+- SYM is not in the LAYERS picker; it cannot be latched.
+- Still QWERTY, so `t g b / y h n` keep the pointer finger reaching sideways. Biggest lever left.
+
+Open (Ryan: "the interop between base and sym still needs some work"): whether SYM belongs on the
+inner or the middle thumb, direct keys for `< >`, a home for apostrophe on BASE, and `!` sitting in
+the far corner of SYM.
+
+## Earlier revision — historical
 
 Ryan requested a layer-by-layer review after the first successful flash. Update the generator and
 SVG after each agreed mapping change, but **do not flash, apply Studio changes, or change the live

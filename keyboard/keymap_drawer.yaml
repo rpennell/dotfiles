@@ -62,10 +62,23 @@
    },
    "&kp LG(LEFT)": "Line start",
    "&kp LG(RIGHT)": "Line end",
-   "&mo INPUT": {
+   "&tog INPUT": {
     "t": "INPUT",
+    "h": "toggle"
+   },
+   "&mo LAYERS": {
+    "t": "LAYERS",
     "h": "hold"
    },
+   "&up_left": {
+    "t": "Up",
+    "s": "Left"
+   },
+   "&down_right": {
+    "t": "Down",
+    "s": "Right"
+   },
+   "&trans": "",
    "&space_tab": {
     "t": "Space",
     "s": "Tab"
@@ -81,10 +94,22 @@
    },
    "&kp BSPC": "Backspace",
    "&kp RET": "Enter",
+   "&sl SYM": {
+    "t": "SYM",
+    "h": "tap or hold"
+   },
+   "&sk LSHFT": {
+    "t": "Caps",
+    "h": "sticky Shift"
+   },
    "&base_tab": "Tab",
    "&base_ret": "Enter",
    "&base_bspc": "Backspace",
    "&base_del": "Delete",
+   "&bspc_del": {
+    "t": "Backspace",
+    "s": "Delete"
+   },
    "&none": "\u2014",
    "&out OUT_USB": "USB",
    "&out OUT_BLE": "Bluetooth",
@@ -146,95 +171,7 @@
     "h": "select"
    },
    "&flash_target 1": "Flash RIGHT",
-   "&flash_target 0": "Flash LEFT",
-   "&input_1": {
-    "t": "BASE",
-    "s": "Device 1"
-   },
-   "&input_2": {
-    "t": "SYM",
-    "s": "Device 2"
-   },
-   "&input_3": {
-    "t": "NAV",
-    "s": "Device 3"
-   },
-   "&input_4": {
-    "t": "MAC",
-    "s": "Device 4"
-   },
-   "&input_5": {
-    "t": "APP",
-    "s": "Device 5"
-   },
-   "&input_13": {
-    "t": "CODE",
-    "s": "Flash RIGHT"
-   },
-   "&input_14": {
-    "t": "\u2014",
-    "s": "Flash LEFT"
-   },
-   "&input_15": {
-    "t": "\u2014",
-    "s": "Studio unlock"
-   },
-   "&input_16": {
-    "t": "\u2014",
-    "s": "USB"
-   },
-   "&input_17": {
-    "t": "\u2014",
-    "s": "Bluetooth"
-   },
-   "&input_25": {
-    "t": "\u2014",
-    "s": "Clear bond"
-   },
-   "&input_m_1": {
-    "t": "BASE",
-    "s": "Device 1"
-   },
-   "&input_m_2": {
-    "t": "SYM",
-    "s": "Device 2"
-   },
-   "&input_m_3": {
-    "t": "NAV",
-    "s": "Device 3"
-   },
-   "&input_m_4": {
-    "t": "MAC",
-    "s": "Device 4"
-   },
-   "&input_m_5": {
-    "t": "APP",
-    "s": "Device 5"
-   },
-   "&input_m_13": {
-    "t": "CODE",
-    "s": "Flash RIGHT"
-   },
-   "&input_m_14": {
-    "t": "\u2014",
-    "s": "Flash LEFT"
-   },
-   "&input_m_15": {
-    "t": "\u2014",
-    "s": "Studio unlock"
-   },
-   "&input_m_16": {
-    "t": "\u2014",
-    "s": "USB"
-   },
-   "&input_m_17": {
-    "t": "\u2014",
-    "s": "Bluetooth"
-   },
-   "&input_m_25": {
-    "t": "\u2014",
-    "s": "Clear bond"
-   }
+   "&flash_target 0": "Flash LEFT"
   }
  }
 }

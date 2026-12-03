@@ -26,6 +26,10 @@ Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`)
   INPUT is now a select (`&to INPUT`; mirrored: `&select_m_input`), not a toggle.
   He said "a few more mods", so more may follow before the push.
 
+- Layer in the Mac menu bar (Ryan asked, 2026-12-02): ZMK has nothing built in and no ready-made
+  tool was found. Split out to `~/sources/zmk-layer-menubar` (local repo, `HANDOFF.md` there).
+  The board has no visible LED (Ryan), and its screen has no backlight.
+
 ## LAYERS / SYM-thumb layout — 2026-11-30
 
 Ryan reviewed this layout over one session and said "can you flash for now and update docs".

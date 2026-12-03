@@ -147,11 +147,13 @@ GRID = """
 # or tap it for one symbol. Capitals are rare, so real Shift is the sticky Caps key in the
 # top-right corner (tap, then a letter; Caps then Backspace = Delete; Caps then , . = < >).
 # Corners: Esc, Caps. Edge column: Tab and sticky Cmd on the left, Up / Down on the right.
+# BASE is plain QWERTY inside the edge columns (Ryan, 2026-12-02), which leaves no BASE key for
+# Enter: it is SYM + Space (my pick).
 HAND = {
     "BASE": """
-        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &bspc_del     &sl CODE
-        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp RET   &kp SQT
-        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp P  &kp COMMA  &kp DOT   &kp TAB
+        &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
+        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp TAB
                           &lt NAV ESC  &mkp RCLK  &mkp LCLK      &mkp LCLK  &mkp RCLK  &sl SYM
     """,
     # right hand: arrows on the inverted T i/j/k/l, word moves beside up, line ends below, pages on
@@ -266,12 +268,8 @@ def draft_layers():
         keys = ["&none" if k.startswith(("&bt ", "&bootloader", "&studio_unlock")) else k for k in keys]
         pin_arrows(name, keys)
         # Same thumbs on every layer; tapping sticky SYM from MIRROR lands on SYM_M by itself.
-        keys[36:42] = [LT, "&space_tab" if name == "BASE" else "&kp SPACE", "&mkp RCLK",
+        keys[36:42] = [LT, {"BASE": "&space_tab", "SYM": "&kp RET"}.get(name, "&kp SPACE"), "&mkp RCLK",
                        "&sl SYM", "&bspc_del", LT]
-        if name == "BASE":
-            # Shift uppercases letters, but must not turn Enter/Tab/etc. into host shortcuts.
-            keys = ["&base_" + k[4:].lower() if k in
-                    ("&kp TAB", "&kp RET") else k for k in keys]
         layers[name] = keys
     for name in ZMK_LAYERS:
         # The edge column stays put when the rest is transposed.
@@ -321,7 +319,7 @@ def zmk_keymap():
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
     controls = ""
-    for key in ("TAB", "RET"):
+    for key in ("TAB",):
         controls += (f'    base_{key.lower()}: base_{key.lower()} {{\n'
                      '      compatible = "zmk,behavior-mod-morph";\n      #binding-cells = <0>;\n'
                      f'      bindings = <&kp {key}>, <&kp {key}>;\n'

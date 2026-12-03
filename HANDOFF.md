@@ -2,6 +2,15 @@
 
 Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`).
 
+## QWERTY BASE — 2026-12-02 (branch `toucan-flash-keys`)
+
+- Ryan: "you didn't flash" (the LAYERS / SYM-thumb layout below, build `46598714767`, never reached
+  the board; the waiting flash script timed out) and "switch base to match qwerty on everything
+  except thumbs and outer columns".
+- BASE right hand is now `y u i o p` / `h j k l ;` / `n m , . /`. Thumbs and edge columns unchanged.
+- Enter has no BASE key any more. My pick, not Ryan's: SYM + Space = Enter. Open question for him.
+- Flash state: see the end of this section once updated; until then assume NOT flashed.
+
 ## LAYERS / SYM-thumb layout — 2026-11-30
 
 Ryan reviewed this layout over one session and said "can you flash for now and update docs".

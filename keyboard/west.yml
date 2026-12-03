@@ -26,5 +26,12 @@ manifest:
     - name: zmk-keyboard-toucan2
       remote: beekeeb
       revision: 6882c95bec5be89988e90feb621f78a7511e9ed7
+    # Host layer display; pin both sides of the Raw HID protocol.
+    - name: zmk-raw-hid
+      url: https://github.com/zzeneg/zmk-raw-hid
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a
+    - name: zmk-layer-overlay
+      url: https://github.com/amunds1-dev/zmk-layer-overlay
+      revision: 09952901aea87c64008d7e6c4a001ab6f82c01b5
   self:
     path: keyboard

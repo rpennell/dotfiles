@@ -11,8 +11,14 @@ Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`)
 - Enter (Ryan): replaces Tab on the left edge, home row, and is also SYM + Space.
   Tab is now only Caps then Space on BASE (my reading; he did not name a new Tab key).
 - Build `47033685507` (commit "Put Enter on the Toucan left edge") is the one to flash. Left half
-  only: the right UF2 is byte-identical to the one on the board. Flash state: NOT flashed until a
-  line below says so.
+  only: the right UF2 is byte-identical to the one on the board.
+- **LEFT flashed 2026-12-02** with that build (699904-byte UF2). Entered bootloader with the old
+  firmware's keys: hold top-left corner + the key below it, tap S. Drive unmounted, left came back
+  on USB as Toucan. Backup `/tmp/toucan-left-before-enter-edge-flash.uf2`. Typing NOT verified;
+  saved Studio overrides could still hide the compiled map.
+- Flash keys in the NEW firmware: hold an outer thumb (LAYERS), tap top innermost key (INPUT),
+  release; then top row, 4th key from the left edge of the left half = Flash LEFT.
+- `/tmp/toucan_flash_left*.sh` wrongly aborts when the right half's USB entry has no product name.
 - Ryan asked whether flashing over Bluetooth works: not with this firmware (UF2 over USB only).
 - **Next flash cycle, committed locally, NOT pushed or built** (Ryan: "will upload with next flash
   cycle"): LAYERS gets a Stay key beside BASE (`&tog STAY`, both halves). STAY / STAY_M are copies

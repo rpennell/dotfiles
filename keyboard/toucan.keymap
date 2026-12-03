@@ -90,13 +90,6 @@
       tap-ms = <0>;
     };
 
-    base_tab: base_tab {
-      compatible = "zmk,behavior-mod-morph";
-      #binding-cells = <0>;
-      bindings = <&kp TAB>, <&kp TAB>;
-      mods = <(MOD_LSFT|MOD_RSFT)>;
-    };
-
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
       #binding-cells = <1>;
@@ -120,7 +113,7 @@
       display-name = "BASE";
       bindings = <
         &kp ESC     &kp Q       &kp W       &kp E       &kp R       &kp T       &kp Y       &kp U       &kp I       &kp O       &kp P       &sk LSHFT
-        &base_tab   &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &kp SEMI    &kp UP
+        &kp RET     &kp A       &kp S       &kp D       &kp F       &kp G       &kp H       &kp J       &kp K       &kp L       &kp SEMI    &kp UP
         &sk LGUI    &kp Z       &kp X       &kp C       &kp V       &kp B       &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp DOWN
                                             &mo LAYERS  &space_tab  &mkp RCLK   &sl SYM     &bspc_del   &mo LAYERS
       >;
@@ -140,7 +133,7 @@
       display-name = "NAV";
       bindings = <
         &kp ESC        &none          &none          &none          &none          &none          &none          &kp LA(LEFT)   &kp UP         &kp LA(RIGHT)  &kp PG_UP      &sk LSHFT
-        &base_tab      &sk LCTRL      &sk LALT       &sk LGUI       &kp LSHFT      &none          &none          &kp LEFT       &kp DOWN       &kp RIGHT      &kp PG_DN      &kp UP
+        &kp RET        &sk LCTRL      &sk LALT       &sk LGUI       &kp LSHFT      &none          &none          &kp LEFT       &kp DOWN       &kp RIGHT      &kp PG_DN      &kp UP
         &sk LGUI       &none          &kp C_VOL_DN   &kp C_MUTE     &kp C_VOL_UP   &none          &none          &kp LG(LEFT)   &none          &kp LG(RIGHT)  &none          &kp DOWN
                                                      &mo LAYERS     &kp SPACE      &mkp RCLK      &sl SYM        &bspc_del      &mo LAYERS
       >;
@@ -150,7 +143,7 @@
       display-name = "MAC";
       bindings = <
         &kp ESC            &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &kp LC(UP)         &none              &none              &sk LSHFT
-        &base_tab          &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &kp UP
+        &kp RET            &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &kp UP
         &sk LGUI           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp DOWN
                                                                  &mo LAYERS         &kp SPACE          &mkp RCLK          &sl SYM            &bspc_del          &mo LAYERS
       >;
@@ -160,7 +153,7 @@
       display-name = "APP";
       bindings = <
         &kp ESC           &kp LG(Q)         &kp LG(W)         &none             &kp LG(R)         &kp LG(T)         &kp LG(LS(Z))     &none             &none             &kp LG(O)         &none             &sk LSHFT
-        &base_tab         &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &kp UP
+        &kp RET           &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &kp UP
         &sk LGUI          &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &none             &kp LG(N)         &none             &kp LG(COMMA)     &none             &none             &kp DOWN
                                                               &mo LAYERS        &kp SPACE         &mkp RCLK         &sl SYM           &bspc_del         &mo LAYERS
       >;
@@ -170,7 +163,7 @@
       display-name = "CODE";
       bindings = <
         &kp ESC               &kp LC(LA(LG(Q)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &sk LSHFT
-        &base_tab             &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &kp UP
+        &kp RET               &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &kp UP
         &sk LGUI              &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &kp DOWN
                                                                           &mo LAYERS            &kp SPACE             &mkp RCLK             &sl SYM               &bspc_del             &mo LAYERS
       >;
@@ -180,7 +173,7 @@
       display-name = "BASE mirrored";
       bindings = <
         &kp ESC     &kp P       &kp O       &kp I       &kp U       &kp Y       &kp T       &kp R       &kp E       &kp W       &kp Q       &sk LSHFT
-        &base_tab   &kp SEMI    &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp UP
+        &kp RET     &kp SEMI    &kp L       &kp K       &kp J       &kp H       &kp G       &kp F       &kp D       &kp S       &kp A       &kp UP
         &sk LGUI    &kp FSLH    &kp DOT     &kp COMMA   &kp M       &kp N       &kp B       &kp V       &kp C       &kp X       &kp Z       &kp DOWN
                                             &mo LAYERS  &bspc_del   &sl SYM     &mkp RCLK   &space_tab  &mo LAYERS
       >;
@@ -200,7 +193,7 @@
       display-name = "NAV mirrored";
       bindings = <
         &kp ESC        &kp PG_UP      &kp LA(RIGHT)  &kp UP         &kp LA(LEFT)   &none          &none          &none          &none          &none          &none          &sk LSHFT
-        &base_tab      &kp PG_DN      &kp RIGHT      &kp DOWN       &kp LEFT       &none          &none          &kp LSHFT      &sk LGUI       &sk LALT       &sk LCTRL      &kp UP
+        &kp RET        &kp PG_DN      &kp RIGHT      &kp DOWN       &kp LEFT       &none          &none          &kp LSHFT      &sk LGUI       &sk LALT       &sk LCTRL      &kp UP
         &sk LGUI       &none          &kp LG(RIGHT)  &none          &kp LG(LEFT)   &none          &none          &kp C_VOL_UP   &kp C_MUTE     &kp C_VOL_DN   &none          &kp DOWN
                                                      &mo LAYERS     &bspc_del      &sl SYM        &mkp RCLK      &kp SPACE      &mo LAYERS
       >;
@@ -210,7 +203,7 @@
       display-name = "MAC mirrored";
       bindings = <
         &kp ESC            &none              &none              &kp LC(UP)         &none              &none              &none              &none              &kp LC(LG(SPACE))  &kp LG(GRAVE)      &kp LC(LG(Q))      &sk LSHFT
-        &base_tab          &none              &kp LC(RIGHT)      &kp LC(DOWN)       &kp LC(LEFT)       &none              &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &kp UP
+        &kp RET            &none              &kp LC(RIGHT)      &kp LC(DOWN)       &kp LC(LEFT)       &none              &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &kp UP
         &sk LGUI           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &kp DOWN
                                                                  &mo LAYERS         &bspc_del          &sl SYM            &mkp RCLK          &kp SPACE          &mo LAYERS
       >;
@@ -220,7 +213,7 @@
       display-name = "APP mirrored";
       bindings = <
         &kp ESC           &none             &kp LG(O)         &none             &none             &kp LG(LS(Z))     &kp LG(T)         &kp LG(R)         &none             &kp LG(W)         &kp LG(Q)         &sk LSHFT
-        &base_tab         &none             &kp LG(LS(RBKT))  &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(F)         &none             &kp LG(S)         &kp LG(A)         &kp UP
+        &kp RET           &none             &kp LG(LS(RBKT))  &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(F)         &none             &kp LG(S)         &kp LG(A)         &kp UP
         &sk LGUI          &none             &none             &kp LG(COMMA)     &none             &kp LG(N)         &none             &kp LG(V)         &kp LG(C)         &kp LG(X)         &kp LG(Z)         &kp DOWN
                                                               &mo LAYERS        &bspc_del         &sl SYM           &mkp RCLK         &kp SPACE         &mo LAYERS
       >;
@@ -230,7 +223,7 @@
       display-name = "CODE mirrored";
       bindings = <
         &kp ESC               &kp LC(LA(LG(P)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(U)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(Q)))     &sk LSHFT
-        &base_tab             &none                 &kp LC(LA(LG(L)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(J)))     &none                 &kp LC(LA(LG(G)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(A)))     &kp UP
+        &kp RET               &none                 &kp LC(LA(LG(L)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(J)))     &none                 &kp LC(LA(LG(G)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(A)))     &kp UP
         &sk LGUI              &kp LC(LA(LG(FSLH)))  &none                 &none                 &kp LC(LA(LG(M)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(B)))     &none                 &kp LC(LA(LG(C)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(Z)))     &kp DOWN
                                                                           &mo LAYERS            &bspc_del             &sl SYM               &mkp RCLK             &kp SPACE             &mo LAYERS
       >;

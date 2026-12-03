@@ -146,9 +146,9 @@ GRID = """
 # inner right-click left, SYM right. SYM is the "shift" of this board (Ryan, 2026-11-30): hold it,
 # or tap it for one symbol. Capitals are rare, so real Shift is the sticky Caps key in the
 # top-right corner (tap, then a letter; Caps then Backspace = Delete; Caps then , . = < >).
-# Corners: Esc, Caps. Edge column: Tab and sticky Cmd on the left, Up / Down on the right.
-# BASE is plain QWERTY inside the edge columns (Ryan, 2026-12-02), which leaves no BASE key for
-# Enter: it is SYM + Space (my pick).
+# Corners: Esc, Caps. Edge column: Enter and sticky Cmd on the left, Up / Down on the right.
+# BASE is plain QWERTY inside the edge columns. Enter replaced Tab on the left edge and is also
+# SYM + Space (Ryan, 2026-12-02). Tab is Caps then Space.
 HAND = {
     "BASE": """
         &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
@@ -212,7 +212,6 @@ DEFINES
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
 MIRROR_SELECTORS
-BASE_CONTROLS
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
       #binding-cells = <1>;
@@ -244,7 +243,7 @@ def mirror_keys(keys):
     return sum([keys[a:b][::-1] for a, b in ((0, 12), (12, 24), (24, 36), (36, 42))], [])
 
 
-ARROWS = {0: "&kp ESC", 11: "&sk LSHFT", 12: "&base_tab", 24: "&sk LGUI", 23: "&kp UP", 35: "&kp DOWN"}
+ARROWS = {0: "&kp ESC", 11: "&sk LSHFT", 12: "&kp RET", 24: "&sk LGUI", 23: "&kp UP", 35: "&kp DOWN"}
 
 
 def pin_arrows(name, keys):
@@ -318,12 +317,6 @@ def zmk_keymap():
     for name in ZMK_LAYERS[1:] + ["LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
-    controls = ""
-    for key in ("TAB",):
-        controls += (f'    base_{key.lower()}: base_{key.lower()} {{\n'
-                     '      compatible = "zmk,behavior-mod-morph";\n      #binding-cells = <0>;\n'
-                     f'      bindings = <&kp {key}>, <&kp {key}>;\n'
-                     '      mods = <(MOD_LSFT|MOD_RSFT)>;\n    };\n')
     morphs = []
     for _, layer, shifted in LAYER_KEYS:
         if shifted:
@@ -338,7 +331,7 @@ def zmk_keymap():
                             '      mods = <(MOD_LSFT|MOD_RSFT)>;\n    };\n')
     return (ZMK_HEAD.replace("DEFINES", defines).replace("LAYERS\n", out)
             .replace("MIRROR_SELECTORS", selectors).replace("MIRROR_CONDITIONS", conditions)
-            .replace("BASE_CONTROLS", controls).replace("INPUT_BEHAVIORS", input_behaviors))
+            .replace("INPUT_BEHAVIORS", input_behaviors))
 
 
 def draw_layers():

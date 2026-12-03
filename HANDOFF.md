@@ -8,7 +8,8 @@ Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`)
   the board; the waiting flash script timed out) and "switch base to match qwerty on everything
   except thumbs and outer columns".
 - BASE right hand is now `y u i o p` / `h j k l ;` / `n m , . /`. Thumbs and edge columns unchanged.
-- Enter has no BASE key any more. My pick, not Ryan's: SYM + Space = Enter. Open question for him.
+- Enter (Ryan): replaces Tab on the left edge, home row, and is also SYM + Space.
+  Tab is now only Caps then Space on BASE (my reading; he did not name a new Tab key).
 - Flash state: see the end of this section once updated; until then assume NOT flashed.
 
 ## LAYERS / SYM-thumb layout — 2026-11-30

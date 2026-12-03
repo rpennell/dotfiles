@@ -13,10 +13,11 @@ SYM, NAV, MAC, APP, CODE. Edit the tables in `karabiner/build.py`, never the gen
 ```text
 BASE
 Esc   q w e r t     y u i o p   Caps
-Tab   a s d f g     h j k l ;   Up
+Enter a s d f g     h j k l ;   Up
 Cmd   z x c v b     n m , . /   Down
   LAYERS Space RClick   SYM Bksp LAYERS
-(plain QWERTY inside the edge columns, Ryan 2026-12-02; Enter = SYM + Space, my pick)
+(plain QWERTY inside the edge columns; Enter replaced Tab on the left edge and is also
+ SYM + Space; Tab = Caps then Space. Ryan, 2026-12-02)
 
 SYM (hold the SYM thumb, or tap it for one symbol)
 ?   =  _  {  }  \     +  -  7 8 9  !

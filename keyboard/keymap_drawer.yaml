@@ -62,9 +62,17 @@
    },
    "&kp LG(LEFT)": "Line start",
    "&kp LG(RIGHT)": "Line end",
-   "&tog INPUT": {
+   "&to INPUT": {
     "t": "INPUT",
-    "h": "toggle"
+    "h": "select"
+   },
+   "&select_m_input": {
+    "t": "INPUT",
+    "h": "select"
+   },
+   "&tog STAY": {
+    "t": "LAYERS",
+    "h": "stay"
    },
    "&mo LAYERS": {
     "t": "LAYERS",

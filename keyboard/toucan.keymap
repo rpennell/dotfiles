@@ -19,8 +19,10 @@
 #define APP_M 10
 #define CODE_M 11
 #define INPUT 12
-#define LAYERS 13
-#define LAYERS_M 14
+#define STAY 13
+#define STAY_M 14
+#define LAYERS 15
+#define LAYERS_M 16
 
 // Same cursor, scroll, zoom and swipe gestures on every layer. Do not replace the active layer
 // while touching the trackpad, or turn cursor motion into scrolling on SYM/NAV.
@@ -89,6 +91,13 @@
       wait-ms = <0>;
       tap-ms = <0>;
     };
+    select_m_input: select_m_input {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&to MIRROR>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
 
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
@@ -103,6 +112,7 @@
     mirror_mac { if-layers = <MIRROR MAC>; then-layer = <MAC_M>; };
     mirror_app { if-layers = <MIRROR APP>; then-layer = <APP_M>; };
     mirror_code { if-layers = <MIRROR CODE>; then-layer = <CODE_M>; };
+    mirror_stay { if-layers = <MIRROR STAY>; then-layer = <STAY_M>; };
     mirror_layers { if-layers = <MIRROR LAYERS>; then-layer = <LAYERS_M>; };
 
   };
@@ -239,11 +249,31 @@
       >;
     };
 
+    stay {
+      display-name = "LAYERS";
+      bindings = <
+        &none        &none        &none        &none        &to CODE     &to INPUT    &to INPUT    &to CODE     &none        &none        &none        &none
+        &none        &to MAC      &to APP      &to NAV      &to BASE     &tog STAY    &tog STAY    &to BASE     &to NAV      &to APP      &to MAC      &none
+        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none
+                                               &mo LAYERS   &tog MIRROR  &none        &none        &tog MIRROR  &mo LAYERS
+      >;
+    };
+
+    stay_m {
+      display-name = "LAYERS mirrored";
+      bindings = <
+        &none            &none            &none            &none            &select_m_code   &select_m_input  &select_m_input  &select_m_code   &none            &none            &none            &none
+        &none            &select_m_mac    &select_m_app    &select_m_nav    &select_m_base   &tog STAY        &tog STAY        &select_m_base   &select_m_nav    &select_m_app    &select_m_mac    &none
+        &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
+                                                           &mo LAYERS       &tog MIRROR      &none            &none            &tog MIRROR      &mo LAYERS
+      >;
+    };
+
     layers {
       display-name = "LAYERS";
       bindings = <
-        &none        &none        &none        &none        &to CODE     &tog INPUT   &tog INPUT   &to CODE     &none        &none        &none        &none
-        &none        &to MAC      &to APP      &to NAV      &to BASE     &none        &none        &to BASE     &to NAV      &to APP      &to MAC      &none
+        &none        &none        &none        &none        &to CODE     &to INPUT    &to INPUT    &to CODE     &none        &none        &none        &none
+        &none        &to MAC      &to APP      &to NAV      &to BASE     &tog STAY    &tog STAY    &to BASE     &to NAV      &to APP      &to MAC      &none
         &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none        &none
                                                &mo LAYERS   &tog MIRROR  &none        &none        &tog MIRROR  &mo LAYERS
       >;
@@ -252,10 +282,10 @@
     layers_m {
       display-name = "LAYERS mirrored";
       bindings = <
-        &none           &none           &none           &none           &select_m_code  &tog INPUT      &tog INPUT      &select_m_code  &none           &none           &none           &none
-        &none           &select_m_mac   &select_m_app   &select_m_nav   &select_m_base  &none           &none           &select_m_base  &select_m_nav   &select_m_app   &select_m_mac   &none
-        &none           &none           &none           &none           &none           &none           &none           &none           &none           &none           &none           &none
-                                                        &mo LAYERS      &tog MIRROR     &none           &none           &tog MIRROR     &mo LAYERS
+        &none            &none            &none            &none            &select_m_code   &select_m_input  &select_m_input  &select_m_code   &none            &none            &none            &none
+        &none            &select_m_mac    &select_m_app    &select_m_nav    &select_m_base   &tog STAY        &tog STAY        &select_m_base   &select_m_nav    &select_m_app    &select_m_mac    &none
+        &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
+                                                           &mo LAYERS       &tog MIRROR      &none            &none            &tog MIRROR      &mo LAYERS
       >;
     };
 

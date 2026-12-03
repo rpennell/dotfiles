@@ -26,10 +26,11 @@ SYM (hold the SYM thumb, or tap it for one symbol)
 
 LAYERS (hold either outer thumb; left half shown, right half is its reflection)
 —    —    —    —    CODE  INPUT
-—    MAC  APP  NAV  BASE  —
+—    MAC  APP  NAV  BASE  Stay
      middle thumbs: transpose
+     Stay toggles the picker on with no thumb held; pick a layer, or Stay again, to leave
 
-INPUT (LAYERS + top innermost key latches it; leave through LAYERS; left half shown)
+INPUT (LAYERS + top innermost key selects it, like any layer; leave through LAYERS; left half shown)
 —      —      Unlock  Flash L  Flash R  —
 Dev 5  Dev 4  Dev 3   Dev 2    Dev 1    —
 —      —      BT      USB      Clear    —

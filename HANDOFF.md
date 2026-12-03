@@ -10,7 +10,15 @@ Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`)
 - BASE right hand is now `y u i o p` / `h j k l ;` / `n m , . /`. Thumbs and edge columns unchanged.
 - Enter (Ryan): replaces Tab on the left edge, home row, and is also SYM + Space.
   Tab is now only Caps then Space on BASE (my reading; he did not name a new Tab key).
-- Flash state: see the end of this section once updated; until then assume NOT flashed.
+- Build `47033685507` (commit "Put Enter on the Toucan left edge") is the one to flash. Left half
+  only: the right UF2 is byte-identical to the one on the board. Flash state: NOT flashed until a
+  line below says so.
+- Ryan asked whether flashing over Bluetooth works: not with this firmware (UF2 over USB only).
+- **Next flash cycle, committed locally, NOT pushed or built** (Ryan: "will upload with next flash
+  cycle"): LAYERS gets a Stay key beside BASE (`&tog STAY`, both halves). STAY / STAY_M are copies
+  of LAYERS / LAYERS_M, needed because releasing the thumb's `&mo` always turns LAYERS off.
+  INPUT is now a select (`&to INPUT`; mirrored: `&select_m_input`), not a toggle.
+  He said "a few more mods", so more may follow before the push.
 
 ## LAYERS / SYM-thumb layout — 2026-11-30
 

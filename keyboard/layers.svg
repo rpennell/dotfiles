@@ -368,13 +368,13 @@ path.combo {
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
 <a href="#INPUT">
 <text x="0" y="0" class="key tap layer-activator">INPUT</text>
-</a><text x="0" y="24" class="key hold">toggle</text>
+</a><text x="0" y="24" class="key hold">select</text>
 </g>
 <g transform="translate(420, 28)" class="key keypos-6">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
 <a href="#INPUT">
 <text x="0" y="0" class="key tap layer-activator">INPUT</text>
-</a><text x="0" y="24" class="key hold">toggle</text>
+</a><text x="0" y="24" class="key hold">select</text>
 </g>
 <g transform="translate(480, 28)" class="key keypos-7">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -428,11 +428,15 @@ path.combo {
 </g>
 <g transform="translate(330, 84)" class="key keypos-17">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
-<text x="0" y="0" class="key tap">—</text>
+<a href="#LAYERS">
+<text x="0" y="0" class="key tap layer-activator">LAYERS</text>
+</a><text x="0" y="24" class="key hold">stay</text>
 </g>
 <g transform="translate(420, 84)" class="key keypos-18">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
-<text x="0" y="0" class="key tap">—</text>
+<a href="#LAYERS">
+<text x="0" y="0" class="key tap layer-activator">LAYERS</text>
+</a><text x="0" y="24" class="key hold">stay</text>
 </g>
 <g transform="translate(480, 84)" class="key keypos-19">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>

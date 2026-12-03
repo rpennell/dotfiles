@@ -113,11 +113,15 @@ def manipulators():
 # Draft-only revision: layer IDs and behavior change; do not flash until explicitly approved.
 ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
 ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
-                  + ["INPUT", "LAYERS", "LAYERS_M"])
+                  + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M"])
 # LAYERS (hold either outer thumb, on every layer) is the only control key. INPUT is reached
 # from it: LAYERS + a top innermost key latches INPUT; leave through LAYERS again. Both are
 # mirrors of themselves and are NEVER transposed (Ryan, 2026-11-30).
 # Positions are for the left half; the right half is the reflection.
+# STAY is LAYERS latched (Ryan, 2026-12-02): the key beside BASE toggles it, so the picker stays up
+# with no thumb held. It is a copy of LAYERS because releasing the thumb always turns LAYERS off.
+# INPUT is selected like any other layer, not toggled; leave it through LAYERS.
+STAY_KEY = 17  # inner column, beside BASE
 # LAYERS: (position, layer, layer with Shift).
 LAYER_KEYS = [(16, "BASE", None), (15, "NAV", None), (14, "APP", None), (13, "MAC", None),
               (4, "CODE", None)]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
@@ -277,12 +281,13 @@ def draft_layers():
         keys[pos] = keys[(pos // 12) * 12 + 11 - pos % 12] = binding
 
     # LAYERS and its mirrored twin look the same; the twin's selectors keep transpose on.
-    for name, m in (("LAYERS", ""), ("LAYERS_M", "m_")):
+    for name, m in (("LAYERS", ""), ("LAYERS_M", "m_"), ("STAY", ""), ("STAY_M", "m_")):
         keys = ["&none"] * 42
         for pos, layer, shifted in LAYER_KEYS:
             plain = f"&select_m_{layer.lower()}" if m else f"&to {layer}"
             both(keys, pos, f"&layers_{m}{layer.lower()}" if shifted else plain)
-        keys[5] = keys[6] = "&tog INPUT"
+        keys[5] = keys[6] = "&select_m_input" if m else "&to INPUT"
+        both(keys, STAY_KEY, "&tog STAY")
         keys[36:42] = [LT, "&tog MIRROR", "&none", "&none", "&tog MIRROR", LT]
         layers[name] = keys
     layers["INPUT"] = ["&none"] * 42
@@ -303,18 +308,18 @@ def zmk_keymap():
         rows = [keys[:12], keys[12:24], keys[24:36], keys[36:]]
         body = "\n".join("        " + (" " * (3 * width) if i == 3 else "") +
                          "".join(k.ljust(width) for k in row).rstrip() for i, row in enumerate(rows))
-        label = "BASE mirrored" if name == "MIRROR" else name.replace("_M", " mirrored")
+        label = "BASE mirrored" if name == "MIRROR" else name.replace("STAY", "LAYERS").replace("_M", " mirrored")
         out += (f'    {name.lower()} {{\n      display-name = "{label}";\n      bindings = <\n'
                 f"{body}\n      >;\n    }};\n\n")
     defines = "\n".join(f"#define {n} {i}" for i, n in enumerate(ALL_ZMK_LAYERS))
     selectors = ""
-    for name in ZMK_LAYERS:
+    for name in ZMK_LAYERS + ["INPUT"]:
         binding = "&to MIRROR" + (">, <&tog " + name if name != "BASE" else "")
         selectors += (f'    select_m_{name.lower()}: select_m_{name.lower()} {{\n'
                       '      compatible = "zmk,behavior-macro";\n      #binding-cells = <0>;\n'
                       f'      bindings = <{binding}>;\n      wait-ms = <0>;\n      tap-ms = <0>;\n    }};\n')
     conditions = ""
-    for name in ZMK_LAYERS[1:] + ["LAYERS"]:
+    for name in ZMK_LAYERS[1:] + ["STAY", "LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
     morphs = []
@@ -345,7 +350,8 @@ def draw_layers():
     labels["&sk LGUI"] = {"t": "Cmd", "h": "sticky"}
     labels["&kp LG(LEFT)"] = "Line start"
     labels["&kp LG(RIGHT)"] = "Line end"
-    labels["&tog INPUT"] = {"t": "INPUT", "h": "toggle"}
+    labels["&to INPUT"] = labels["&select_m_input"] = {"t": "INPUT", "h": "select"}
+    labels["&tog STAY"] = {"t": "LAYERS", "h": "stay"}
     labels[LT] = {"t": "LAYERS", "h": "hold"}
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}

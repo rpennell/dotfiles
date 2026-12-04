@@ -131,14 +131,6 @@ INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock",
               12: "&bt BT_SEL 4", 28: "&bt BT_CLR", 27: "&out OUT_USB", 26: "&out OUT_BLE"}
 # The one exception to the reflection: on both halves the Flash LEFT key is left of Flash RIGHT.
 INPUT_RIGHT = {7: "&flash_target 0", 8: "&flash_target 1"}
-
-
-def input_exit(binding):
-    """Device, output and Clear bond keys act, then drop INPUT, so typing works straight after an
-    input switch (Ryan, 2026-12-03: having to power-cycle after a switch "isn't acceptable")."""
-    if not binding.startswith(("&bt ", "&out ")):
-        return binding
-    return "&in_" + re.sub(r"\W+", "_", binding[1:]).lower()
 LT = "&mo LAYERS"  # both top corners, every layer
 ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
 ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
@@ -332,7 +324,7 @@ def draft_layers():
         layers[name] = keys
     layers["INPUT"] = ["&none"] * 42
     for pos, binding in INPUT_KEYS.items():
-        both(layers["INPUT"], pos, input_exit(binding))
+        both(layers["INPUT"], pos, binding)
     for pos, binding in INPUT_RIGHT.items():
         layers["INPUT"][pos] = binding
     for keys in layers.values():  # every layer: LAYERS on both top corners, Shift on both outer thumbs
@@ -360,13 +352,6 @@ def zmk_keymap():
         selectors += (f'    select_m_{name.lower()}: select_m_{name.lower()} {{\n'
                       '      compatible = "zmk,behavior-macro";\n      #binding-cells = <0>;\n'
                       f'      bindings = <{binding}>;\n      wait-ms = <0>;\n      tap-ms = <0>;\n    }};\n')
-    for binding in INPUT_KEYS.values():
-        if input_exit(binding) != binding:  # &tog turns INPUT off: BASE, or MIRROR if transposed
-            node = input_exit(binding)[1:]
-            selectors += (f'    {node}: {node} {{\n'
-                          '      compatible = "zmk,behavior-macro";\n      #binding-cells = <0>;\n'
-                          f'      bindings = <{binding}>, <&tog INPUT>;\n'
-                          '      wait-ms = <0>;\n      tap-ms = <0>;\n    };\n')
     conditions = ""
     for name in ZMK_LAYERS[1:] + ["STAY", "LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
@@ -428,8 +413,6 @@ def draw_layers():
     labels["&out OUT_BLE"] = "Bluetooth"
     labels["&bt BT_CLR"] = {"t": "Clear bond", "h": "pair anew"}
     for i in range(5): labels[f"&bt BT_SEL {i}"] = f"Device {i + 1}"
-    for binding in INPUT_KEYS.values():
-        labels[input_exit(binding)] = labels.get(binding, binding)
     for name in ZMK_LAYERS:
         labels["&to " + name] = {"t": name, "h": "select"}
         labels["&select_m_" + name.lower()] = {"t": name, "h": "select"}

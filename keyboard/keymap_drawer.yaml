@@ -246,19 +246,6 @@
    "&bt BT_SEL 2": "Device 3",
    "&bt BT_SEL 3": "Device 4",
    "&bt BT_SEL 4": "Device 5",
-   "&flash_target 1": "Flash RIGHT",
-   "&flash_target 0": "Flash LEFT",
-   "&in_bt_bt_sel_0": "Device 1",
-   "&in_bt_bt_sel_1": "Device 2",
-   "&in_bt_bt_sel_2": "Device 3",
-   "&in_bt_bt_sel_3": "Device 4",
-   "&in_bt_bt_sel_4": "Device 5",
-   "&in_bt_bt_clr": {
-    "t": "Clear bond",
-    "h": "pair anew"
-   },
-   "&in_out_out_usb": "USB",
-   "&in_out_out_ble": "Bluetooth",
    "&to BASE": {
     "t": "BASE",
     "h": "select"
@@ -307,6 +294,8 @@
     "t": "CODE",
     "h": "select"
    },
+   "&flash_target 1": "Flash RIGHT",
+   "&flash_target 0": "Flash LEFT",
    "&pick_base": {
     "t": "BASE",
     "s": "transpose"

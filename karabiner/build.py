@@ -114,24 +114,24 @@ def manipulators():
 ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
 ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
                   + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M"])
-# LAYERS (hold either outer thumb, on every layer) is the only control key. INPUT is reached
-# from it: LAYERS + a top innermost key latches INPUT; leave through LAYERS again. Both are
+# LAYERS (hold either top corner, on every layer; Ryan, 2026-12-02) is the only control key. INPUT
+# is reached from it: LAYERS + a top innermost key selects INPUT; leave through LAYERS again. Both are
 # mirrors of themselves and are NEVER transposed (Ryan, 2026-11-30).
 # Positions are for the left half; the right half is the reflection.
-# STAY is LAYERS latched (Ryan, 2026-12-02): the key beside BASE toggles it, so the picker stays up
-# with no thumb held. It is a copy of LAYERS because releasing the thumb always turns LAYERS off.
+# STAY is LAYERS latched (Ryan, 2026-12-02): the key beside BASE selects it, so the picker stays up
+# with no corner held. It is a copy of LAYERS because releasing the corner always turns LAYERS off.
 # INPUT is selected like any other layer, not toggled; leave it through LAYERS.
 STAY_KEY = 17  # inner column, beside BASE
-# LAYERS: (position, layer, layer with Shift).
-LAYER_KEYS = [(16, "BASE", None), (15, "NAV", None), (14, "APP", None), (13, "MAC", None),
-              (4, "CODE", None)]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
+# LAYERS: (position, layer). Shift + a pick flips transpose; a plain pick keeps it (Ryan, 2026-12-02).
+LAYER_KEYS = [(16, "BASE"), (15, "NAV"), (14, "APP"), (13, "MAC"),
+              (4, "CODE")]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
 # INPUT starts on the pointer finger and runs outward.
 INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock",
               16: "&bt BT_SEL 0", 15: "&bt BT_SEL 1", 14: "&bt BT_SEL 2", 13: "&bt BT_SEL 3",
               12: "&bt BT_SEL 4", 28: "&bt BT_CLR", 27: "&out OUT_USB", 26: "&out OUT_BLE"}
 # The one exception to the reflection: on both halves the Flash LEFT key is left of Flash RIGHT.
 INPUT_RIGHT = {7: "&flash_target 0", 8: "&flash_target 1"}
-LT = "&mo LAYERS"  # both outer thumbs, every layer
+LT = "&mo LAYERS"  # both top corners, every layer
 ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
 ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
            "left_arrow": "LEFT", "right_arrow": "RIGHT", "up_arrow": "UP", "down_arrow": "DOWN",
@@ -146,13 +146,13 @@ GRID = """
 """
 # Hand-written layers. Built around where it hurts, worst first: index sideways reach (the inner
 # columns t g b / y h n), index presses, thumb spread, and the right hand more than the left.
-# Thumbs: outer (tucked) hold LAYERS; middle (resting, assumed) Space left, Backspace right;
-# inner right-click left, SYM right. SYM is the "shift" of this board (Ryan, 2026-11-30): hold it,
-# or tap it for one symbol. Capitals are rare, so real Shift is the sticky Caps key in the
-# top-right corner (tap, then a letter; Caps then Backspace = Delete; Caps then , . = < >).
-# Corners: Esc, Caps. Edge column: Enter and sticky Cmd on the left, Up / Down on the right.
-# BASE is plain QWERTY inside the edge columns. Enter replaced Tab on the left edge and is also
-# SYM + Space (Ryan, 2026-12-02). Tab is Caps then Space.
+# Thumbs: both outer (tucked) sticky Shift, on every layer; middle (resting, assumed) Space left,
+# Backspace right; inner left-click left, SYM right. SYM is the "shift" of this board (Ryan,
+# 2026-11-30): hold it, or tap it for one symbol. Real Shift is on the other hand's thumb, so
+# Shift then SYM + key gives the shifted symbols (Shift then Backspace = Delete; then , . = < >).
+# Corners: LAYERS (hold). Edge column (Ryan, 2026-12-02): Up / Down on the left (Left / Right with
+# Shift on BASE and SYM); Enter (Esc with Shift, the only Esc) and sticky Cmd on the right.
+# BASE is plain QWERTY inside the edge columns. Enter is also SYM + Space. Tab is Shift then Space.
 HAND = {
     "BASE": """
         &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
@@ -168,17 +168,34 @@ HAND = {
         &studio_unlock  &bootloader   &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &none             &none  &kp LG(LEFT)  &none     &kp LG(RIGHT)  &bootloader &none
                                                     &trans        &mkp RCLK     &mkp LCLK         &mkp LCLK &mkp RCLK  &trans
     """,
-    # SYM: index column is - 0 . and the digits sit on middle/ring/pinky (Ryan, 2026-11-30).
-    # Right edge is Left / Right, so all four arrows are under one hand with the SYM thumb.
-    # Not here: @ $ % ^ ~ (Caps, then SYM + 2 4 5 6 `) and < > (Caps, then , . on BASE).
+    # SYM (Ryan, 2026-12-02): left = programmer symbols, right = math and boolean logic, and Shift
+    # gives each key a partner. His, right half: digits on index/middle/ring and only with Shift;
+    # plain 8 4 5 6 = Up Left Down Right; inner column + / -, 0, * / /; pinky ^ , . with Shift < = >.
+    # His, left half: [ ] on top with Shift { }. Every other key and pair is my pick, most used on
+    # the home row and ring/middle, rarest on the inner column.
+    # Corners, edges and thumbs are placeholders set in draft_layers().
+    # Third pass (Ryan): ( ) with Shift < >; ring home ; with Shift :; pinky home " with Shift ';
+    # the 0 key is ! plain. The plain ' on ring bottom is my pick.
+    # Free from the host, no morph: Shift + [ ] = { }, ; = :, ` = ~, \ = |, ' = ", - = _.
     "SYM": """
-        &kp QMARK  &kp EQUAL &kp UNDER &kp LBRC  &kp RBRC  &kp BSLH       &kp PLUS  &kp MINUS  &kp N7  &kp N8  &kp N9  &kp EXCL
-        &kp HASH   &kp SQT   &kp DQT   &kp LPAR  &kp RPAR  &kp GRAVE      &kp FSLH  &kp N0     &kp N4  &kp N5  &kp N6  &kp LEFT
-        &kp PIPE   &kp SEMI  &kp COLON &kp LBKT  &kp RBKT  &kp AMPS       &kp STAR  &kp DOT    &kp N1  &kp N2  &kp N3  &kp RIGHT
+        &none  &kp HASH  &kp UNDER    &kp LBKT   &kp RBKT     &kp BSLH       &plus_minus  &amp_7   &up_8    &pipe_9   &caret_lt  &none
+        &none  &dqt_sqt  &kp SEMI     &lpar_lt   &rpar_gt     &kp GRAVE      &excl_zero   &left_4  &down_5  &right_6  &comma_eq  &none
+        &none  &kp DLLR  &kp SQT      &kp MINUS  &qmark_excl  &kp AT         &star_slash  &excl_1  &eq_2    &pct_3    &dot_gt    &none
                                        &none  &none  &none      &none  &none  &none
     """,
 
 }
+# SYM keys with a Shift partner: node -> (key, key with Shift, the two labels).
+SYM_PAIRS = {"plus_minus": ("PLUS", "MINUS", "+", "-"), "excl_zero": ("EXCL", "N0", "!", "0"),
+             "star_slash": ("STAR", "FSLH", "*", "/"),
+             "amp_7": ("AMPS", "N7", "&", "7"), "up_8": ("UP", "N8", "Up", "8"), "pipe_9": ("PIPE", "N9", "|", "9"),
+             "left_4": ("LEFT", "N4", "Left", "4"), "down_5": ("DOWN", "N5", "Down", "5"),
+             "right_6": ("RIGHT", "N6", "Right", "6"),
+             "excl_1": ("EXCL", "N1", "!", "1"), "eq_2": ("EQUAL", "N2", "=", "2"), "pct_3": ("PRCNT", "N3", "%", "3"),
+             "caret_lt": ("CARET", "LT", "^", "<"), "comma_eq": ("COMMA", "EQUAL", ",", "="),
+             "dot_gt": ("DOT", "GT", ".", ">"),
+             "dqt_sqt": ("DQT", "SQT", '"', "'"),
+             "lpar_lt": ("LPAR", "LT", "(", "<"), "rpar_gt": ("RPAR", "GT", ")", ">"), "qmark_excl": ("QMARK", "EXCL", "?", "!")}
 ZMK_HEAD = """\
 // GENERATED by karabiner/build.py. Edit the tables there and rerun; do not edit this file.
 // Changes made in ZMK Studio live on the keyboard only and hide this file until "Restore stock".
@@ -215,6 +232,24 @@ DEFINES
       bindings = <&kp BSPC>, <&kp DEL>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
+    up_left: up_left {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp UP>, <&kp LEFT>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    down_right: down_right {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp DOWN>, <&kp RIGHT>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    ret_esc: ret_esc {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp RET>, <&kp ESC>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
 MIRROR_SELECTORS
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
@@ -247,13 +282,10 @@ def mirror_keys(keys):
     return sum([keys[a:b][::-1] for a, b in ((0, 12), (12, 24), (24, 36), (36, 42))], [])
 
 
-ARROWS = {0: "&kp ESC", 11: "&sk LSHFT", 12: "&kp RET", 24: "&sk LGUI", 23: "&kp UP", 35: "&kp DOWN"}
-
-
-def pin_arrows(name, keys):
-    if name != "SYM":
-        for pos, key in ARROWS.items():
-            keys[pos] = key
+def pin_edges(name, keys):
+    """Edge columns: same physical keys on every typing layer, never transposed."""
+    keys[12], keys[24] = ("&up_left", "&down_right") if name in ("BASE", "SYM") else ("&kp UP", "&kp DOWN")
+    keys[23], keys[35] = "&ret_esc", "&sk LGUI"
     return keys
 
 
@@ -269,33 +301,35 @@ def draft_layers():
         assert len(keys) == 42, name
         # INPUT owns all connection and maintenance actions now.
         keys = ["&none" if k.startswith(("&bt ", "&bootloader", "&studio_unlock")) else k for k in keys]
-        pin_arrows(name, keys)
         # Same thumbs on every layer; tapping sticky SYM from MIRROR lands on SYM_M by itself.
-        keys[36:42] = [LT, {"BASE": "&space_tab", "SYM": "&kp RET"}.get(name, "&kp SPACE"), "&mkp RCLK",
-                       "&sl SYM", "&bspc_del", LT]
-        layers[name] = keys
+        keys[37:41] = [{"BASE": "&space_tab", "SYM": "&kp RET"}.get(name, "&kp SPACE"), "&mkp LCLK",
+                       "&to BASE" if name == "SYM" else "&sl SYM", "&bspc_del"]
+        layers[name] = pin_edges(name, keys)
     for name in ZMK_LAYERS:
         # The edge column stays put when the rest is transposed.
-        layers["MIRROR" if name == "BASE" else name + "_M"] = pin_arrows(name, mirror_keys(layers[name]))
+        keys = mirror_keys(layers[name])
+        if name == "SYM":
+            keys[38] = "&to MIRROR"  # leave SYM without clearing transpose
+        layers["MIRROR" if name == "BASE" else name + "_M"] = pin_edges(name, keys)
     def both(keys, pos, binding):
         keys[pos] = keys[(pos // 12) * 12 + 11 - pos % 12] = binding
 
     # LAYERS and its mirrored twin look the same; the twin's selectors keep transpose on.
     for name, m in (("LAYERS", ""), ("LAYERS_M", "m_"), ("STAY", ""), ("STAY_M", "m_")):
         keys = ["&none"] * 42
-        for pos, layer, shifted in LAYER_KEYS:
-            plain = f"&select_m_{layer.lower()}" if m else f"&to {layer}"
-            both(keys, pos, f"&layers_{m}{layer.lower()}" if shifted else plain)
+        for pos, layer in LAYER_KEYS:
+            both(keys, pos, f"&pick_{m}{layer.lower()}")
         keys[5] = keys[6] = "&select_m_input" if m else "&to INPUT"
-        both(keys, STAY_KEY, "&tog STAY")
-        keys[36:42] = [LT, "&tog MIRROR", "&none", "&none", "&tog MIRROR", LT]
+        both(keys, STAY_KEY, "&select_m_stay" if m else "&to STAY")
         layers[name] = keys
     layers["INPUT"] = ["&none"] * 42
     for pos, binding in INPUT_KEYS.items():
         both(layers["INPUT"], pos, binding)
-    layers["INPUT"][36] = layers["INPUT"][41] = LT
     for pos, binding in INPUT_RIGHT.items():
         layers["INPUT"][pos] = binding
+    for keys in layers.values():  # every layer: LAYERS on both top corners, Shift on both outer thumbs
+        keys[0] = keys[11] = LT
+        keys[36] = keys[41] = "&sk LSHFT"
     return layers
 
 
@@ -313,7 +347,7 @@ def zmk_keymap():
                 f"{body}\n      >;\n    }};\n\n")
     defines = "\n".join(f"#define {n} {i}" for i, n in enumerate(ALL_ZMK_LAYERS))
     selectors = ""
-    for name in ZMK_LAYERS + ["INPUT"]:
+    for name in ZMK_LAYERS + ["INPUT", "STAY"]:
         binding = "&to MIRROR" + (">, <&tog " + name if name != "BASE" else "")
         selectors += (f'    select_m_{name.lower()}: select_m_{name.lower()} {{\n'
                       '      compatible = "zmk,behavior-macro";\n      #binding-cells = <0>;\n'
@@ -322,12 +356,10 @@ def zmk_keymap():
     for name in ZMK_LAYERS[1:] + ["STAY", "LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
-    morphs = []
-    for _, layer, shifted in LAYER_KEYS:
-        if shifted:
-            morphs += [(f"layers_{layer.lower()}", f"&to {layer}", f"&to {shifted}"),
-                       (f"layers_m_{layer.lower()}", f"&select_m_{layer.lower()}",
-                        f"&select_m_{shifted.lower()}")]
+    morphs = [(node, f"&kp {k}", f"&kp {shifted}") for node, (k, shifted, *_) in SYM_PAIRS.items()]
+    for _, layer in LAYER_KEYS:
+        to, to_m = f"&to {layer}", f"&select_m_{layer.lower()}"
+        morphs += [(f"pick_{layer.lower()}", to, to_m), (f"pick_m_{layer.lower()}", to_m, to)]
     input_behaviors = ""
     for node, plain, shifted in morphs:
         input_behaviors += (f'    {node}: {node} {{\n'
@@ -351,10 +383,19 @@ def draw_layers():
     labels["&kp LG(LEFT)"] = "Line start"
     labels["&kp LG(RIGHT)"] = "Line end"
     labels["&to INPUT"] = labels["&select_m_input"] = {"t": "INPUT", "h": "select"}
-    labels["&tog STAY"] = {"t": "LAYERS", "h": "stay"}
+    labels["&to MIRROR"] = {"t": "BASE", "h": "select"}
+    labels["&to STAY"] = labels["&select_m_stay"] = {"t": "LAYERS", "h": "select"}
     labels[LT] = {"t": "LAYERS", "h": "hold"}
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}
+    labels["&ret_esc"] = {"t": "Enter", "s": "Esc"}
+    for node, (_, _, plain, shifted) in SYM_PAIRS.items():
+        labels["&" + node] = {"t": plain, "s": shifted}
+    labels["&kp GRAVE"] = {"t": "`", "s": "~"}
+    labels["&kp BSLH"] = {"t": "\\", "s": "|"}
+    labels["&kp LBKT"], labels["&kp RBKT"] = {"t": "[", "s": "{"}, {"t": "]", "s": "}"}
+    labels["&kp MINUS"], labels["&kp SQT"] = {"t": "-", "s": "_"}, {"t": "'", "s": '"'}
+    labels["&kp SEMI"] = {"t": ";", "s": ":"}
     labels["&trans"] = ""
     labels["&space_tab"] = {"t": "Space", "s": "Tab"}
     labels["&kp SPACE"] = "Space"
@@ -363,7 +404,7 @@ def draw_layers():
     labels["&kp BSPC"] = "Backspace"
     labels["&kp RET"] = "Enter"
     labels["&sl SYM"] = {"t": "SYM", "h": "tap or hold"}
-    labels["&sk LSHFT"] = {"t": "Caps", "h": "sticky Shift"}
+    labels["&sk LSHFT"] = {"t": "Shift", "h": "toggle"}
     for key, label in (("TAB", "Tab"), ("RET", "Enter"), ("BSPC", "Backspace"), ("DEL", "Delete")):
         labels["&base_" + key.lower()] = label
     labels["&bspc_del"] = {"t": "Backspace", "s": "Delete"}
@@ -377,9 +418,8 @@ def draw_layers():
         labels["&select_m_" + name.lower()] = {"t": name, "h": "select"}
     labels["&flash_target 1"] = "Flash RIGHT"
     labels["&flash_target 0"] = "Flash LEFT"
-    for _, layer, shifted in LAYER_KEYS:
-        if shifted:
-            labels[f"&layers_{layer.lower()}"] = labels[f"&layers_m_{layer.lower()}"] = {"t": layer, "s": shifted}
+    for _, layer in LAYER_KEYS:
+        labels[f"&pick_{layer.lower()}"] = labels[f"&pick_m_{layer.lower()}"] = {"t": layer, "s": "transpose"}
     cfg = ROOT / "keyboard/keymap_drawer.yaml"
     cfg.write_text(json.dumps({"parse_config": {"raw_binding_map": labels}}, indent=1) + "\n")
     if not shutil.which("uvx"):

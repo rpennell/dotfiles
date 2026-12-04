@@ -70,9 +70,17 @@
     "t": "INPUT",
     "h": "select"
    },
-   "&tog STAY": {
+   "&to MIRROR": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&to STAY": {
     "t": "LAYERS",
-    "h": "stay"
+    "h": "select"
+   },
+   "&select_m_stay": {
+    "t": "LAYERS",
+    "h": "select"
    },
    "&mo LAYERS": {
     "t": "LAYERS",
@@ -85,6 +93,114 @@
    "&down_right": {
     "t": "Down",
     "s": "Right"
+   },
+   "&ret_esc": {
+    "t": "Enter",
+    "s": "Esc"
+   },
+   "&plus_minus": {
+    "t": "+",
+    "s": "-"
+   },
+   "&excl_zero": {
+    "t": "!",
+    "s": "0"
+   },
+   "&star_slash": {
+    "t": "*",
+    "s": "/"
+   },
+   "&amp_7": {
+    "t": "&",
+    "s": "7"
+   },
+   "&up_8": {
+    "t": "Up",
+    "s": "8"
+   },
+   "&pipe_9": {
+    "t": "|",
+    "s": "9"
+   },
+   "&left_4": {
+    "t": "Left",
+    "s": "4"
+   },
+   "&down_5": {
+    "t": "Down",
+    "s": "5"
+   },
+   "&right_6": {
+    "t": "Right",
+    "s": "6"
+   },
+   "&excl_1": {
+    "t": "!",
+    "s": "1"
+   },
+   "&eq_2": {
+    "t": "=",
+    "s": "2"
+   },
+   "&pct_3": {
+    "t": "%",
+    "s": "3"
+   },
+   "&caret_lt": {
+    "t": "^",
+    "s": "<"
+   },
+   "&comma_eq": {
+    "t": ",",
+    "s": "="
+   },
+   "&dot_gt": {
+    "t": ".",
+    "s": ">"
+   },
+   "&dqt_sqt": {
+    "t": "\"",
+    "s": "'"
+   },
+   "&lpar_lt": {
+    "t": "(",
+    "s": "<"
+   },
+   "&rpar_gt": {
+    "t": ")",
+    "s": ">"
+   },
+   "&qmark_excl": {
+    "t": "?",
+    "s": "!"
+   },
+   "&kp GRAVE": {
+    "t": "`",
+    "s": "~"
+   },
+   "&kp BSLH": {
+    "t": "\\",
+    "s": "|"
+   },
+   "&kp LBKT": {
+    "t": "[",
+    "s": "{"
+   },
+   "&kp RBKT": {
+    "t": "]",
+    "s": "}"
+   },
+   "&kp MINUS": {
+    "t": "-",
+    "s": "_"
+   },
+   "&kp SQT": {
+    "t": "'",
+    "s": "\""
+   },
+   "&kp SEMI": {
+    "t": ";",
+    "s": ":"
    },
    "&trans": "",
    "&space_tab": {
@@ -107,8 +223,8 @@
     "h": "tap or hold"
    },
    "&sk LSHFT": {
-    "t": "Caps",
-    "h": "sticky Shift"
+    "t": "Shift",
+    "h": "toggle"
    },
    "&base_tab": "Tab",
    "&base_ret": "Enter",
@@ -179,7 +295,47 @@
     "h": "select"
    },
    "&flash_target 1": "Flash RIGHT",
-   "&flash_target 0": "Flash LEFT"
+   "&flash_target 0": "Flash LEFT",
+   "&pick_base": {
+    "t": "BASE",
+    "s": "transpose"
+   },
+   "&pick_m_base": {
+    "t": "BASE",
+    "s": "transpose"
+   },
+   "&pick_nav": {
+    "t": "NAV",
+    "s": "transpose"
+   },
+   "&pick_m_nav": {
+    "t": "NAV",
+    "s": "transpose"
+   },
+   "&pick_app": {
+    "t": "APP",
+    "s": "transpose"
+   },
+   "&pick_m_app": {
+    "t": "APP",
+    "s": "transpose"
+   },
+   "&pick_mac": {
+    "t": "MAC",
+    "s": "transpose"
+   },
+   "&pick_m_mac": {
+    "t": "MAC",
+    "s": "transpose"
+   },
+   "&pick_code": {
+    "t": "CODE",
+    "s": "transpose"
+   },
+   "&pick_m_code": {
+    "t": "CODE",
+    "s": "transpose"
+   }
   }
  }
 }

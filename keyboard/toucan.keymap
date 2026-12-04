@@ -123,6 +123,62 @@
       wait-ms = <0>;
       tap-ms = <0>;
     };
+    in_bt_bt_sel_0: in_bt_bt_sel_0 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_SEL 0>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_bt_bt_sel_1: in_bt_bt_sel_1 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_SEL 1>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_bt_bt_sel_2: in_bt_bt_sel_2 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_SEL 2>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_bt_bt_sel_3: in_bt_bt_sel_3 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_SEL 3>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_bt_bt_sel_4: in_bt_bt_sel_4 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_SEL 4>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_bt_bt_clr: in_bt_bt_clr {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&bt BT_CLR>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_out_out_usb: in_out_out_usb {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&out OUT_USB>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    in_out_out_ble: in_out_out_ble {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&out OUT_BLE>, <&tog INPUT>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
 
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
@@ -442,8 +498,8 @@
       display-name = "INPUT";
       bindings = <
         &mo LAYERS       &none            &studio_unlock   &flash_target 0  &flash_target 1  &none            &none            &flash_target 0  &flash_target 1  &studio_unlock   &none            &mo LAYERS
-        &bt BT_SEL 4     &bt BT_SEL 3     &bt BT_SEL 2     &bt BT_SEL 1     &bt BT_SEL 0     &none            &none            &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4
-        &none            &none            &out OUT_BLE     &out OUT_USB     &bt BT_CLR       &none            &none            &bt BT_CLR       &out OUT_USB     &out OUT_BLE     &none            &none
+        &in_bt_bt_sel_4  &in_bt_bt_sel_3  &in_bt_bt_sel_2  &in_bt_bt_sel_1  &in_bt_bt_sel_0  &none            &none            &in_bt_bt_sel_0  &in_bt_bt_sel_1  &in_bt_bt_sel_2  &in_bt_bt_sel_3  &in_bt_bt_sel_4
+        &none            &none            &in_out_out_ble  &in_out_out_usb  &in_bt_bt_clr    &none            &none            &in_bt_bt_clr    &in_out_out_usb  &in_out_out_ble  &none            &none
                                                            &sk LSHFT        &none            &none            &none            &none            &sk LSHFT
       >;
     };

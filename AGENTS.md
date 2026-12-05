@@ -21,6 +21,7 @@ Read `HANDOFF.md` (current state, next steps) and `docs/design.md` (the why) bef
 docs/design.md          design + rejected approaches
 HANDOFF.md              state, open questions, next steps
 agents/global.md        -> ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md
+claude/                 settings.json merged into ~/.claude/settings.json; plugins.txt installed by install.sh
 git/config              included from ~/.gitconfig (git get / git adopt)
 karabiner/build.py      layer tables -> layers.json, vscode/keybindings.json, keyboard/toucan.keymap
                         and keyboard/layers.svg (edit here, rerun; never edit the generated files)

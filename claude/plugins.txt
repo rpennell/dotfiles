@@ -1,0 +1,6 @@
+# <plugin>@<marketplace> <GitHub repo of the marketplace>
+superpowers@claude-plugins-official anthropics/claude-plugins-official
+ponytail@ponytail DietrichGebert/ponytail
+i-have-adhd@i-have-adhd ayghri/i-have-adhd
+gitnexus@gitnexus-marketplace abhigyanpatwari/GitNexus
+claude-mem@thedotmack thedotmack/claude-mem

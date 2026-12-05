@@ -1,6 +1,7 @@
 #!/bin/sh
 # Wire this repo into a Mac. Safe to rerun.   ./install.sh personal|work [--prune]
 #   links    VS Code settings + keybindings, agent notes, git aliases
+#   merges   claude/settings.json into ~/.claude/settings.json; installs claude/plugins.txt
 #   writes   the Karabiner "Layers" profile (only if Karabiner is installed)
 #   installs vscode/extensions/shared.txt + <role>.txt into VS Code's Default profile
 #   --prune  also uninstalls every extension that is on neither list
@@ -25,19 +26,32 @@ link vscode/settings.json "$user/settings.json"
 link vscode/keybindings.json "$user/keybindings.json"
 link agents/global.md "$HOME/.claude/CLAUDE.md"
 link agents/global.md "$HOME/.codex/AGENTS.md"
-# BUGFIX WORKAROUND for microsoft/vscode#349644 and #348900: the VS Code agent panel discards
-# replies and "finished" events that arrive after a background task ends. VS Code has no setting
-# to pass env to the Claude agent, so this goes in Claude's own settings. Remove once both close.
-python3 - "$HOME/.claude/settings.json" <<'PY'
+# Claude Code: merge claude/settings.json into the live user settings (Claude rewrites that file
+# itself, so it is merged, not linked). Keys in the repo file win; everything else is kept.
+# CLAUDE_CODE_DISABLE_BACKGROUND_TASKS is a BUGFIX WORKAROUND for microsoft/vscode#349644 and
+# #348900: the VS Code agent panel discards replies and "finished" events that arrive after a
+# background task ends. Remove it from claude/settings.json once both close.
+python3 - "$HOME/.claude/settings.json" "$repo/claude/settings.json" <<'PY'
 import json, os, sys
-p = sys.argv[1]
+p, want = sys.argv[1], json.load(open(sys.argv[2]))
 d = json.load(open(p)) if os.path.exists(p) else {}
-if d.setdefault("env", {}).get("CLAUDE_CODE_DISABLE_BACKGROUND_TASKS") != "1":
-    d["env"]["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS"] = "1"
+new = {**d, **want, "env": {**d.get("env", {}), **want["env"]}}
+if new != d:
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump(d, open(p, "w"), indent=2)
-    print("set CLAUDE_CODE_DISABLE_BACKGROUND_TASKS in", p)
+    json.dump(new, open(p, "w"), indent=2)
+    print("merged claude/settings.json into", p)
 PY
+# Claude Code plugins from claude/plugins.txt. Each one is third-party code that runs hooks.
+if command -v claude >/dev/null; then
+    plugins=$(claude plugin list 2>/dev/null || true)
+    grep -v '^#' "$repo/claude/plugins.txt" | grep . | while read -r id src; do
+        echo "$plugins" | grep -qF "$id" && continue
+        claude plugin marketplace add "$src" </dev/null || true # already added is fine
+        claude plugin install "$id" </dev/null || echo "plugin install failed: $id" >&2
+    done
+else
+    echo "claude not found: plugins skipped" >&2
+fi
 # Karabiner test bench: the layers live in their own profile; "Default" stays a plain Mac.
 [ -d /Applications/Karabiner-Elements.app ] && python3 "$repo/karabiner/build.py" karabiner-profile
 git config --global --get-all include.path | grep -qxF "~/sources/dotfiles/git/config" ||

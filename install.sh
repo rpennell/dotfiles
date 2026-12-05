@@ -25,6 +25,19 @@ link vscode/settings.json "$user/settings.json"
 link vscode/keybindings.json "$user/keybindings.json"
 link agents/global.md "$HOME/.claude/CLAUDE.md"
 link agents/global.md "$HOME/.codex/AGENTS.md"
+# BUGFIX WORKAROUND for microsoft/vscode#349644 and #348900: the VS Code agent panel discards
+# replies and "finished" events that arrive after a background task ends. VS Code has no setting
+# to pass env to the Claude agent, so this goes in Claude's own settings. Remove once both close.
+python3 - "$HOME/.claude/settings.json" <<'PY'
+import json, os, sys
+p = sys.argv[1]
+d = json.load(open(p)) if os.path.exists(p) else {}
+if d.setdefault("env", {}).get("CLAUDE_CODE_DISABLE_BACKGROUND_TASKS") != "1":
+    d["env"]["CLAUDE_CODE_DISABLE_BACKGROUND_TASKS"] = "1"
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(d, open(p, "w"), indent=2)
+    print("set CLAUDE_CODE_DISABLE_BACKGROUND_TASKS in", p)
+PY
 # Karabiner test bench: the layers live in their own profile; "Default" stays a plain Mac.
 [ -d /Applications/Karabiner-Elements.app ] && python3 "$repo/karabiner/build.py" karabiner-profile
 git config --global --get-all include.path | grep -qxF "~/sources/dotfiles/git/config" ||

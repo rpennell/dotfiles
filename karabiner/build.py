@@ -113,7 +113,7 @@ def manipulators():
 # Draft-only revision: layer IDs and behavior change; do not flash until explicitly approved.
 ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
 ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
-                  + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M"])
+                  + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M", "SWITCH", "DESK"])
 # LAYERS (hold either top corner, on every layer; Ryan, 2026-12-02) is the only control key. INPUT
 # is reached from it: LAYERS + a top innermost key selects INPUT; leave through LAYERS again. Both are
 # mirrors of themselves and are NEVER transposed (Ryan, 2026-11-30).
@@ -258,6 +258,16 @@ DEFINES
       bindings = <&kp RET>, <&kp ESC>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
+    app_begin: app_begin {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&macro_press &kp LGUI>, <&macro_tap &kp TAB &tog SWITCH>;
+    };
+    app_done: app_done {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&macro_release &kp LGUI>, <&macro_tap &tog SWITCH>;
+    };
 MIRROR_SELECTORS
     // Reset on the half that received the keypress; 0xA8 requests Adafruit BLE DFU.
     ota_reset: otadfu {
@@ -320,6 +330,13 @@ def draft_layers():
         # Same thumbs on every layer; tapping sticky SYM from MIRROR lands on SYM_M by itself.
         keys[37:41] = [{"BASE": "&space_tab", "SYM": "&kp RET"}.get(name, "&kp SPACE"), "&mkp LCLK",
                        "&to BASE" if name == "SYM" else "&sl SYM", "&bspc_del"]
+        if name == "MAC":
+            for anchor, binding in {
+                "i": "&app_begin", "h": "&kp LC(UP)", "j": "&tog DESK",
+                "k": "&kp LG(GRAVE)", "l": "&kp LG(LC(F))",
+                "f": "&kp LG(SPACE)", "w": "&kp LC(DOWN)",
+            }.items():
+                keys[anchors.index(anchor)] = binding
         layers[name] = pin_edges(name, keys)
     for name in ZMK_LAYERS:
         # The edge column stays put when the rest is transposed.
@@ -347,6 +364,20 @@ def draft_layers():
         keys[0] = keys[11] = LT
         keys[36] = "&kp LSHFT"
         keys[41] = "&kp RSHFT"
+    # Thumb directions stay physical, even when the letter keys are mirrored.
+    for name in ("MAC", "MAC_M"):
+        layers[name][37], layers[name][40] = "&kp LEFT", "&kp RIGHT"
+
+    # Capture other keys while switching, especially while firmware holds Command.
+    for name, key, finish, left, right in (
+        ("SWITCH", "i", "&app_done", "&kp LEFT", "&kp RIGHT"),
+        ("DESK", "j", "&tog DESK", "&kp LC(LEFT)", "&kp LC(RIGHT)"),
+    ):
+        keys = ["&none"] * 42
+        both(keys, anchors.index(key), finish)
+        keys[37], keys[40] = left, right
+        keys[36], keys[41] = "&kp LSHFT", "&kp RSHFT"
+        layers[name] = keys
     return layers
 
 
@@ -405,6 +436,10 @@ def draw_layers():
     labels["&to INPUT"] = labels["&select_m_input"] = {"t": "INPUT", "h": "select"}
     labels["&to MIRROR"] = {"t": "BASE", "h": "select"}
     labels["&to STAY"] = labels["&select_m_stay"] = {"t": "LAYERS", "h": "select"}
+    labels["&app_begin"] = "App switcher"
+    labels["&app_done"] = "Choose app"
+    labels["&tog DESK"] = "Desktops"
+    labels["&kp LG(LC(F))"] = "Fullscreen"
     labels[LT] = {"t": "LAYERS", "h": "hold"}
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}
@@ -450,7 +485,7 @@ def draw_layers():
     parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
                             check=True, capture_output=True).stdout
     ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
-    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
+    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "SWITCH", "DESK", "APP", "CODE"]
     # Reorder only the drawing data, never the firmware's numeric layer IDs. Use the YAML
     # dependency already supplied by keymap-drawer rather than require a system installation.
     parsed = subprocess.run(

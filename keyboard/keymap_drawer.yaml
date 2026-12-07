@@ -82,6 +82,10 @@
     "t": "LAYERS",
     "h": "select"
    },
+   "&app_begin": "App switcher",
+   "&app_done": "Choose app",
+   "&tog DESK": "Desktops",
+   "&kp LG(LC(F))": "Fullscreen",
    "&mo LAYERS": {
     "t": "LAYERS",
     "h": "hold"

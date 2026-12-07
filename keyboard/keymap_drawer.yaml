@@ -294,6 +294,7 @@
     "t": "CODE",
     "h": "select"
    },
+   "&ota_reset": "BLE Flash half",
    "&flash_target 1": "Flash RIGHT",
    "&flash_target 0": "Flash LEFT",
    "&pick_base": {

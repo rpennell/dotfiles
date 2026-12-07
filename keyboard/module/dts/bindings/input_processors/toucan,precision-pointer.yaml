@@ -1,0 +1,9 @@
+description: Fixed-gain cursor movement with Shift precision mode
+compatible: "toucan,precision-pointer"
+include: base.yaml
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+    required: true
+input-processor-cells: []

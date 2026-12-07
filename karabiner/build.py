@@ -126,7 +126,7 @@ STAY_KEY = 17  # inner column, beside BASE
 LAYER_KEYS = [(16, "BASE"), (15, "NAV"), (14, "APP"), (13, "MAC"),
               (4, "CODE")]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
 # INPUT starts on the pointer finger and runs outward.
-INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock",
+INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock", 1: "&ota_reset",
               16: "&bt BT_SEL 0", 15: "&bt BT_SEL 1", 14: "&bt BT_SEL 2", 13: "&bt BT_SEL 3",
               12: "&bt BT_SEL 4", 28: "&bt BT_CLR", 27: "&out OUT_USB", 26: "&out OUT_BLE"}
 # The one exception to the reflection: on both halves the Flash LEFT key is left of Flash RIGHT.
@@ -207,10 +207,17 @@ ZMK_HEAD = """\
 
 DEFINES
 
+/ {
+    precision_pointer: precision_pointer {
+        compatible = "toucan,precision-pointer";
+        #input-processor-cells = <0>;
+    };
+};
+
 // Same cursor, scroll, zoom and swipe gestures on every layer. Do not replace the active layer
 // while touching the trackpad, or turn cursor motion into scrolling on SYM/NAV.
 &trackpad_listener {
-    input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>,
+    input-processors = <&precision_pointer>, <&zip_scroll_scaler 1 20>,
                        <&zip_zoom_mapper>, <&swipe_button_mapper>;
     /delete-node/ scroller;
 };
@@ -251,6 +258,13 @@ DEFINES
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
 MIRROR_SELECTORS
+    // Reset on the half that received the keypress; 0xA8 requests Adafruit BLE DFU.
+    ota_reset: otadfu {
+      compatible = "zmk,behavior-reset";
+      #binding-cells = <0>;
+      type = <0xA8>;
+      display-name = "Bluetooth DFU";
+    };
     flash_target: flashdst {
       compatible = "zmk,behavior-target-bootloader";
       #binding-cells = <1>;
@@ -416,6 +430,7 @@ def draw_layers():
     for name in ZMK_LAYERS:
         labels["&to " + name] = {"t": name, "h": "select"}
         labels["&select_m_" + name.lower()] = {"t": name, "h": "select"}
+    labels["&ota_reset"] = "BLE Flash half"
     labels["&flash_target 1"] = "Flash RIGHT"
     labels["&flash_target 0"] = "Flash LEFT"
     for _, layer in LAYER_KEYS:

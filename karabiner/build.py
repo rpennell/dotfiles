@@ -223,7 +223,7 @@ DEFINES
 };
 
 // Sticky SYM thumb: tap, one symbol, back. Disarms after 2 s. Hold it for a run of digits.
-&sl { release-after-ms = <2000>; };
+&sl { release-after-ms = <2000>; ignore-modifiers; };
 
 / {
   behaviors {

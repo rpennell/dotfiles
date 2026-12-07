@@ -16,8 +16,12 @@ static int scale_cursor(const struct device *dev, struct input_event *event, uin
     int axis = event->code == INPUT_REL_Y;
     bool precision = zmk_hid_get_explicit_mods() & (MOD_LSFT | MOD_RSFT);
     int counts = event->value * (precision ? 1 : 2) + remainder[axis];
-    remainder[axis] = counts % 4;
-    event->value = counts / 4;
+    if (event->value == 0) {
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+    /* Round half a count toward the incoming motion; carry the error forward. */
+    event->value = (counts + (event->value > 0 ? 2 : -2)) / 4;
+    remainder[axis] = counts - event->value * 4;
     return ZMK_INPUT_PROC_CONTINUE;
 }
 

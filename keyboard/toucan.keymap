@@ -25,6 +25,7 @@
 #define LAYERS_M 16
 #define SWITCH 17
 #define DESK 18
+#define WIN 19
 
 / {
     precision_pointer: precision_pointer {
@@ -389,8 +390,8 @@
     mac {
       display-name = "MAC";
       bindings = <
-        &mo LAYERS         &kp LC(LG(Q))      &kp LC(DOWN)       &kp LC(LG(SPACE))  &none              &none              &none              &none              &app_begin         &none              &none              &mo LAYERS
-        &kp UP             &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LG(SPACE)      &none              &kp LC(UP)         &tog DESK          &kp LG(GRAVE)      &kp LG(LC(F))      &none              &ret_esc
+        &mo LAYERS         &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &kp LC(RIGHT)      &kp LG(TAB)        &kp LG(GRAVE)      &none              &mo LAYERS
+        &kp UP             &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &kp LG(SPACE)      &tog DESK          &app_begin         &tog WIN           &kp LC(UP)         &ret_esc
         &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &tog MAC
                                                                  &kp LSHFT          &kp LEFT           &mkp LCLK          &sl SYM            &kp RIGHT          &kp RSHFT
       >;
@@ -449,8 +450,8 @@
     mac_m {
       display-name = "MAC mirrored";
       bindings = <
-        &mo LAYERS         &none              &none              &app_begin         &none              &none              &none              &none              &kp LC(LG(SPACE))  &kp LC(DOWN)       &kp LC(LG(Q))      &mo LAYERS
-        &kp UP             &none              &kp LG(LC(F))      &kp LG(GRAVE)      &tog DESK          &kp LC(UP)         &none              &kp LG(SPACE)      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &ret_esc
+        &mo LAYERS         &none              &kp LG(GRAVE)      &kp LG(TAB)        &kp LC(RIGHT)      &none              &none              &none              &kp LC(LG(SPACE))  &kp LG(GRAVE)      &kp LC(LG(Q))      &mo LAYERS
+        &kp UP             &kp LC(UP)         &tog WIN           &app_begin         &tog DESK          &kp LG(SPACE)      &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &ret_esc
         &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &tog MAC
                                                                  &kp LSHFT          &kp LEFT           &sl SYM            &mkp LCLK          &kp RIGHT          &kp RSHFT
       >;
@@ -529,8 +530,8 @@
     switch {
       display-name = "SWITCH";
       bindings = <
-        &none      &none      &none      &app_done  &none      &none      &none      &none      &app_done  &none      &none      &none
         &none      &none      &none      &none      &none      &none      &none      &none      &none      &none      &none      &none
+        &none      &none      &none      &app_done  &none      &none      &none      &none      &app_done  &none      &none      &none
         &none      &none      &none      &none      &none      &none      &none      &none      &none      &none      &none      &none
                                          &kp LSHFT  &kp LEFT   &none      &none      &kp RIGHT  &kp RSHFT
       >;
@@ -543,6 +544,16 @@
         &none          &none          &none          &none          &tog DESK      &none          &none          &tog DESK      &none          &none          &none          &none
         &none          &none          &none          &none          &none          &none          &none          &none          &none          &none          &none          &none
                                                      &kp LSHFT      &kp LC(LEFT)   &none          &none          &kp LC(RIGHT)  &kp RSHFT
+      >;
+    };
+
+    win {
+      display-name = "WIN";
+      bindings = <
+        &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &none
+        &none              &none              &tog WIN           &none              &none              &none              &none              &none              &none              &tog WIN           &none              &none
+        &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &none
+                                                                 &kp LSHFT          &kp LG(LS(GRAVE))  &none              &none              &kp LG(GRAVE)      &kp RSHFT
       >;
     };
 

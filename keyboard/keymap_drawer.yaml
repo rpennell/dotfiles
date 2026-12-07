@@ -75,19 +75,20 @@
     "h": "select"
    },
    "&to STAY": {
-    "t": "LAYERS",
+    "t": "LAYER",
     "h": "select"
    },
    "&select_m_stay": {
-    "t": "LAYERS",
+    "t": "LAYER",
     "h": "select"
    },
-   "&app_begin": "App switcher",
+   "&app_begin": "Apps",
    "&app_done": "Choose app",
    "&tog DESK": "Desktops",
-   "&kp LG(LC(F))": "Fullscreen",
+   "&tog WIN": "Windows",
+   "&kp LG(LS(GRAVE))": "Prev window",
    "&mo LAYERS": {
-    "t": "LAYERS",
+    "t": "LAYER",
     "h": "hold"
    },
    "&up_left": {

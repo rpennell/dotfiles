@@ -356,7 +356,10 @@ def zmk_keymap():
         rows = [keys[:12], keys[12:24], keys[24:36], keys[36:]]
         body = "\n".join("        " + (" " * (3 * width) if i == 3 else "") +
                          "".join(k.ljust(width) for k in row).rstrip() for i, row in enumerate(rows))
-        label = "BASE mirrored" if name == "MIRROR" else name.replace("STAY", "LAYERS").replace("_M", " mirrored")
+        if name in ("STAY", "STAY_M", "LAYERS", "LAYERS_M"):
+            label = "LAYER"
+        else:
+            label = "BASE mirrored" if name == "MIRROR" else name.replace("_M", " mirrored")
         out += (f'    {name.lower()} {{\n      display-name = "{label}";\n      bindings = <\n'
                 f"{body}\n      >;\n    }};\n\n")
     defines = "\n".join(f"#define {n} {i}" for i, n in enumerate(ALL_ZMK_LAYERS))

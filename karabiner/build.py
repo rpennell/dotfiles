@@ -156,8 +156,8 @@ GRID = """
 HAND = {
     "BASE": """
         &sl MAC    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &sl CODE
-        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
-        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp TAB
+        &sl APP    &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &dqt_sqt  &kp SQT
+        &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &comma_semi  &dot_qmark  &kp MINUS  &kp TAB
                           &lt NAV ESC  &mkp RCLK  &mkp LCLK      &mkp LCLK  &mkp RCLK  &sl SYM
     """,
     # right hand: arrows on the inverted T i/j/k/l, word moves beside up, line ends below, pages on
@@ -186,7 +186,8 @@ HAND = {
 
 }
 # SYM keys with a Shift partner: node -> (key, key with Shift, the two labels).
-SYM_PAIRS = {"plus_minus": ("PLUS", "MINUS", "+", "-"), "excl_zero": ("EXCL", "N0", "!", "0"),
+PUNCT_PAIRS = {"comma_semi": ("COMMA", "SEMI", ",", ";"), "dot_qmark": ("DOT", "QMARK", ".", "?"),
+             "plus_minus": ("PLUS", "MINUS", "+", "-"), "excl_zero": ("EXCL", "N0", "!", "0"),
              "star_slash": ("STAR", "FSLH", "*", "/"),
              "amp_7": ("AMPS", "N7", "&", "7"), "up_8": ("UP", "N8", "Up", "8"), "pipe_9": ("PIPE", "N9", "|", "9"),
              "left_4": ("LEFT", "N4", "Left", "4"), "down_5": ("DOWN", "N5", "Down", "5"),
@@ -299,7 +300,8 @@ def mirror_keys(keys):
 def pin_edges(name, keys):
     """Edge columns: same physical keys on every typing layer, never transposed."""
     keys[12], keys[24] = ("&up_left", "&down_right") if name in ("BASE", "SYM") else ("&kp UP", "&kp DOWN")
-    keys[23], keys[35] = "&ret_esc", "&sk LGUI"
+    keys[23] = "&ret_esc"
+    keys[35] = "&tog MAC" if name in ("BASE", "SYM", "MAC") else "&sk LGUI"
     return keys
 
 
@@ -343,7 +345,8 @@ def draft_layers():
         layers["INPUT"][pos] = binding
     for keys in layers.values():  # every layer: LAYERS on both top corners, Shift on both outer thumbs
         keys[0] = keys[11] = LT
-        keys[36] = keys[41] = "&sk LSHFT"
+        keys[36] = "&kp LSHFT"
+        keys[41] = "&kp RSHFT"
     return layers
 
 
@@ -373,7 +376,7 @@ def zmk_keymap():
     for name in ZMK_LAYERS[1:] + ["STAY", "LAYERS"]:
         conditions += (f"    mirror_{name.lower()} {{ if-layers = <MIRROR {name}>; "
                        f"then-layer = <{name}_M>; }};\n")
-    morphs = [(node, f"&kp {k}", f"&kp {shifted}") for node, (k, shifted, *_) in SYM_PAIRS.items()]
+    morphs = [(node, f"&kp {k}", f"&kp {shifted}") for node, (k, shifted, *_) in PUNCT_PAIRS.items()]
     for _, layer in LAYER_KEYS:
         to, to_m = f"&to {layer}", f"&select_m_{layer.lower()}"
         morphs += [(f"pick_{layer.lower()}", to, to_m), (f"pick_m_{layer.lower()}", to_m, to)]
@@ -406,7 +409,7 @@ def draw_layers():
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}
     labels["&ret_esc"] = {"t": "Enter", "s": "Esc"}
-    for node, (_, _, plain, shifted) in SYM_PAIRS.items():
+    for node, (_, _, plain, shifted) in PUNCT_PAIRS.items():
         labels["&" + node] = {"t": plain, "s": shifted}
     labels["&kp GRAVE"] = {"t": "`", "s": "~"}
     labels["&kp BSLH"] = {"t": "\\", "s": "|"}
@@ -421,7 +424,8 @@ def draw_layers():
     labels["&kp BSPC"] = "Backspace"
     labels["&kp RET"] = "Enter"
     labels["&sl SYM"] = {"t": "SYM", "h": "tap or hold"}
-    labels["&sk LSHFT"] = {"t": "Shift", "h": "toggle"}
+    labels["&kp RSHFT"] = labels["&kp LSHFT"]
+    labels["&tog MAC"] = {"t": "MAC", "h": "toggle"}
     for key, label in (("TAB", "Tab"), ("RET", "Enter"), ("BSPC", "Backspace"), ("DEL", "Delete")):
         labels["&base_" + key.lower()] = label
     labels["&bspc_del"] = {"t": "Backspace", "s": "Delete"}
@@ -446,7 +450,7 @@ def draw_layers():
     parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
                             check=True, capture_output=True).stdout
     ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
-    visible = ["INPUT", "LAYERS", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
+    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
     # Reorder only the drawing data, never the firmware's numeric layer IDs. Use the YAML
     # dependency already supplied by keymap-drawer rather than require a system installation.
     parsed = subprocess.run(
@@ -457,8 +461,8 @@ def draw_layers():
     svg = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *visible], input=parsed,
                          check=True, capture_output=True).stdout
     (ROOT / "keyboard/layers.svg").write_bytes(svg)
-    for filename, names in (("base-input.svg", ["INPUT", "LAYERS", "BASE"]),
-                            ("sym.svg", ["SYM"]), ("input.svg", ["INPUT", "LAYERS"])):
+    for filename, names in (("base-input.svg", ["INPUT", "LAYER", "BASE"]),
+                            ("sym.svg", ["SYM"]), ("input.svg", ["INPUT", "LAYER"])):
         focused = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *names],
                                  input=parsed, check=True, capture_output=True).stdout
         (ROOT / "keyboard" / filename).write_bytes(focused)

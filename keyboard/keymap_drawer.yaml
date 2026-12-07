@@ -98,6 +98,14 @@
     "t": "Enter",
     "s": "Esc"
    },
+   "&comma_semi": {
+    "t": ",",
+    "s": ";"
+   },
+   "&dot_qmark": {
+    "t": ".",
+    "s": "?"
+   },
    "&plus_minus": {
     "t": "+",
     "s": "-"
@@ -222,8 +230,12 @@
     "t": "SYM",
     "h": "tap or hold"
    },
-   "&sk LSHFT": {
+   "&kp RSHFT": {
     "t": "Shift",
+    "h": "hold"
+   },
+   "&tog MAC": {
+    "t": "MAC",
     "h": "toggle"
    },
    "&base_tab": "Tab",

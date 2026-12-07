@@ -142,6 +142,18 @@
       compatible = "zmk,behavior-target-bootloader";
       #binding-cells = <1>;
     };
+    comma_semi: comma_semi {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp COMMA>, <&kp SEMI>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    dot_qmark: dot_qmark {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&kp DOT>, <&kp QMARK>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
     plus_minus: plus_minus {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
@@ -336,9 +348,9 @@
       display-name = "BASE";
       bindings = <
         &mo LAYERS   &kp Q        &kp W        &kp E        &kp R        &kp T        &kp Y        &kp U        &kp I        &kp O        &kp P        &mo LAYERS
-        &up_left     &kp A        &kp S        &kp D        &kp F        &kp G        &kp H        &kp J        &kp K        &kp L        &kp SEMI     &ret_esc
-        &down_right  &kp Z        &kp X        &kp C        &kp V        &kp B        &kp N        &kp M        &kp COMMA    &kp DOT      &kp FSLH     &sk LGUI
-                                               &sk LSHFT    &space_tab   &mkp LCLK    &sl SYM      &bspc_del    &sk LSHFT
+        &up_left     &kp A        &kp S        &kp D        &kp F        &kp G        &kp H        &kp J        &kp K        &kp L        &dqt_sqt     &ret_esc
+        &down_right  &kp Z        &kp X        &kp C        &kp V        &kp B        &kp N        &kp M        &comma_semi  &dot_qmark   &kp MINUS    &tog MAC
+                                               &kp LSHFT    &space_tab   &mkp LCLK    &sl SYM      &bspc_del    &kp RSHFT
       >;
     };
 
@@ -347,8 +359,8 @@
       bindings = <
         &mo LAYERS   &kp HASH     &kp UNDER    &kp LBKT     &kp RBKT     &kp BSLH     &plus_minus  &amp_7       &up_8        &pipe_9      &caret_lt    &mo LAYERS
         &up_left     &dqt_sqt     &kp SEMI     &lpar_lt     &rpar_gt     &kp GRAVE    &excl_zero   &left_4      &down_5      &right_6     &comma_eq    &ret_esc
-        &down_right  &kp DLLR     &kp SQT      &kp MINUS    &qmark_excl  &kp AT       &star_slash  &excl_1      &eq_2        &pct_3       &dot_gt      &sk LGUI
-                                               &sk LSHFT    &kp RET      &mkp LCLK    &to BASE     &bspc_del    &sk LSHFT
+        &down_right  &kp DLLR     &kp SQT      &kp MINUS    &qmark_excl  &kp AT       &star_slash  &excl_1      &eq_2        &pct_3       &dot_gt      &tog MAC
+                                               &kp LSHFT    &kp RET      &mkp LCLK    &to BASE     &bspc_del    &kp RSHFT
       >;
     };
 
@@ -358,7 +370,7 @@
         &mo LAYERS     &none          &none          &none          &none          &none          &none          &kp LA(LEFT)   &kp UP         &kp LA(RIGHT)  &kp PG_UP      &mo LAYERS
         &kp UP         &sk LCTRL      &sk LALT       &sk LGUI       &kp LSHFT      &none          &none          &kp LEFT       &kp DOWN       &kp RIGHT      &kp PG_DN      &ret_esc
         &kp DOWN       &none          &kp C_VOL_DN   &kp C_MUTE     &kp C_VOL_UP   &none          &none          &kp LG(LEFT)   &none          &kp LG(RIGHT)  &none          &sk LGUI
-                                                     &sk LSHFT      &kp SPACE      &mkp LCLK      &sl SYM        &bspc_del      &sk LSHFT
+                                                     &kp LSHFT      &kp SPACE      &mkp LCLK      &sl SYM        &bspc_del      &kp RSHFT
       >;
     };
 
@@ -367,8 +379,8 @@
       bindings = <
         &mo LAYERS         &kp LC(LG(Q))      &kp LG(GRAVE)      &kp LC(LG(SPACE))  &none              &none              &none              &none              &kp LC(UP)         &none              &none              &mo LAYERS
         &kp UP             &kp LG(LS(N5))     &kp LG(LS(N4))     &none              &kp LC(LG(F))      &none              &none              &kp LC(LEFT)       &kp LC(DOWN)       &kp LC(RIGHT)      &none              &ret_esc
-        &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &sk LGUI
-                                                                 &sk LSHFT          &kp SPACE          &mkp LCLK          &sl SYM            &bspc_del          &sk LSHFT
+        &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &tog MAC
+                                                                 &kp LSHFT          &kp SPACE          &mkp LCLK          &sl SYM            &bspc_del          &kp RSHFT
       >;
     };
 
@@ -378,7 +390,7 @@
         &mo LAYERS        &kp LG(Q)         &kp LG(W)         &none             &kp LG(R)         &kp LG(T)         &kp LG(LS(Z))     &none             &none             &kp LG(O)         &none             &mo LAYERS
         &kp UP            &kp LG(A)         &kp LG(S)         &none             &kp LG(F)         &none             &none             &kp LG(LS(LBKT))  &none             &kp LG(LS(RBKT))  &none             &ret_esc
         &kp DOWN          &kp LG(Z)         &kp LG(X)         &kp LG(C)         &kp LG(V)         &none             &kp LG(N)         &none             &kp LG(COMMA)     &none             &none             &sk LGUI
-                                                              &sk LSHFT         &kp SPACE         &mkp LCLK         &sl SYM           &bspc_del         &sk LSHFT
+                                                              &kp LSHFT         &kp SPACE         &mkp LCLK         &sl SYM           &bspc_del         &kp RSHFT
       >;
     };
 
@@ -388,7 +400,7 @@
         &mo LAYERS            &kp LC(LA(LG(Q)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(P)))     &mo LAYERS
         &kp UP                &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &ret_esc
         &kp DOWN              &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &sk LGUI
-                                                                          &sk LSHFT             &kp SPACE             &mkp LCLK             &sl SYM               &bspc_del             &sk LSHFT
+                                                                          &kp LSHFT             &kp SPACE             &mkp LCLK             &sl SYM               &bspc_del             &kp RSHFT
       >;
     };
 
@@ -396,9 +408,9 @@
       display-name = "BASE mirrored";
       bindings = <
         &mo LAYERS   &kp P        &kp O        &kp I        &kp U        &kp Y        &kp T        &kp R        &kp E        &kp W        &kp Q        &mo LAYERS
-        &up_left     &kp SEMI     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
-        &down_right  &kp FSLH     &kp DOT      &kp COMMA    &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &sk LGUI
-                                               &sk LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &sk LSHFT
+        &up_left     &dqt_sqt     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
+        &down_right  &kp MINUS    &dot_qmark   &comma_semi  &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &tog MAC
+                                               &kp LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &kp RSHFT
       >;
     };
 
@@ -407,8 +419,8 @@
       bindings = <
         &mo LAYERS   &caret_lt    &pipe_9      &up_8        &amp_7       &plus_minus  &kp BSLH     &kp RBKT     &kp LBKT     &kp UNDER    &kp HASH     &mo LAYERS
         &up_left     &comma_eq    &right_6     &down_5      &left_4      &excl_zero   &kp GRAVE    &rpar_gt     &lpar_lt     &kp SEMI     &dqt_sqt     &ret_esc
-        &down_right  &dot_gt      &pct_3       &eq_2        &excl_1      &star_slash  &kp AT       &qmark_excl  &kp MINUS    &kp SQT      &kp DLLR     &sk LGUI
-                                               &sk LSHFT    &bspc_del    &to MIRROR   &mkp LCLK    &kp RET      &sk LSHFT
+        &down_right  &dot_gt      &pct_3       &eq_2        &excl_1      &star_slash  &kp AT       &qmark_excl  &kp MINUS    &kp SQT      &kp DLLR     &tog MAC
+                                               &kp LSHFT    &bspc_del    &to MIRROR   &mkp LCLK    &kp RET      &kp RSHFT
       >;
     };
 
@@ -418,7 +430,7 @@
         &mo LAYERS     &kp PG_UP      &kp LA(RIGHT)  &kp UP         &kp LA(LEFT)   &none          &none          &none          &none          &none          &none          &mo LAYERS
         &kp UP         &kp PG_DN      &kp RIGHT      &kp DOWN       &kp LEFT       &none          &none          &kp LSHFT      &sk LGUI       &sk LALT       &sk LCTRL      &ret_esc
         &kp DOWN       &none          &kp LG(RIGHT)  &none          &kp LG(LEFT)   &none          &none          &kp C_VOL_UP   &kp C_MUTE     &kp C_VOL_DN   &none          &sk LGUI
-                                                     &sk LSHFT      &bspc_del      &sl SYM        &mkp LCLK      &kp SPACE      &sk LSHFT
+                                                     &kp LSHFT      &bspc_del      &sl SYM        &mkp LCLK      &kp SPACE      &kp RSHFT
       >;
     };
 
@@ -427,8 +439,8 @@
       bindings = <
         &mo LAYERS         &none              &none              &kp LC(UP)         &none              &none              &none              &none              &kp LC(LG(SPACE))  &kp LG(GRAVE)      &kp LC(LG(Q))      &mo LAYERS
         &kp UP             &none              &kp LC(RIGHT)      &kp LC(DOWN)       &kp LC(LEFT)       &none              &none              &kp LC(LG(F))      &none              &kp LG(LS(N4))     &kp LG(LS(N5))     &ret_esc
-        &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &sk LGUI
-                                                                 &sk LSHFT          &bspc_del          &sl SYM            &mkp LCLK          &kp SPACE          &sk LSHFT
+        &kp DOWN           &none              &none              &none              &none              &none              &none              &none              &none              &none              &none              &tog MAC
+                                                                 &kp LSHFT          &bspc_del          &sl SYM            &mkp LCLK          &kp SPACE          &kp RSHFT
       >;
     };
 
@@ -438,7 +450,7 @@
         &mo LAYERS        &none             &kp LG(O)         &none             &none             &kp LG(LS(Z))     &kp LG(T)         &kp LG(R)         &none             &kp LG(W)         &kp LG(Q)         &mo LAYERS
         &kp UP            &none             &kp LG(LS(RBKT))  &none             &kp LG(LS(LBKT))  &none             &none             &kp LG(F)         &none             &kp LG(S)         &kp LG(A)         &ret_esc
         &kp DOWN          &none             &none             &kp LG(COMMA)     &none             &kp LG(N)         &none             &kp LG(V)         &kp LG(C)         &kp LG(X)         &kp LG(Z)         &sk LGUI
-                                                              &sk LSHFT         &bspc_del         &sl SYM           &mkp LCLK         &kp SPACE         &sk LSHFT
+                                                              &kp LSHFT         &bspc_del         &sl SYM           &mkp LCLK         &kp SPACE         &kp RSHFT
       >;
     };
 
@@ -448,7 +460,7 @@
         &mo LAYERS            &kp LC(LA(LG(P)))     &kp LC(LA(LG(O)))     &kp LC(LA(LG(I)))     &kp LC(LA(LG(U)))     &none                 &kp LC(LA(LG(T)))     &none                 &kp LC(LA(LG(E)))     &none                 &kp LC(LA(LG(Q)))     &mo LAYERS
         &kp UP                &none                 &kp LC(LA(LG(L)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(J)))     &none                 &kp LC(LA(LG(G)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(A)))     &ret_esc
         &kp DOWN              &kp LC(LA(LG(FSLH)))  &none                 &none                 &kp LC(LA(LG(M)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(B)))     &none                 &kp LC(LA(LG(C)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(Z)))     &sk LGUI
-                                                                          &sk LSHFT             &bspc_del             &sl SYM               &mkp LCLK             &kp SPACE             &sk LSHFT
+                                                                          &kp LSHFT             &bspc_del             &sl SYM               &mkp LCLK             &kp SPACE             &kp RSHFT
       >;
     };
 
@@ -458,7 +470,7 @@
         &mo LAYERS       &ota_reset       &studio_unlock   &flash_target 0  &flash_target 1  &none            &none            &flash_target 0  &flash_target 1  &studio_unlock   &ota_reset       &mo LAYERS
         &bt BT_SEL 4     &bt BT_SEL 3     &bt BT_SEL 2     &bt BT_SEL 1     &bt BT_SEL 0     &none            &none            &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2     &bt BT_SEL 3     &bt BT_SEL 4
         &none            &none            &out OUT_BLE     &out OUT_USB     &bt BT_CLR       &none            &none            &bt BT_CLR       &out OUT_USB     &out OUT_BLE     &none            &none
-                                                           &sk LSHFT        &none            &none            &none            &none            &sk LSHFT
+                                                           &kp LSHFT        &none            &none            &none            &none            &kp RSHFT
       >;
     };
 
@@ -468,7 +480,7 @@
         &mo LAYERS  &none       &none       &none       &pick_code  &to INPUT   &to INPUT   &pick_code  &none       &none       &none       &mo LAYERS
         &none       &pick_mac   &pick_app   &pick_nav   &pick_base  &to STAY    &to STAY    &pick_base  &pick_nav   &pick_app   &pick_mac   &none
         &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none
-                                            &sk LSHFT   &none       &none       &none       &none       &sk LSHFT
+                                            &kp LSHFT   &none       &none       &none       &none       &kp RSHFT
       >;
     };
 
@@ -478,7 +490,7 @@
         &mo LAYERS       &none            &none            &none            &pick_m_code     &select_m_input  &select_m_input  &pick_m_code     &none            &none            &none            &mo LAYERS
         &none            &pick_m_mac      &pick_m_app      &pick_m_nav      &pick_m_base     &select_m_stay   &select_m_stay   &pick_m_base     &pick_m_nav      &pick_m_app      &pick_m_mac      &none
         &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
-                                                           &sk LSHFT        &none            &none            &none            &none            &sk LSHFT
+                                                           &kp LSHFT        &none            &none            &none            &none            &kp RSHFT
       >;
     };
 
@@ -488,7 +500,7 @@
         &mo LAYERS  &none       &none       &none       &pick_code  &to INPUT   &to INPUT   &pick_code  &none       &none       &none       &mo LAYERS
         &none       &pick_mac   &pick_app   &pick_nav   &pick_base  &to STAY    &to STAY    &pick_base  &pick_nav   &pick_app   &pick_mac   &none
         &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none
-                                            &sk LSHFT   &none       &none       &none       &none       &sk LSHFT
+                                            &kp LSHFT   &none       &none       &none       &none       &kp RSHFT
       >;
     };
 
@@ -498,7 +510,7 @@
         &mo LAYERS       &none            &none            &none            &pick_m_code     &select_m_input  &select_m_input  &pick_m_code     &none            &none            &none            &mo LAYERS
         &none            &pick_m_mac      &pick_m_app      &pick_m_nav      &pick_m_base     &select_m_stay   &select_m_stay   &pick_m_base     &pick_m_nav      &pick_m_app      &pick_m_mac      &none
         &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
-                                                           &sk LSHFT        &none            &none            &none            &none            &sk LSHFT
+                                                           &kp LSHFT        &none            &none            &none            &none            &kp RSHFT
       >;
     };
 

@@ -113,7 +113,7 @@ def manipulators():
 # Draft-only revision: layer IDs and behavior change; do not flash until explicitly approved.
 ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
 ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
-                  + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M", "SWITCH", "DESK", "WIN"])
+                  + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M"])
 # LAYERS (hold either top corner, on every layer; Ryan, 2026-12-02) is the only control key. INPUT
 # is reached from it: LAYERS + a top innermost key selects INPUT; leave through LAYERS again. Both are
 # mirrors of themselves and are NEVER transposed (Ryan, 2026-11-30).
@@ -258,15 +258,9 @@ DEFINES
       bindings = <&kp RET>, <&kp ESC>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
-    app_begin: app_begin {
-      compatible = "zmk,behavior-macro";
-      #binding-cells = <0>;
-      bindings = <&macro_press &kp LGUI>, <&macro_tap &kp TAB &tog SWITCH>;
-    };
-    app_done: app_done {
-      compatible = "zmk,behavior-macro";
-      #binding-cells = <0>;
-      bindings = <&macro_release &kp LGUI>, <&macro_tap &tog SWITCH>;
+    mac_app: macapp {
+      compatible = "toucan,behavior-mac-app";
+      #binding-cells = <1>;
     };
 MIRROR_SELECTORS
     // Reset on the half that received the keypress; 0xA8 requests Adafruit BLE DFU.
@@ -310,7 +304,7 @@ def mirror_keys(keys):
 def pin_edges(name, keys):
     """Edge columns: same physical keys on every typing layer, never transposed."""
     keys[12], keys[24] = ("&up_left", "&down_right") if name in ("BASE", "SYM") else ("&kp UP", "&kp DOWN")
-    keys[23] = "&ret_esc"
+    keys[23] = "&mac_app 1" if name == "MAC" else "&ret_esc"
     keys[35] = "&tog MAC" if name in ("BASE", "SYM", "MAC") else "&sk LGUI"
     return keys
 
@@ -332,8 +326,8 @@ def draft_layers():
                        "&to BASE" if name == "SYM" else "&sl SYM", "&bspc_del"]
         if name == "MAC":
             for anchor, binding in {
-                "h": "&kp LG(SPACE)", "j": "&tog DESK", "k": "&app_begin",
-                "l": "&tog WIN", "semicolon": "&kp LC(UP)",  # BASE quote position
+                "h": "&kp LG(SPACE)", "j": "&kp LC(UP)", "k": "&mac_app 0",
+                "l": "&kp LC(DOWN)", "semicolon": "&kp LC(UP)",  # BASE quote position
                 "u": "&kp LC(RIGHT)", "i": "&kp LG(TAB)", "o": "&kp LG(GRAVE)",
             }.items():
                 keys[anchors.index(anchor)] = binding
@@ -368,17 +362,6 @@ def draft_layers():
     for name in ("MAC", "MAC_M"):
         layers[name][37], layers[name][40] = "&kp LEFT", "&kp RIGHT"
 
-    # Capture other keys while switching, especially while firmware holds Command.
-    for name, key, finish, left, right in (
-        ("SWITCH", "k", "&app_done", "&kp LEFT", "&kp RIGHT"),
-        ("WIN", "l", "&tog WIN", "&kp LG(LS(GRAVE))", "&kp LG(GRAVE)"),
-        ("DESK", "j", "&tog DESK", "&kp LC(LEFT)", "&kp LC(RIGHT)"),
-    ):
-        keys = ["&none"] * 42
-        both(keys, anchors.index(key), finish)
-        keys[37], keys[40] = left, right
-        keys[36], keys[41] = "&kp LSHFT", "&kp RSHFT"
-        layers[name] = keys
     return layers
 
 
@@ -437,11 +420,8 @@ def draw_layers():
     labels["&to INPUT"] = labels["&select_m_input"] = {"t": "INPUT", "h": "select"}
     labels["&to MIRROR"] = {"t": "BASE", "h": "select"}
     labels["&to STAY"] = labels["&select_m_stay"] = {"t": "LAYER", "h": "select"}
-    labels["&app_begin"] = "Apps"
-    labels["&app_done"] = "Choose app"
-    labels["&tog DESK"] = "Desktops"
-    labels["&tog WIN"] = "Windows"
-    labels["&kp LG(LS(GRAVE))"] = "Prev window"
+    labels["&mac_app 0"] = "Apps"
+    labels["&mac_app 1"] = {"t": "Enter", "s": "Esc"}
     labels[LT] = {"t": "LAYER", "h": "hold"}
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}
@@ -487,7 +467,7 @@ def draw_layers():
     parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
                             check=True, capture_output=True).stdout
     ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
-    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "SWITCH", "DESK", "WIN", "APP", "CODE"]
+    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
     # Reorder only the drawing data, never the firmware's numeric layer IDs. Use the YAML
     # dependency already supplied by keymap-drawer rather than require a system installation.
     parsed = subprocess.run(

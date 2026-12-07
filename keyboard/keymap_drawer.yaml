@@ -82,11 +82,11 @@
     "t": "LAYER",
     "h": "select"
    },
-   "&app_begin": "Apps",
-   "&app_done": "Choose app",
-   "&tog DESK": "Desktops",
-   "&tog WIN": "Windows",
-   "&kp LG(LS(GRAVE))": "Prev window",
+   "&mac_app 0": "Apps",
+   "&mac_app 1": {
+    "t": "Enter",
+    "s": "Esc"
+   },
    "&mo LAYERS": {
     "t": "LAYER",
     "h": "hold"

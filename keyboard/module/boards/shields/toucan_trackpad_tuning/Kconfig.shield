@@ -1,0 +1,2 @@
+config SHIELD_TOUCAN_TRACKPAD_TUNING
+    def_bool $(shields_list_contains,toucan_trackpad_tuning)

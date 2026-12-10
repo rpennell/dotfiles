@@ -3,3 +3,4 @@ build:
   cmake: keyboard/module
   settings:
     dts_root: keyboard/module
+    board_root: keyboard/module

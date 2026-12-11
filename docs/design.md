@@ -5,6 +5,21 @@ The board is a **Toucan2**: firmware repo `beekeeb/zmk-keyboard-toucan2` (not `�
 the older trackpad and must not be flashed on it). ZMK, 42 keys, 3x6 + 3 thumbs.
 Nothing has been typed on the real board yet; "Decided while building" below lists what to feel-test.
 
+## BASE2 / BASE3 preview — 2026-12-10
+
+BASE2 and BASE3 keep BASE's QWERTY top row and ASDF home row. Their bottom rows,
+edge controls and thumbs also copy BASE for now (implementation assumption, not a
+new bottom-row design). See [BASE previews](../keyboard/base-input.svg).
+
+On LAYERS, bottom-row index selects BASE2 (below BASE); bottom-row middle selects
+BASE3 (below NAV). Both halves have reflected selectors, including the latched
+picker. Plain selection preserves transpose; Shift + selection flips it.
+
+Both new layers have mirrored versions. All typing layers sit below the symbol,
+command and picker layers in ZMK priority order. This changes numeric layer IDs;
+saved Studio overrides/external layer-ID mappings need checking before flashing.
+This revision is generated locally only, not firmware-built or flashed.
+
 ## Current layout — 2026-11-30 (supersedes everything below where they conflict)
 
 Picture of every layer: [layers.svg](../keyboard/layers.svg), in the order INPUT, LAYERS, BASE,

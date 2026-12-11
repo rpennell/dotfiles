@@ -271,6 +271,22 @@
     "t": "BASE",
     "h": "select"
    },
+   "&to BASE2": {
+    "t": "BASE2",
+    "h": "select"
+   },
+   "&select_m_base2": {
+    "t": "BASE2",
+    "h": "select"
+   },
+   "&to BASE3": {
+    "t": "BASE3",
+    "h": "select"
+   },
+   "&select_m_base3": {
+    "t": "BASE3",
+    "h": "select"
+   },
    "&to SYM": {
     "t": "SYM",
     "h": "select"
@@ -352,6 +368,22 @@
    },
    "&pick_m_code": {
     "t": "CODE",
+    "s": "transpose"
+   },
+   "&pick_base2": {
+    "t": "BASE2",
+    "s": "transpose"
+   },
+   "&pick_m_base2": {
+    "t": "BASE2",
+    "s": "transpose"
+   },
+   "&pick_base3": {
+    "t": "BASE3",
+    "s": "transpose"
+   },
+   "&pick_m_base3": {
+    "t": "BASE3",
     "s": "transpose"
    }
   }

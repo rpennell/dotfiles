@@ -111,8 +111,11 @@ def manipulators():
 
 # ---- Toucan2 (ZMK). Board: beekeeb Toucan2, 42 keys, 3x6 + 3 thumbs per side. ----
 # Draft-only revision: layer IDs and behavior change; do not flash until explicitly approved.
-ZMK_LAYERS = ["BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
-ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
+BASE_LAYERS = ["BASE", "BASE2", "BASE3"]
+ZMK_LAYERS = BASE_LAYERS + ["SYM", "NAV", "MAC", "APP", "CODE"]
+# Every typing layer, including mirrors, must sit below SYM/MAC and the pickers.
+ALL_ZMK_LAYERS = (BASE_LAYERS + ["MIRROR", "BASE2_M", "BASE3_M"]
+                  + ZMK_LAYERS[3:] + [n + "_M" for n in ZMK_LAYERS[3:]]
                   + ["INPUT", "STAY", "STAY_M", "LAYERS", "LAYERS_M"])
 # LAYERS (hold either top corner, on every layer; Ryan, 2026-12-02) is the only control key. INPUT
 # is reached from it: LAYERS + a top innermost key selects INPUT; leave through LAYERS again. Both are
@@ -124,7 +127,7 @@ ALL_ZMK_LAYERS = (ZMK_LAYERS + ["MIRROR"] + [n + "_M" for n in ZMK_LAYERS[1:]]
 STAY_KEY = 17  # inner column, beside BASE
 # LAYERS: (position, layer). Shift + a pick flips transpose; a plain pick keeps it (Ryan, 2026-12-02).
 LAYER_KEYS = [(16, "BASE"), (15, "NAV"), (14, "APP"), (13, "MAC"),
-              (4, "CODE")]  # pointer home outward; CODE above BASE. SYM is the thumb, not a pick.
+              (4, "CODE"), (28, "BASE2"), (27, "BASE3")]  # BASE2/3 below pointer/middle.
 # INPUT starts on the pointer finger and runs outward.
 INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock", 1: "&ota_reset",
               16: "&bt BT_SEL 0", 15: "&bt BT_SEL 1", 14: "&bt BT_SEL 2", 13: "&bt BT_SEL 3",
@@ -303,9 +306,9 @@ def mirror_keys(keys):
 
 def pin_edges(name, keys):
     """Edge columns: same physical keys on every typing layer, never transposed."""
-    keys[12], keys[24] = ("&up_left", "&down_right") if name in ("BASE", "SYM") else ("&kp UP", "&kp DOWN")
+    keys[12], keys[24] = ("&up_left", "&down_right") if name in BASE_LAYERS + ["SYM"] else ("&kp UP", "&kp DOWN")
     keys[23] = "&mac_app 1" if name == "MAC" else "&ret_esc"
-    keys[35] = "&tog MAC" if name in ("BASE", "SYM", "MAC") else "&sk LGUI"
+    keys[35] = "&tog MAC" if name in BASE_LAYERS + ["SYM", "MAC"] else "&sk LGUI"
     return keys
 
 
@@ -313,8 +316,9 @@ def draft_layers():
     anchors = GRID.split()
     layers = {}
     for name in ZMK_LAYERS:
-        if name in HAND:
-            keys = [k.strip() for k in re.findall(r"&[^&]+", HAND[name])]
+        hand = "BASE" if name in BASE_LAYERS else name
+        if hand in HAND:
+            keys = [k.strip() for k in re.findall(r"&[^&]+", HAND[hand])]
         else:
             table = LAYERS[name][1]
             keys = [zmk_kp(*table[k][1:]) if k in table else "&none" for k in anchors]
@@ -322,7 +326,7 @@ def draft_layers():
         # INPUT owns all connection and maintenance actions now.
         keys = ["&none" if k.startswith(("&bt ", "&bootloader", "&studio_unlock")) else k for k in keys]
         # Same thumbs on every layer; tapping sticky SYM from MIRROR lands on SYM_M by itself.
-        keys[37:41] = [{"BASE": "&space_tab", "SYM": "&kp RET"}.get(name, "&kp SPACE"), "&mkp LCLK",
+        keys[37:41] = [{"BASE": "&space_tab", "SYM": "&kp RET"}.get(hand, "&kp SPACE"), "&mkp LCLK",
                        "&to BASE" if name == "SYM" else "&sl SYM", "&bspc_del"]
         if name == "MAC":
             for anchor, binding in {
@@ -467,7 +471,7 @@ def draw_layers():
     parsed = subprocess.run(km + ["parse", "-z", str(ROOT / "keyboard/toucan.keymap")],
                             check=True, capture_output=True).stdout
     ortho = json.dumps({"split": True, "rows": 3, "columns": 6, "thumbs": 3})
-    visible = ["INPUT", "LAYER", "BASE", "SYM", "NAV", "MAC", "APP", "CODE"]
+    visible = ["INPUT", "LAYER", *BASE_LAYERS, "SYM", "NAV", "MAC", "APP", "CODE"]
     # Reorder only the drawing data, never the firmware's numeric layer IDs. Use the YAML
     # dependency already supplied by keymap-drawer rather than require a system installation.
     parsed = subprocess.run(
@@ -478,7 +482,7 @@ def draw_layers():
     svg = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *visible], input=parsed,
                          check=True, capture_output=True).stdout
     (ROOT / "keyboard/layers.svg").write_bytes(svg)
-    for filename, names in (("base-input.svg", ["INPUT", "LAYER", "BASE"]),
+    for filename, names in (("base-input.svg", ["INPUT", "LAYER", *BASE_LAYERS]),
                             ("sym.svg", ["SYM"]), ("input.svg", ["INPUT", "LAYER"])):
         focused = subprocess.run(km + ["draw", "-", "--ortho-layout", ortho, "-s", *names],
                                  input=parsed, check=True, capture_output=True).stdout

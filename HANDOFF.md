@@ -1,5 +1,18 @@
 # Handoff — start here
 
+## BASE2 / BASE3 — 2026-12-10, generated locally, NOT built or flashed
+
+- LAYERS and its latched/mirrored variants now select BASE2 on bottom-row index
+  (below BASE) and BASE3 on bottom-row middle (below NAV), reflected on both halves.
+- Both are copies of current BASE: QWERTY top row, ASDF home row, same bottom row,
+  edge controls and thumbs. Bottom rows were left unchanged pending further instructions.
+- Shift + selection flips transpose, matching the existing picker. Mirrors are generated.
+- Typing layers and their mirrors are ordered below SYM/MAC and the picker layers so those
+  overlays remain usable. Numeric layer IDs have changed; saved Studio overrides and any
+  external layer-ID consumer must be checked before a later flash.
+- Generator and focused layer/picker/priority tests pass. No firmware build, push, Studio
+  write or flash was performed. Work is isolated from the original checkout.
+
 Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`).
 
 ## QWERTY BASE — 2026-12-02 (branch `toucan-flash-keys`)

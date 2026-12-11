@@ -7,22 +7,26 @@
 #include <dt-bindings/zmk/outputs.h>
 
 #define BASE 0
-#define SYM 1
-#define NAV 2
-#define MAC 3
-#define APP 4
-#define CODE 5
-#define MIRROR 6
-#define SYM_M 7
-#define NAV_M 8
-#define MAC_M 9
-#define APP_M 10
-#define CODE_M 11
-#define INPUT 12
-#define STAY 13
-#define STAY_M 14
-#define LAYERS 15
-#define LAYERS_M 16
+#define BASE2 1
+#define BASE3 2
+#define MIRROR 3
+#define BASE2_M 4
+#define BASE3_M 5
+#define SYM 6
+#define NAV 7
+#define MAC 8
+#define APP 9
+#define CODE 10
+#define SYM_M 11
+#define NAV_M 12
+#define MAC_M 13
+#define APP_M 14
+#define CODE_M 15
+#define INPUT 16
+#define STAY 17
+#define STAY_M 18
+#define LAYERS 19
+#define LAYERS_M 20
 
 / {
     precision_pointer: precision_pointer {
@@ -82,6 +86,20 @@
       compatible = "zmk,behavior-macro";
       #binding-cells = <0>;
       bindings = <&to MIRROR>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    select_m_base2: select_m_base2 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&to MIRROR>, <&tog BASE2>;
+      wait-ms = <0>;
+      tap-ms = <0>;
+    };
+    select_m_base3: select_m_base3 {
+      compatible = "zmk,behavior-macro";
+      #binding-cells = <0>;
+      bindings = <&to MIRROR>, <&tog BASE3>;
       wait-ms = <0>;
       tap-ms = <0>;
     };
@@ -332,10 +350,36 @@
       bindings = <&select_m_code>, <&to CODE>;
       mods = <(MOD_LSFT|MOD_RSFT)>;
     };
+    pick_base2: pick_base2 {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&to BASE2>, <&select_m_base2>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    pick_m_base2: pick_m_base2 {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&select_m_base2>, <&to BASE2>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    pick_base3: pick_base3 {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&to BASE3>, <&select_m_base3>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
+    pick_m_base3: pick_m_base3 {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&select_m_base3>, <&to BASE3>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
 
   };
   conditional_layers {
     compatible = "zmk,conditional-layers";
+    mirror_base2 { if-layers = <MIRROR BASE2>; then-layer = <BASE2_M>; };
+    mirror_base3 { if-layers = <MIRROR BASE3>; then-layer = <BASE3_M>; };
     mirror_sym { if-layers = <MIRROR SYM>; then-layer = <SYM_M>; };
     mirror_nav { if-layers = <MIRROR NAV>; then-layer = <NAV_M>; };
     mirror_mac { if-layers = <MIRROR MAC>; then-layer = <MAC_M>; };
@@ -355,6 +399,56 @@
         &up_left     &kp A        &kp S        &kp D        &kp F        &kp G        &kp H        &kp J        &kp K        &kp L        &dqt_sqt     &ret_esc
         &down_right  &kp Z        &kp X        &kp C        &kp V        &kp B        &kp N        &kp M        &comma_semi  &dot_qmark   &kp MINUS    &tog MAC
                                                &kp LSHFT    &space_tab   &mkp LCLK    &sl SYM      &bspc_del    &kp RSHFT
+      >;
+    };
+
+    base2 {
+      display-name = "BASE2";
+      bindings = <
+        &mo LAYERS   &kp Q        &kp W        &kp E        &kp R        &kp T        &kp Y        &kp U        &kp I        &kp O        &kp P        &mo LAYERS
+        &up_left     &kp A        &kp S        &kp D        &kp F        &kp G        &kp H        &kp J        &kp K        &kp L        &dqt_sqt     &ret_esc
+        &down_right  &kp Z        &kp X        &kp C        &kp V        &kp B        &kp N        &kp M        &comma_semi  &dot_qmark   &kp MINUS    &tog MAC
+                                               &kp LSHFT    &space_tab   &mkp LCLK    &sl SYM      &bspc_del    &kp RSHFT
+      >;
+    };
+
+    base3 {
+      display-name = "BASE3";
+      bindings = <
+        &mo LAYERS   &kp Q        &kp W        &kp E        &kp R        &kp T        &kp Y        &kp U        &kp I        &kp O        &kp P        &mo LAYERS
+        &up_left     &kp A        &kp S        &kp D        &kp F        &kp G        &kp H        &kp J        &kp K        &kp L        &dqt_sqt     &ret_esc
+        &down_right  &kp Z        &kp X        &kp C        &kp V        &kp B        &kp N        &kp M        &comma_semi  &dot_qmark   &kp MINUS    &tog MAC
+                                               &kp LSHFT    &space_tab   &mkp LCLK    &sl SYM      &bspc_del    &kp RSHFT
+      >;
+    };
+
+    mirror {
+      display-name = "BASE mirrored";
+      bindings = <
+        &mo LAYERS   &kp P        &kp O        &kp I        &kp U        &kp Y        &kp T        &kp R        &kp E        &kp W        &kp Q        &mo LAYERS
+        &up_left     &dqt_sqt     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
+        &down_right  &kp MINUS    &dot_qmark   &comma_semi  &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &tog MAC
+                                               &kp LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &kp RSHFT
+      >;
+    };
+
+    base2_m {
+      display-name = "BASE2 mirrored";
+      bindings = <
+        &mo LAYERS   &kp P        &kp O        &kp I        &kp U        &kp Y        &kp T        &kp R        &kp E        &kp W        &kp Q        &mo LAYERS
+        &up_left     &dqt_sqt     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
+        &down_right  &kp MINUS    &dot_qmark   &comma_semi  &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &tog MAC
+                                               &kp LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &kp RSHFT
+      >;
+    };
+
+    base3_m {
+      display-name = "BASE3 mirrored";
+      bindings = <
+        &mo LAYERS   &kp P        &kp O        &kp I        &kp U        &kp Y        &kp T        &kp R        &kp E        &kp W        &kp Q        &mo LAYERS
+        &up_left     &dqt_sqt     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
+        &down_right  &kp MINUS    &dot_qmark   &comma_semi  &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &tog MAC
+                                               &kp LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &kp RSHFT
       >;
     };
 
@@ -405,16 +499,6 @@
         &kp UP                &kp LC(LA(LG(A)))     &kp LC(LA(LG(S)))     &kp LC(LA(LG(D)))     &kp LC(LA(LG(F)))     &kp LC(LA(LG(G)))     &none                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(K)))     &kp LC(LA(LG(L)))     &none                 &ret_esc
         &kp DOWN              &kp LC(LA(LG(Z)))     &kp LC(LA(LG(X)))     &kp LC(LA(LG(C)))     &none                 &kp LC(LA(LG(B)))     &kp LC(LA(LG(N)))     &kp LC(LA(LG(M)))     &none                 &none                 &kp LC(LA(LG(FSLH)))  &sk LGUI
                                                                           &kp LSHFT             &kp SPACE             &mkp LCLK             &sl SYM               &bspc_del             &kp RSHFT
-      >;
-    };
-
-    mirror {
-      display-name = "BASE mirrored";
-      bindings = <
-        &mo LAYERS   &kp P        &kp O        &kp I        &kp U        &kp Y        &kp T        &kp R        &kp E        &kp W        &kp Q        &mo LAYERS
-        &up_left     &dqt_sqt     &kp L        &kp K        &kp J        &kp H        &kp G        &kp F        &kp D        &kp S        &kp A        &ret_esc
-        &down_right  &kp MINUS    &dot_qmark   &comma_semi  &kp M        &kp N        &kp B        &kp V        &kp C        &kp X        &kp Z        &tog MAC
-                                               &kp LSHFT    &bspc_del    &sl SYM      &mkp LCLK    &space_tab   &kp RSHFT
       >;
     };
 
@@ -481,10 +565,10 @@
     stay {
       display-name = "LAYER";
       bindings = <
-        &mo LAYERS  &none       &none       &none       &pick_code  &to INPUT   &to INPUT   &pick_code  &none       &none       &none       &mo LAYERS
-        &none       &pick_mac   &pick_app   &pick_nav   &pick_base  &to STAY    &to STAY    &pick_base  &pick_nav   &pick_app   &pick_mac   &none
-        &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none
-                                            &kp LSHFT   &none       &none       &none       &none       &kp RSHFT
+        &mo LAYERS   &none        &none        &none        &pick_code   &to INPUT    &to INPUT    &pick_code   &none        &none        &none        &mo LAYERS
+        &none        &pick_mac    &pick_app    &pick_nav    &pick_base   &to STAY     &to STAY     &pick_base   &pick_nav    &pick_app    &pick_mac    &none
+        &none        &none        &none        &pick_base3  &pick_base2  &none        &none        &pick_base2  &pick_base3  &none        &none        &none
+                                               &kp LSHFT    &none        &none        &none        &none        &kp RSHFT
       >;
     };
 
@@ -493,7 +577,7 @@
       bindings = <
         &mo LAYERS       &none            &none            &none            &pick_m_code     &select_m_input  &select_m_input  &pick_m_code     &none            &none            &none            &mo LAYERS
         &none            &pick_m_mac      &pick_m_app      &pick_m_nav      &pick_m_base     &select_m_stay   &select_m_stay   &pick_m_base     &pick_m_nav      &pick_m_app      &pick_m_mac      &none
-        &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &pick_m_base3    &pick_m_base2    &none            &none            &pick_m_base2    &pick_m_base3    &none            &none            &none
                                                            &kp LSHFT        &none            &none            &none            &none            &kp RSHFT
       >;
     };
@@ -501,10 +585,10 @@
     layers {
       display-name = "LAYER";
       bindings = <
-        &mo LAYERS  &none       &none       &none       &pick_code  &to INPUT   &to INPUT   &pick_code  &none       &none       &none       &mo LAYERS
-        &none       &pick_mac   &pick_app   &pick_nav   &pick_base  &to STAY    &to STAY    &pick_base  &pick_nav   &pick_app   &pick_mac   &none
-        &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none       &none
-                                            &kp LSHFT   &none       &none       &none       &none       &kp RSHFT
+        &mo LAYERS   &none        &none        &none        &pick_code   &to INPUT    &to INPUT    &pick_code   &none        &none        &none        &mo LAYERS
+        &none        &pick_mac    &pick_app    &pick_nav    &pick_base   &to STAY     &to STAY     &pick_base   &pick_nav    &pick_app    &pick_mac    &none
+        &none        &none        &none        &pick_base3  &pick_base2  &none        &none        &pick_base2  &pick_base3  &none        &none        &none
+                                               &kp LSHFT    &none        &none        &none        &none        &kp RSHFT
       >;
     };
 
@@ -513,7 +597,7 @@
       bindings = <
         &mo LAYERS       &none            &none            &none            &pick_m_code     &select_m_input  &select_m_input  &pick_m_code     &none            &none            &none            &mo LAYERS
         &none            &pick_m_mac      &pick_m_app      &pick_m_nav      &pick_m_base     &select_m_stay   &select_m_stay   &pick_m_base     &pick_m_nav      &pick_m_app      &pick_m_mac      &none
-        &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none            &none
+        &none            &none            &none            &pick_m_base3    &pick_m_base2    &none            &none            &pick_m_base2    &pick_m_base3    &none            &none            &none
                                                            &kp LSHFT        &none            &none            &none            &none            &kp RSHFT
       >;
     };

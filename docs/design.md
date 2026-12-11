@@ -18,7 +18,8 @@ picker. Plain selection preserves transpose; Shift + selection flips it.
 Both new layers have mirrored versions. All typing layers sit below the symbol,
 command and picker layers in ZMK priority order. This changes numeric layer IDs;
 saved Studio overrides/external layer-ID mappings need checking before flashing.
-This revision is generated locally only, not firmware-built or flashed.
+This revision built successfully in Actions run `48740849455` (commit `52f131a`);
+left-half Bluetooth upload is pending. The right application is unchanged.
 
 ## Current layout — 2026-11-30 (supersedes everything below where they conflict)
 

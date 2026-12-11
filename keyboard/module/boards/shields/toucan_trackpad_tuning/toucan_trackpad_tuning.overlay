@@ -1,0 +1,4 @@
+/* Shorten the first-touch wait after idle without changing active tracking. */
+&tps43_trackpad {
+    report-rate-lp2 = <160>;
+};

@@ -5,6 +5,195 @@ The board is a **Toucan2**: firmware repo `beekeeb/zmk-keyboard-toucan2` (not `�
 the older trackpad and must not be flashed on it). ZMK, 42 keys, 3x6 + 3 thumbs.
 Nothing has been typed on the real board yet; "Decided while building" below lists what to feel-test.
 
+## Current layout — 2026-11-30 (supersedes everything below where they conflict)
+
+Picture of every layer: [layers.svg](../keyboard/layers.svg), in the order INPUT, LAYERS, BASE,
+SYM, NAV, MAC, APP, CODE. Edit the tables in `karabiner/build.py`, never the generated files.
+
+```text
+BASE
+Esc   q w e r t     y u i o p   Caps
+Enter a s d f g     h j k l ;   Up
+Cmd   z x c v b     n m , . /   Down
+  LAYERS Space RClick   SYM Bksp LAYERS
+(plain QWERTY inside the edge columns; Enter replaced Tab on the left edge and is also
+ SYM + Space; Tab = Caps then Space. Ryan, 2026-12-02)
+
+SYM (hold the SYM thumb, or tap it for one symbol)
+?   =  _  {  }  \     +  -  7 8 9  !
+#   '  "  (  )  `     /  0  4 5 6  Left
+|   ;  :  [  ]  &     *  .  1 2 3  Right
+
+LAYERS (hold either outer thumb; left half shown, right half is its reflection)
+—    —    —    —    CODE  INPUT
+—    MAC  APP  NAV  BASE  Stay
+     middle thumbs: transpose
+     Stay toggles the picker on with no thumb held; pick a layer, or Stay again, to leave
+
+INPUT (LAYERS + top innermost key selects it, like any layer; leave through LAYERS; left half shown)
+—      —      Unlock  Flash L  Flash R  —
+Dev 5  Dev 4  Dev 3   Dev 2    Dev 1    —
+—      —      BT      USB      Clear    —
+```
+
+Rules Ryan set on 2026-11-30:
+
+- **LAYERS is the only control key**: both outer thumbs, on every layer, hold only (no tap action).
+  There is no INPUT key. BASE is pointer home, CODE pointer top.
+- **LAYERS and INPUT are mirrors of themselves and are never transposed.** Transpose reflects the
+  other layers; corners and edge columns stay put (SYM reflects completely).
+- **INPUT runs outward from the pointer finger.** The one break in its symmetry: on both halves the
+  Flash LEFT key is to the left of Flash RIGHT, matching where the halves sit.
+- **SYM is this board's "shift".** Symbols outnumber capitals in code, so the thumb gives symbols
+  and capitals get a separate Caps key (sticky Shift: tap, then a letter; holding also works).
+- No mouse clicks on the thumbs except right-click on the left inner thumb. Ryan barely used them.
+- Index column on SYM is `- 0 .`; digits are on middle, ring and pinky.
+
+Consequences worth knowing:
+
+- Real Shift only exists as Caps. Caps then Backspace = Delete; Caps then `,` `.` = `<` `>`;
+  Caps then Space = Tab (BASE). `@ $ % ^ ~` are Caps, then SYM + `2 4 5 6` or backtick.
+- All four arrows are on the right edge: Up / Down plain, Left / Right with SYM.
+- SYM is not in the LAYERS picker; it cannot be latched.
+- Still QWERTY, so `t g b / y h n` keep the pointer finger reaching sideways. Biggest lever left.
+
+Open (Ryan: "the interop between base and sym still needs some work"): whether SYM belongs on the
+inner or the middle thumb, direct keys for `< >`, a home for apostrophe on BASE, and `!` sitting in
+the far corner of SYM.
+
+## Earlier revision — historical
+
+Ryan requested a layer-by-layer review after the first successful flash. Update the generator and
+SVG after each agreed mapping change, but **do not flash, apply Studio changes, or change the live
+keyboard until Ryan explicitly gives the go-ahead**. No push/build is needed for these previews.
+This section supersedes conflicting thumb/trackpad decisions in the earlier design below.
+
+### Confirmed INPUT and shifted controls
+
+[INPUT preview](../keyboard/input.svg): both halves always show identical, reflected controls,
+regardless of transpose. User confirmed the fixed right/left flash targets.
+
+| Position on left (reflected on right) | INPUT alone | INPUT + held Shift |
+|---|---|---|
+| Top row, inner five keys (outer to inner) | BASE, SYM, NAV, MAC, APP | Devices 1–5 |
+| Middle row, first inner key | CODE | Flash RIGHT half |
+| Middle row, second inner key | Unassigned | Flash LEFT half |
+| Middle row, third inner key | Unassigned | Studio unlock |
+| Middle row, fourth/fifth inner keys | Unassigned | USB / Bluetooth output |
+| Bottom row, first inner key | Unassigned | Clear current Bluetooth bond / pair anew |
+
+INPUT + either inner thumb still toggles transpose. Layer selection retains that mode; menu
+positions do not move. The Shift view is drawn directly from the same mod-morph definitions.
+It is rendered after INPUT, not as a mirrored layer or additional firmware layer.
+
+Fixed-target bootloader behavior runs on the left central: left routes locally; right routes to
+split peripheral slot zero. The repository is now a Zephyr module so the v0.3 build workflow can
+load this handler. A host-side test compiles the actual handler against non-resetting stubs and
+verifies both event-source halves, invalid targets and transport-error propagation. That passed;
+firmware compilation and physical tests are still required before flashing.
+
+Latest BASE draft (after flash): Backspace beside O (right row 1 col 5), Delete beside L
+(row 2 col 5), Tab beside P (row 3 col 4), Enter immediately right of Tab (row 3 col 5).
+These swap Tab/Backspace and Enter/Delete; outer-thumb Enter is unchanged. Held Shift uppercases letters (not Caps Lock).
+Tab/Enter/Backspace/Delete mask Shift; existing Shift+Space=Tab remains the explicit exception.
+Other modifier bits remain unchanged. Nothing is flashed.
+
+### Current preview — BASE, INPUT, SYM revision
+
+[All visible layers](../keyboard/layers.svg) render in this order: BASE, INPUT, INPUT + SHIFT, SYM, NAV, MAC, APP,
+CODE. Mirrored layers remain generated automatically for all key changes but are not rendered.
+Focused views: [BASE + INPUT](../keyboard/base-input.svg), [SYM](../keyboard/sym.svg).
+
+- Shift is always **held**, never sticky, including the NAV modifier position. BASE Shift+Space
+  remains Tab. INPUT remains held; transpose remains a persistent toggle.
+- Outer columns on both halves, every layer: **INPUT / held Shift / Space**, top to bottom.
+  Both outer thumbs are **Enter**, including INPUT. BASE Enter masks Shift as before.
+- SYM keeps the right keypad; the left removes duplicated arithmetic in favor of quotes:
+
+```text
+INPUT  !  @  {  }  ~       7 8 9 * / INPUT
+Shift  '  "  (  )  =       4 5 6 0 . Shift
+Space  \  `  [  ]  &       1 2 3 + - Space
+       Enter RClick LClick   LClick RClick Enter
+```
+
+- Inner thumbs = left-click and middle thumbs = right-click, except INPUT inner thumbs transpose.
+  Mirrored layers are generated from these assignments; INPUT stays symmetric.
+- INPUT controls are confirmed as described above. Display and pointer tuning remain pending.
+- Preview generation, physical-position assertions, mirror synchronization and SVG order checked.
+  Firmware is not built, hardware-tested, or flashed. Older decisions below are historical where
+  they conflict with this section.
+
+### Fixed pointing controls (requested)
+
+- Cursor motion and existing scroll, zoom and swipe gestures must work consistently on every layer.
+- On **both halves**, inner thumb = left-click; middle thumb = right-click, on every normal layer. INPUT
+  is the newly requested exception (see below).
+- Both outer thumbs are Enter on every layer. Edge columns are INPUT / Shift / Space.
+- Draft keymap overrides the upstream trackpad listener: retain scaling, scroll, zoom and swipe
+  processors, remove SYM/NAV cursor-to-scroll conversion and touch-triggered MOU activation.
+  Keep layer IDs unchanged for now; MOU remains present but is no longer touch-activated.
+- GUI / LGUI means the Mac Command modifier. Diagram labels should say Cmd, not GUI.
+
+### BASE revision and pointer feedback
+
+- P goes directly below K. Backspace is BASE right row 1, column 5 (global position 10),
+  immediately left of the planned INPUT key at column 6. The earlier comma placeholder at that
+  position is displaced; its new BASE position is still to be chosen. Other layers are unchanged.
+- Pointer fine control versus large travel is currently nearly impossible to balance (Ryan).
+  Investigate device-side scaling/filtering and host acceleration before proposing tuning.
+  No acceleration change is selected or applied yet; firmware-side behavior should remain portable.
+
+### INPUT hub and transpose — next draft, clarification pending
+
+- Universal INPUT buttons: top-left corner of the left half and top-right corner of the right half,
+  on every layer. INPUT is momentary/non-sticky: hold to use, release to leave. This specific user
+  request supersedes the earlier sticky edge-layer triggers; do not add other held edge chords.
+- INPUT is the hub for choosing layers, Bluetooth profiles/output, pairing, and flashing.
+- Normal layers keep inner-thumb left-click and middle-thumb right-click. INPUT is the sole
+  exception: INPUT + either inner thumb selects a sticky/persistent left-right transpose mode.
+- Transpose mirrors buttons across the split, not just individual letters. User's example:
+  `wertyuio` becomes `oiuytrew`. Confirm toggle-back semantics, mirroring thumb assignments, and
+  preserving the symmetric INPUT/Space/Shift anchors before implementing the mirrored maps.
+- Below each INPUT button: Space then Shift, as requested. On BASE, Shift + Space sends Tab.
+  Shift should retain the existing sticky behavior unless changed during review.
+- **Resolved placement:** Backspace = right row 1, column 5, beside INPUT (row 1, column 6).
+  It does not occupy the rightmost column. Space below INPUT therefore has no collision.
+- P below K and the corrected Backspace position are in the preview. Comma needs a new position.
+- Layer-selection and Bluetooth/flash positions inside INPUT are not selected yet.
+
+Pointer investigation (read-only): upstream Toucan2 right overlay sets `sensitivity = <100>` and
+`filter-settings = <0x0B>` (dynamic IIR + MAV + ALP). The listener uses XY scaling 100/100.
+The local Mac reports mouse scaling 2.5; no explicit global trackpad scaling value was found.
+These observations do not establish the cause of the poor fine/large-movement transition.
+Driver dynamic filtering and host acceleration must be distinguished before choosing a tuning change.
+Do not alter live macOS settings or claim the pointer is fixed without a controlled feel-test.
+
+Sources: [pinned board overlay](https://github.com/beekeeb/zmk-keyboard-toucan2/blob/6882c95bec5be89988e90feb621f78a7511e9ed7/boards/shields/toucan/toucan_right.overlay),
+[driver property definitions](https://github.com/beekeeb/zmk_driver_azoteq/blob/main/dts/bindings/input/azoteq,tps43-common.yaml).
+
+### Display (requested; implementation pending)
+
+Preserve the display's existing visual character and layer name. Show the active output with a
+human-readable device name, a small battery percentage, and a distinct connection-status area.
+Input switching and pairing must not replace the layer name or be conflated with each other.
+Bluetooth slot names (1–5), USB name, and whether to show both batteries remain to be decided.
+Use generic placeholders until named by Ryan; do not add personal device details to this shared repo.
+
+Proposed information hierarchy, not a finalized pixel layout:
+
+```
+[device name] · BT 1     82%
+           BASE
+    [existing artwork]
+[Connected / Switching / Pairing / Disconnected]
+```
+
+The current upstream display renders USB/BLE and numbered profile markers, so named output/status
+needs a custom widget change, not just a key binding. Show pairing only when the firmware actually
+reports an unpaired advertising profile; selecting a paired slot is switching/connecting instead.
+Changing USB vs Bluetooth output must update the displayed active output, not merely the selected slot.
+
 ## Why
 
 1. **Fingers stop hurting** (main goal). Softer switches are going in; the layout must not add
@@ -144,3 +333,14 @@ Interpretation (approved 2026-11-25): each repo's work tree is `~/sources/<name>
 `~/repos/<name>.git`; the work tree holds a one-line `.git` file. Git has no global switch for this,
 so `git/config` adds `git get <url>` (clone that way) and `git adopt` (convert an existing repo).
 This repo is already laid out that way. Nothing else has been migrated.
+
+## Flashing without the reset button
+
+- Connect the half being flashed to the Mac with a USB data cable. Keep both halves powered.
+- Hold the **left half’s leftmost thumb key** (NAV/Esc). For the **left half**, tap **Z**
+  (bottom row, second key from the left); for the **right half**, tap **/**
+  (bottom row, second key from the right). Release both keys.
+- These NAV bindings use `&bootloader`, which acts on the half where Z or / was pressed.
+  The selected half mounts as `XIAO-BOOT`; copy its matching left/right UF2 there.
+- Flash the right half first when updating both, so the left half can still send the bootloader
+  command to the right half. No Bluetooth/settings reset is needed for a normal update.

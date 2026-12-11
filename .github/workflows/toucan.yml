@@ -1,7 +1,7 @@
 name: Toucan firmware
 on:
   push:
-    paths: ["keyboard/**", ".github/workflows/toucan.yml"]
+    paths: ["keyboard/**", "zephyr/**", ".github/workflows/toucan.yml"]
   workflow_dispatch:
 
 jobs:
@@ -10,3 +10,22 @@ jobs:
     with:
       config_path: keyboard
       build_matrix_path: keyboard/build.yaml
+
+  bluetooth-packages:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: firmware
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install adafruit-nrfutil==0.5.3.post16
+      - run: python keyboard/package_ble.py firmware ble
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bluetooth-firmware
+          path: ble/*.zip

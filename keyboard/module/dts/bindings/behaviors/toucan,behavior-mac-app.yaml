@@ -1,0 +1,3 @@
+description: Open the native Mac app switcher (0) or select with Enter (1)
+compatible: "toucan,behavior-mac-app"
+include: one_param.yaml

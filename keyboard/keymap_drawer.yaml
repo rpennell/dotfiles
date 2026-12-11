@@ -52,7 +52,308 @@
    "&kp LC(LA(LG(S)))": "split",
    "&kp LC(LA(LG(Z)))": "back",
    "&kp LC(LA(LG(X)))": "forward",
-   "&studio_unlock": "Studio unlock"
+   "&studio_unlock": "Studio unlock",
+   "&bootloader": "Flash half",
+   "&mkp LCLK": "Left click",
+   "&mkp RCLK": "Right click",
+   "&sk LGUI": {
+    "t": "Cmd",
+    "h": "sticky"
+   },
+   "&kp LG(LEFT)": "Line start",
+   "&kp LG(RIGHT)": "Line end",
+   "&to INPUT": {
+    "t": "INPUT",
+    "h": "select"
+   },
+   "&select_m_input": {
+    "t": "INPUT",
+    "h": "select"
+   },
+   "&to MIRROR": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&to STAY": {
+    "t": "LAYER",
+    "h": "select"
+   },
+   "&select_m_stay": {
+    "t": "LAYER",
+    "h": "select"
+   },
+   "&mac_app 0": "Apps",
+   "&mac_app 1": {
+    "t": "Enter",
+    "s": "Esc"
+   },
+   "&mo LAYERS": {
+    "t": "LAYER",
+    "h": "hold"
+   },
+   "&up_left": {
+    "t": "Up",
+    "s": "Left"
+   },
+   "&down_right": {
+    "t": "Down",
+    "s": "Right"
+   },
+   "&ret_esc": {
+    "t": "Enter",
+    "s": "Esc"
+   },
+   "&comma_semi": {
+    "t": ",",
+    "s": ";"
+   },
+   "&dot_qmark": {
+    "t": ".",
+    "s": "?"
+   },
+   "&plus_minus": {
+    "t": "+",
+    "s": "-"
+   },
+   "&excl_zero": {
+    "t": "!",
+    "s": "0"
+   },
+   "&star_slash": {
+    "t": "*",
+    "s": "/"
+   },
+   "&amp_7": {
+    "t": "&",
+    "s": "7"
+   },
+   "&up_8": {
+    "t": "Up",
+    "s": "8"
+   },
+   "&pipe_9": {
+    "t": "|",
+    "s": "9"
+   },
+   "&left_4": {
+    "t": "Left",
+    "s": "4"
+   },
+   "&down_5": {
+    "t": "Down",
+    "s": "5"
+   },
+   "&right_6": {
+    "t": "Right",
+    "s": "6"
+   },
+   "&excl_1": {
+    "t": "!",
+    "s": "1"
+   },
+   "&eq_2": {
+    "t": "=",
+    "s": "2"
+   },
+   "&pct_3": {
+    "t": "%",
+    "s": "3"
+   },
+   "&caret_lt": {
+    "t": "^",
+    "s": "<"
+   },
+   "&comma_eq": {
+    "t": ",",
+    "s": "="
+   },
+   "&dot_gt": {
+    "t": ".",
+    "s": ">"
+   },
+   "&dqt_sqt": {
+    "t": "\"",
+    "s": "'"
+   },
+   "&lpar_lt": {
+    "t": "(",
+    "s": "<"
+   },
+   "&rpar_gt": {
+    "t": ")",
+    "s": ">"
+   },
+   "&qmark_excl": {
+    "t": "?",
+    "s": "!"
+   },
+   "&kp GRAVE": {
+    "t": "`",
+    "s": "~"
+   },
+   "&kp BSLH": {
+    "t": "\\",
+    "s": "|"
+   },
+   "&kp LBKT": {
+    "t": "[",
+    "s": "{"
+   },
+   "&kp RBKT": {
+    "t": "]",
+    "s": "}"
+   },
+   "&kp MINUS": {
+    "t": "-",
+    "s": "_"
+   },
+   "&kp SQT": {
+    "t": "'",
+    "s": "\""
+   },
+   "&kp SEMI": {
+    "t": ";",
+    "s": ":"
+   },
+   "&trans": "",
+   "&space_tab": {
+    "t": "Space",
+    "s": "Tab"
+   },
+   "&kp SPACE": "Space",
+   "&kp LSHFT": {
+    "t": "Shift",
+    "h": "hold"
+   },
+   "&tog MIRROR": {
+    "t": "Transpose",
+    "h": "toggle"
+   },
+   "&kp BSPC": "Backspace",
+   "&kp RET": "Enter",
+   "&sl SYM": {
+    "t": "SYM",
+    "h": "tap or hold"
+   },
+   "&kp RSHFT": {
+    "t": "Shift",
+    "h": "hold"
+   },
+   "&tog MAC": {
+    "t": "MAC",
+    "h": "toggle"
+   },
+   "&base_tab": "Tab",
+   "&base_ret": "Enter",
+   "&base_bspc": "Backspace",
+   "&base_del": "Delete",
+   "&bspc_del": {
+    "t": "Backspace",
+    "s": "Delete"
+   },
+   "&none": "\u2014",
+   "&out OUT_USB": "USB",
+   "&out OUT_BLE": "Bluetooth",
+   "&bt BT_CLR": {
+    "t": "Clear bond",
+    "h": "pair anew"
+   },
+   "&bt BT_SEL 0": "Device 1",
+   "&bt BT_SEL 1": "Device 2",
+   "&bt BT_SEL 2": "Device 3",
+   "&bt BT_SEL 3": "Device 4",
+   "&bt BT_SEL 4": "Device 5",
+   "&to BASE": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&select_m_base": {
+    "t": "BASE",
+    "h": "select"
+   },
+   "&to SYM": {
+    "t": "SYM",
+    "h": "select"
+   },
+   "&select_m_sym": {
+    "t": "SYM",
+    "h": "select"
+   },
+   "&to NAV": {
+    "t": "NAV",
+    "h": "select"
+   },
+   "&select_m_nav": {
+    "t": "NAV",
+    "h": "select"
+   },
+   "&to MAC": {
+    "t": "MAC",
+    "h": "select"
+   },
+   "&select_m_mac": {
+    "t": "MAC",
+    "h": "select"
+   },
+   "&to APP": {
+    "t": "APP",
+    "h": "select"
+   },
+   "&select_m_app": {
+    "t": "APP",
+    "h": "select"
+   },
+   "&to CODE": {
+    "t": "CODE",
+    "h": "select"
+   },
+   "&select_m_code": {
+    "t": "CODE",
+    "h": "select"
+   },
+   "&ota_reset": "BLE Flash half",
+   "&flash_target 1": "Flash RIGHT",
+   "&flash_target 0": "Flash LEFT",
+   "&pick_base": {
+    "t": "BASE",
+    "s": "transpose"
+   },
+   "&pick_m_base": {
+    "t": "BASE",
+    "s": "transpose"
+   },
+   "&pick_nav": {
+    "t": "NAV",
+    "s": "transpose"
+   },
+   "&pick_m_nav": {
+    "t": "NAV",
+    "s": "transpose"
+   },
+   "&pick_app": {
+    "t": "APP",
+    "s": "transpose"
+   },
+   "&pick_m_app": {
+    "t": "APP",
+    "s": "transpose"
+   },
+   "&pick_mac": {
+    "t": "MAC",
+    "s": "transpose"
+   },
+   "&pick_m_mac": {
+    "t": "MAC",
+    "s": "transpose"
+   },
+   "&pick_code": {
+    "t": "CODE",
+    "s": "transpose"
+   },
+   "&pick_m_code": {
+    "t": "CODE",
+    "s": "transpose"
+   }
   }
  }
 }

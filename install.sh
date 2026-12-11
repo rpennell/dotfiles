@@ -21,6 +21,11 @@ link() { # link <file in repo> <live path>
     echo "linked $2"
 }
 
+# Optional personal-Mac helper. Build it separately; never install it on work Macs.
+if [ "$role" = personal ] && [ -x "$HOME/sources/zmk-layer-menubar/.build/zmk-layer-menubar" ]; then
+    link launchagents/local.zmk-layer-menubar.plist "$HOME/Library/LaunchAgents/local.zmk-layer-menubar.plist"
+fi
+
 user="$HOME/Library/Application Support/Code/User"
 link vscode/settings.json "$user/settings.json"
 link vscode/keybindings.json "$user/keybindings.json"

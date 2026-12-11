@@ -1,6 +1,6 @@
 # Handoff — start here
 
-## BASE2 / BASE3 — 2026-12-11, built, awaiting left Bluetooth upload
+## BASE2 / BASE3 — 2026-12-11, LEFT flashed over Bluetooth
 
 - LAYERS and its latched/mirrored variants now select BASE2 on bottom-row index
   (below BASE) and BASE3 on bottom-row middle (below NAV), reflected on both halves.
@@ -8,18 +8,20 @@
   edge controls and thumbs. Bottom rows were left unchanged pending further instructions.
 - Shift + selection flips transpose, matching the existing picker. Mirrors are generated.
 - Typing layers and their mirrors are ordered below SYM/MAC and the picker layers so those
-  overlays remain usable. Numeric layer IDs have changed; saved Studio overrides and any
-  external layer-ID consumer must be checked before a later flash.
+  overlays remain usable. Numeric layer IDs changed. Post-flash active-keymap/Studio override
+  readback and physical key behavior have not been verified.
 - Generator and all three tests pass. Commit `52f131a` was pushed on
   `agents/k-make-base2-and-base3-with-the-switch`; Actions run `48740849455` succeeded.
 - The left application contains BASE2/BASE3 and their mirrored labels (360704 bytes).
   The right application is byte-identical to last flashed run `48492055147`; no right update needed.
 - Firmware and Bluetooth application ZIPs were downloaded under `/tmp/toucan-base23-48740849455/`.
-- Upload is authorized, but the left half must enter AdaDFU: hold a LAYERS corner, tap the
-  top innermost INPUT key, release, then tap the left top-row key second from the outside.
-  No DFU advertisements or Toucan USB port were detected. No firmware has been uploaded yet.
-- Previously recorded installed left build: `47761500109` (`2216440`); right: `48492055147`
-  (`bc0227c`). Pairing/settings have not been reset. Work is isolated from the original checkout.
+- LEFT uploaded at 00:10 PST: 360704 application bytes; bootloader accepted upload,
+  validated it, and activated/reset successfully. macOS then reported Toucan connected by Bluetooth.
+  Log: `/tmp/toucan-base23-48740849455/upload-left.log`.
+- Installed left build: `48740849455` (`52f131a`); right remains `48492055147` (`bc0227c`).
+  Pairing/settings were not reset. Work is isolated from the original checkout.
+- Bluetooth update entry: hold a LAYERS corner, tap the top innermost INPUT key, release,
+  then tap the target half's top-row key second from the outside.
 
 Last session: 2026-11-30, LAYERS / SYM-thumb layout (branch `toucan-flash-keys`).
 

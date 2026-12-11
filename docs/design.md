@@ -19,7 +19,9 @@ Both new layers have mirrored versions. All typing layers sit below the symbol,
 command and picker layers in ZMK priority order. This changes numeric layer IDs;
 saved Studio overrides/external layer-ID mappings need checking before flashing.
 This revision built successfully in Actions run `48740849455` (commit `52f131a`);
-left-half Bluetooth upload is pending. The right application is unchanged.
+the left half was uploaded over Bluetooth on 2026-12-11, validated by the bootloader,
+and reconnected. Physical keys/Studio overrides have not been read back. The right
+application is unchanged.
 
 ## Current layout — 2026-11-30 (supersedes everything below where they conflict)
 

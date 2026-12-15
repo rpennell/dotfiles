@@ -1,14 +1,20 @@
 # Handoff — start here
 
-## Shift + LAYERS map toggle — 2026-12-14, flash authorized
+## Shift + LAYERS map toggle — 2026-12-14, LEFT flashed
 
 - The menu-bar app registers unmodified **F18** (not F15) to show/hide its keymap.
 - Hold either Shift thumb, then press either LAYERS corner: send F18 with Shift masked.
   This does not select a layer. Plain LAYERS still holds the picker on every layer.
 - To transpose a layer selection, press LAYERS first, then Shift + the selector.
 - Uses the existing ZMK mod-morph behavior; no new timers or Mac app changes.
-- Ryan requested the build and flash and reports the board already in Bluetooth update mode.
-  Build/upload result pending; the installed image is still the BASE2/BASE3 build below.
+- Commit `220eac8`, successful Actions run `49476976256`; four tests pass. All layer IDs
+  and all non-corner bindings are unchanged.
+- LEFT application (360704 bytes) uploaded over Bluetooth; bootloader validated and activated
+  it at 22:21 PST. macOS then reported Toucan connected. Right image is byte-identical to the
+  previously flashed firmware and was not reflashed. No pairing/settings reset.
+- Upload log: `/tmp/toucan-map-49476976256/upload-left.log`. Physical shortcut operation
+  and Studio overrides have not been read back.
+- Ryan clarified: the no-timers restriction applies to production code, not agent workflow tools.
 
 ## BASE2 / BASE3 — 2026-12-11, LEFT flashed over Bluetooth
 

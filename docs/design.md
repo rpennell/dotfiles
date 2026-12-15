@@ -11,6 +11,8 @@ Hold either Shift thumb, then press either LAYERS corner to toggle the Mac menu-
 app's keymap overlay. The keyboard sends unmodified F18; the app already handles it.
 Plain LAYERS still opens the picker. For a transposed selection, press LAYERS first,
 then Shift + the layer selector. No timers or app changes are needed.
+Left flashed over Bluetooth from build `49476976256` (`220eac8`) on 2026-12-14;
+bootloader validation and reconnection confirmed. Physical shortcut use remains unverified.
 
 ## BASE2 / BASE3 preview — 2026-12-10
 

@@ -5,6 +5,13 @@ The board is a **Toucan2**: firmware repo `beekeeb/zmk-keyboard-toucan2` (not `�
 the older trackpad and must not be flashed on it). ZMK, 42 keys, 3x6 + 3 thumbs.
 Nothing has been typed on the real board yet; "Decided while building" below lists what to feel-test.
 
+## Shift + LAYERS — 2026-12-14
+
+Hold either Shift thumb, then press either LAYERS corner to toggle the Mac menu-bar
+app's keymap overlay. The keyboard sends unmodified F18; the app already handles it.
+Plain LAYERS still opens the picker. For a transposed selection, press LAYERS first,
+then Shift + the layer selector. No timers or app changes are needed.
+
 ## BASE2 / BASE3 preview — 2026-12-10
 
 BASE2 and BASE3 keep BASE's QWERTY top row and ASDF home row. Their bottom rows,

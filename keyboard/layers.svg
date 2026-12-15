@@ -132,6 +132,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -194,6 +195,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -353,6 +355,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -407,6 +410,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -568,6 +572,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -614,6 +619,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -762,6 +768,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -808,6 +815,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -956,6 +964,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1002,6 +1011,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1150,6 +1160,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1204,6 +1215,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1365,6 +1377,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1417,6 +1430,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1571,6 +1585,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1625,6 +1640,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1775,6 +1791,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1823,6 +1840,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -1969,6 +1987,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(90, 28)" class="key keypos-1">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>
@@ -2021,6 +2040,7 @@ path.combo {
 <a href="#LAYER">
 <text x="0" y="0" class="key tap layer-activator">LAYER</text>
 </a><text x="0" y="24" class="key hold">hold</text>
+<text x="0" y="-24" class="key shifted">Map</text>
 </g>
 <g transform="translate(30, 84)" class="key keypos-12">
 <rect rx="6" ry="6" x="-28" y="-26" width="56" height="52" class="key"/>

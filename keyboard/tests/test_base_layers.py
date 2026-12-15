@@ -20,6 +20,17 @@ class BaseLayersTest(unittest.TestCase):
                 for pos in positions:
                     self.assertEqual(layers[picker][pos], f"&pick_{prefix}{name.lower()}")
 
+    def test_shift_layers_toggles_map_without_changing_layer(self):
+        keymap = build.zmk_keymap()
+        for name, keys in build.draft_layers().items():
+            self.assertEqual(keys[0], "&layers_map", name)
+            self.assertEqual(keys[11], "&layers_map", name)
+        body = keymap.split("layers_map: layers_map {", 1)[-1].split("};", 1)[0]
+        self.assertIn('compatible = "zmk,behavior-mod-morph";', body)
+        self.assertIn("bindings = <&mo LAYERS>, <&kp F18>;", body)
+        self.assertIn("mods = <(MOD_LSFT|MOD_RSFT)>;", body)
+        self.assertNotIn("keep-mods", body)  # The app registers F18 with no modifiers.
+
     def test_overlays_outrank_all_typing_layers(self):
         order = build.ALL_ZMK_LAYERS
         for base in ("BASE", "BASE2", "BASE3", "MIRROR", "BASE2_M", "BASE3_M"):

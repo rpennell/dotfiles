@@ -1,5 +1,15 @@
 # Handoff — start here
 
+## Shift + LAYERS map toggle — 2026-12-14, flash authorized
+
+- The menu-bar app registers unmodified **F18** (not F15) to show/hide its keymap.
+- Hold either Shift thumb, then press either LAYERS corner: send F18 with Shift masked.
+  This does not select a layer. Plain LAYERS still holds the picker on every layer.
+- To transpose a layer selection, press LAYERS first, then Shift + the selector.
+- Uses the existing ZMK mod-morph behavior; no new timers or Mac app changes.
+- Ryan requested the build and flash and reports the board already in Bluetooth update mode.
+  Build/upload result pending; the installed image is still the BASE2/BASE3 build below.
+
 ## BASE2 / BASE3 — 2026-12-11, LEFT flashed over Bluetooth
 
 - LAYERS and its latched/mirrored variants now select BASE2 on bottom-row index

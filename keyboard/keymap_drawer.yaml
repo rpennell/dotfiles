@@ -87,9 +87,10 @@
     "t": "Enter",
     "s": "Esc"
    },
-   "&mo LAYERS": {
+   "&layers_map": {
     "t": "LAYER",
-    "h": "hold"
+    "h": "hold",
+    "s": "Map"
    },
    "&up_left": {
     "t": "Up",

@@ -134,7 +134,7 @@ INPUT_KEYS = {4: "&flash_target 1", 3: "&flash_target 0", 2: "&studio_unlock", 1
               12: "&bt BT_SEL 4", 28: "&bt BT_CLR", 27: "&out OUT_USB", 26: "&out OUT_BLE"}
 # The one exception to the reflection: on both halves the Flash LEFT key is left of Flash RIGHT.
 INPUT_RIGHT = {7: "&flash_target 0", 8: "&flash_target 1"}
-LT = "&mo LAYERS"  # both top corners, every layer
+LT = "&layers_map"  # both top corners: hold LAYERS; Shift first toggles the Mac map
 ZMK_MOD = {C: "LG", O: "LA", S: "LS", K: "LC"}
 ZMK_KEY = {"spacebar": "SPACE", "tab": "TAB", "comma": "COMMA", "slash": "FSLH",
            "left_arrow": "LEFT", "right_arrow": "RIGHT", "up_arrow": "UP", "down_arrow": "DOWN",
@@ -231,6 +231,13 @@ DEFINES
 
 / {
   behaviors {
+    // Mask either Shift so the menu-bar app receives its unmodified F18 hotkey.
+    layers_map: layers_map {
+      compatible = "zmk,behavior-mod-morph";
+      #binding-cells = <0>;
+      bindings = <&mo LAYERS>, <&kp F18>;
+      mods = <(MOD_LSFT|MOD_RSFT)>;
+    };
     space_tab: space_tab {
       compatible = "zmk,behavior-mod-morph";
       #binding-cells = <0>;
@@ -426,7 +433,7 @@ def draw_layers():
     labels["&to STAY"] = labels["&select_m_stay"] = {"t": "LAYER", "h": "select"}
     labels["&mac_app 0"] = "Apps"
     labels["&mac_app 1"] = {"t": "Enter", "s": "Esc"}
-    labels[LT] = {"t": "LAYER", "h": "hold"}
+    labels[LT] = {"t": "LAYER", "h": "hold", "s": "Map"}
     labels["&up_left"] = {"t": "Up", "s": "Left"}
     labels["&down_right"] = {"t": "Down", "s": "Right"}
     labels["&ret_esc"] = {"t": "Enter", "s": "Esc"}

@@ -1,3 +1,7 @@
 description: Fixed-gain cursor movement with Shift precision mode
 compatible: "toucan,precision-pointer"
 include: ip_zero_param.yaml
+properties:
+  report-gestures:
+    type: boolean
+    description: Send gesture changes over Raw HID when layer reporting is enabled.

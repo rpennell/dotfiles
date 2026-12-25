@@ -4,8 +4,15 @@
 #include <dt-bindings/zmk/modifiers.h>
 #include <zmk/hid.h>
 
+#if IS_ENABLED(CONFIG_LAYER_OVERLAY_REPORT) && DT_INST_PROP(0, report_gestures)
+void report_trackpad_gesture(const struct input_event *event);
+#endif
+
 static int scale_cursor(const struct device *dev, struct input_event *event, uint32_t param1,
                         uint32_t param2, struct zmk_input_processor_state *state) {
+#if IS_ENABLED(CONFIG_LAYER_OVERLAY_REPORT) && DT_INST_PROP(0, report_gestures)
+    report_trackpad_gesture(event);
+#endif
     if (event->type != INPUT_EV_REL ||
         (event->code != INPUT_REL_X && event->code != INPUT_REL_Y)) {
         return ZMK_INPUT_PROC_CONTINUE;

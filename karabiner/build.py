@@ -214,6 +214,7 @@ DEFINES
 / {
     precision_pointer: precision_pointer {
         compatible = "toucan,precision-pointer";
+        report-gestures; // Remove to disable Raw HID gesture reports.
         #input-processor-cells = <0>;
     };
 };
